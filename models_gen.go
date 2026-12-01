@@ -6083,6 +6083,7 @@ type ImportsRunDtoCounts struct {
 	Schedules int64 `json:"schedules"`
 	Bookings int64 `json:"bookings"`
 	Contacts int64 `json:"contacts"`
+	Users int64 `json:"users"`
 	RoutingForms int64 `json:"routingForms"`
 	Webhooks int64 `json:"webhooks"`
 	LinkAliases int64 `json:"linkAliases"`
@@ -6092,7 +6093,7 @@ type ImportsRunDtoCounts struct {
 }
 
 type ImportsRunDtoMappingItem struct {
-	// One of: schedule, event_type, booking, contact, link_alias.
+	// One of: schedule, event_type, booking, contact, link_alias, user, routing_form, webhook.
 	Kind string `json:"kind"`
 	SourceId string `json:"sourceId"`
 	TargetId *string `json:"targetId"`
@@ -6152,6 +6153,9 @@ type ImportsV2RequestOptions struct {
 	Notify *bool `json:"notify,omitempty"`
 	FireWebhooks *bool `json:"fireWebhooks,omitempty"`
 	CreateLinkAliases *bool `json:"createLinkAliases,omitempty"`
+	BusinessIds []string `json:"businessIds,omitempty"`
+	// One of: email.
+	UserMatch *string `json:"userMatch,omitempty"`
 }
 
 type ImportsV2StartDto struct {
