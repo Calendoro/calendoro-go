@@ -7,7 +7,7 @@ type AccountsAddSecondaryEmailRequest struct {
 }
 
 type AccountsChangeEmailRequest struct {
-	Password string `json:"password"`
+	Password *string `json:"password,omitempty"`
 	NewEmail string `json:"newEmail"`
 }
 
@@ -67,7 +67,7 @@ type AccountsOrgSecurity2 struct {
 }
 
 type AccountsPasswordRequest struct {
-	Password string `json:"password"`
+	Password *string `json:"password,omitempty"`
 }
 
 type AccountsRecoveryCodesDto struct {
@@ -152,11 +152,11 @@ type AccountsTokenRequest struct {
 
 type AccountsTransferOwnershipRequest struct {
 	UserId string `json:"userId"`
-	Password string `json:"password"`
+	Password *string `json:"password,omitempty"`
 }
 
 type AccountsTwoFactorDisableRequest struct {
-	Password string `json:"password"`
+	Password *string `json:"password,omitempty"`
 	Code string `json:"code"`
 }
 
@@ -1045,24 +1045,17 @@ type AppsGiphySearchResponse struct {
 type AppsHookDto struct {
 	Id string `json:"id"`
 	TargetUrl string `json:"targetUrl"`
-	// One of: booking.created, booking.confirmed, booking.rescheduled, booking.cancelled, booking.completed, booking.no_show.
+	// One of: booking.created, booking.confirmed, booking.rescheduled, booking.cancelled, booking.completed, booking.no_show, booking.updated, invitee.created, invitee.updated, event_type.created, event_type.updated, integration.connected, integration.disconnected, integration.sync_failed, routing.resolved, booking.requested, booking.rejected, booking.paid, meeting.started, meeting.ended, poll.created, poll.response, poll.finalized, recording.ready, transcript.ready, out_of_office.created, out_of_office.updated, out_of_office.deleted, booking.payment_initiated, routing.no_booking, routing.wrong_assignment, integration.delegation_failed, meeting.host_no_show, meeting.guest_no_show, booking.no_show_cleared, event_type.deleted, meeting_recap.created, meeting_recap.updated, meeting_recap.deleted, contact.created, contact.updated, contact.deleted, import.completed, import.failed, booking.starting_soon, occurrence.cancelled, seats.changed, external_event.upserted, external_event.deleted.
 	Event string `json:"event"`
 	CreatedAt string `json:"createdAt"`
 }
 
 type AppsHookEnvelopeDto struct {
 	Id string `json:"id"`
-	// One of: booking.created, booking.confirmed, booking.rescheduled, booking.cancelled, booking.completed, booking.no_show.
+	// One of: booking.created, booking.confirmed, booking.rescheduled, booking.cancelled, booking.completed, booking.no_show, booking.updated, invitee.created, invitee.updated, event_type.created, event_type.updated, integration.connected, integration.disconnected, integration.sync_failed, routing.resolved, booking.requested, booking.rejected, booking.paid, meeting.started, meeting.ended, poll.created, poll.response, poll.finalized, recording.ready, transcript.ready, out_of_office.created, out_of_office.updated, out_of_office.deleted, booking.payment_initiated, routing.no_booking, routing.wrong_assignment, integration.delegation_failed, meeting.host_no_show, meeting.guest_no_show, booking.no_show_cleared, event_type.deleted, meeting_recap.created, meeting_recap.updated, meeting_recap.deleted, contact.created, contact.updated, contact.deleted, import.completed, import.failed, booking.starting_soon, occurrence.cancelled, seats.changed, external_event.upserted, external_event.deleted.
 	Type string `json:"type"`
 	CreatedAt string `json:"createdAt"`
-	Data AppsHookEnvelopeDtoData `json:"data"`
-}
-
-type AppsHookEnvelopeDtoData struct {
-	Booking BookingDto `json:"booking"`
-	PreviousStartAt *string `json:"previousStartAt"`
-	// One of: host, invitee, system.
-	CancelledBy *string `json:"cancelledBy"`
+	Data map[string]any `json:"data"`
 }
 
 type AppsHookSamplesResponse struct {
@@ -1148,6 +1141,12 @@ type AppsPutWeatherRequest struct {
 	Units string `json:"units"`
 }
 
+type AppsSearchContactsResponse struct {
+	Data []ContactsContactDto `json:"data"`
+	// Pass as `cursor` to get the next page; null on the last page.
+	NextCursor *string `json:"nextCursor,omitempty"`
+}
+
 type AppsSlackChannelOptionDto struct {
 	Id string `json:"id"`
 	Name string `json:"name"`
@@ -1183,17 +1182,18 @@ type AppsSlackListInstallsResponse struct {
 
 type AppsSubscribeHookRequest struct {
 	TargetUrl string `json:"targetUrl"`
-	// One of: booking.created, booking.confirmed, booking.rescheduled, booking.cancelled, booking.completed, booking.no_show.
+	// One of: booking.created, booking.confirmed, booking.rescheduled, booking.cancelled, booking.completed, booking.no_show, booking.updated, invitee.created, invitee.updated, event_type.created, event_type.updated, integration.connected, integration.disconnected, integration.sync_failed, routing.resolved, booking.requested, booking.rejected, booking.paid, meeting.started, meeting.ended, poll.created, poll.response, poll.finalized, recording.ready, transcript.ready, out_of_office.created, out_of_office.updated, out_of_office.deleted, booking.payment_initiated, routing.no_booking, routing.wrong_assignment, integration.delegation_failed, meeting.host_no_show, meeting.guest_no_show, booking.no_show_cleared, event_type.deleted, meeting_recap.created, meeting_recap.updated, meeting_recap.deleted, contact.created, contact.updated, contact.deleted, import.completed, import.failed, booking.starting_soon, occurrence.cancelled, seats.changed, external_event.upserted, external_event.deleted.
 	Event string `json:"event"`
 }
 
 type AppsSubscribedHookDto struct {
 	Id string `json:"id"`
 	TargetUrl string `json:"targetUrl"`
-	// One of: booking.created, booking.confirmed, booking.rescheduled, booking.cancelled, booking.completed, booking.no_show.
+	// One of: booking.created, booking.confirmed, booking.rescheduled, booking.cancelled, booking.completed, booking.no_show, booking.updated, invitee.created, invitee.updated, event_type.created, event_type.updated, integration.connected, integration.disconnected, integration.sync_failed, routing.resolved, booking.requested, booking.rejected, booking.paid, meeting.started, meeting.ended, poll.created, poll.response, poll.finalized, recording.ready, transcript.ready, out_of_office.created, out_of_office.updated, out_of_office.deleted, booking.payment_initiated, routing.no_booking, routing.wrong_assignment, integration.delegation_failed, meeting.host_no_show, meeting.guest_no_show, booking.no_show_cleared, event_type.deleted, meeting_recap.created, meeting_recap.updated, meeting_recap.deleted, contact.created, contact.updated, contact.deleted, import.completed, import.failed, booking.starting_soon, occurrence.cancelled, seats.changed, external_event.upserted, external_event.deleted.
 	Event string `json:"event"`
 	CreatedAt string `json:"createdAt"`
 	Secret string `json:"secret"`
+	ExpiresAt any `json:"expiresAt"`
 }
 
 type AppsTrackingDto struct {
@@ -1384,6 +1384,12 @@ type BookingDto struct {
 	TimeZone string `json:"timeZone"`
 	// The person who booked.
 	Invitee BookingDtoInvitee `json:"invitee"`
+	// Your own id for this booking, unique per event type.
+	ExternalId *string `json:"externalId"`
+	// Your own flat key/value data.
+	Metadata map[string]any `json:"metadata"`
+	// Only `going` takes a seat. One of: going, interested.
+	RsvpStatus string `json:"rsvpStatus"`
 	// Booking question answers by question id. A file question's answer is its upload id.
 	Answers map[string]string `json:"answers"`
 	// File questions only: the attached file's name by question id. Absent when the booking has no files.
@@ -1408,7 +1414,9 @@ type BookingDto struct {
 // The person who booked.
 type BookingDtoInvitee struct {
 	Name string `json:"name"`
+	// Empty for an RSVP booked with `invitee.externalId` only.
 	Email string `json:"email"`
+	ExternalId *string `json:"externalId,omitempty"`
 }
 
 type BookingDtoRescheduleRequest struct {
@@ -1631,6 +1639,37 @@ type CalendarConnectionDtoCalendarsItem struct {
 	Name string `json:"name"`
 	Primary bool `json:"primary"`
 	TimeZone *string `json:"timeZone"`
+}
+
+type CalendarFeedCreateRequest struct {
+	// One of: user, organization, event_type.
+	Scope string `json:"scope"`
+	// Required, non-empty, for scope event_type
+	EventTypeIds []string `json:"eventTypeIds,omitempty"`
+	// Add the owner's connected calendars' busy blocks, titled Busy
+	IncludeExternal *bool `json:"includeExternal,omitempty"`
+	PastDays *int64 `json:"pastDays,omitempty"`
+	FutureDays *int64 `json:"futureDays,omitempty"`
+}
+
+type CalendarFeedDto struct {
+	Id string `json:"id"`
+	Url *string `json:"url"`
+	// One of: user, organization, event_type.
+	Scope string `json:"scope"`
+	EventTypeIds []string `json:"eventTypeIds"`
+	IncludeExternal bool `json:"includeExternal"`
+	PastDays int64 `json:"pastDays"`
+	FutureDays int64 `json:"futureDays"`
+	CreatedAt string `json:"createdAt"`
+	RotatedAt *string `json:"rotatedAt"`
+	LastFetchedAt *string `json:"lastFetchedAt"`
+}
+
+type CalendarFeedsListResponse struct {
+	Data []CalendarFeedDto `json:"data"`
+	// Pass as `cursor` to get the next page; null on the last page.
+	NextCursor *string `json:"nextCursor,omitempty"`
 }
 
 type CalsyncAddSmartMeetingRequest struct {
@@ -2591,6 +2630,10 @@ type ChannelsVisitorSignalsDto struct {
 	EmailCompany *string `json:"emailCompany"`
 }
 
+type ClaimParams struct {
+	Token string `json:"token"`
+}
+
 type CommerceAddClassSessionsRequest struct {
 	StartAt string `json:"startAt"`
 	TimeZone string `json:"timeZone"`
@@ -2646,8 +2689,7 @@ type CommerceClaimOfferRequest struct {
 type CommerceClassBookRequest struct {
 	// Invitee's IANA zone, used in their emails.
 	TimeZone string `json:"timeZone"`
-	// Who the meeting is booked for.
-	Invitee CreateBookingRequestInvitee `json:"invitee"`
+	Invitee PublicCreateBookingRequestInvitee `json:"invitee"`
 	// Answers to the event type's questions, by question id.
 	Answers map[string]string `json:"answers,omitempty"`
 	RecurrenceCount *int64 `json:"recurrenceCount,omitempty"`
@@ -2823,8 +2865,7 @@ type CommerceEstimateDtoLinesItem struct {
 type CommerceEventBookRequest struct {
 	// Invitee's IANA zone, used in their emails.
 	TimeZone string `json:"timeZone"`
-	// Who the meeting is booked for.
-	Invitee CreateBookingRequestInvitee `json:"invitee"`
+	Invitee PublicCreateBookingRequestInvitee `json:"invitee"`
 	// Answers to the event type's questions, by question id.
 	Answers map[string]string `json:"answers,omitempty"`
 	RecurrenceCount *int64 `json:"recurrenceCount,omitempty"`
@@ -3059,7 +3100,7 @@ type CommerceMultiBookRequest struct {
 	StartAt string `json:"startAt"`
 	StartAts []string `json:"startAts,omitempty"`
 	TimeZone string `json:"timeZone"`
-	Invitee Ideas2CreateRelayRequestParticipantsItem `json:"invitee"`
+	Invitee PublicCreateBookingRequestInvitee `json:"invitee"`
 	Phone *string `json:"phone,omitempty"`
 	// One of: en, es, fr, de, pt, ja, it, nl, pl, sv, da, nb, fi, ru, uk, tr, ar, he, ko, zh-CN, zh-TW, cs, sk, hu, ro, bg, el, hr, sr, sl, lt, lv, et, vi, th, id, ms, hi, bn, fa, ca, fil, sw.
 	Locale *string `json:"locale,omitempty"`
@@ -3311,8 +3352,7 @@ type CommerceRespondEstimateResponse struct {
 type CommerceServiceBookRequest struct {
 	// Invitee's IANA zone, used in their emails.
 	TimeZone string `json:"timeZone"`
-	// Who the meeting is booked for.
-	Invitee CreateBookingRequestInvitee `json:"invitee"`
+	Invitee PublicCreateBookingRequestInvitee `json:"invitee"`
 	// Answers to the event type's questions, by question id.
 	Answers map[string]string `json:"answers,omitempty"`
 	RecurrenceCount *int64 `json:"recurrenceCount,omitempty"`
@@ -3960,6 +4000,14 @@ type CreateBookingRequest struct {
 	Invitee CreateBookingRequestInvitee `json:"invitee"`
 	// Answers to the event type's questions, by question id.
 	Answers map[string]string `json:"answers,omitempty"`
+	// Your own id for this booking; a repeat on the same event type is a 409.
+	ExternalId *string `json:"externalId,omitempty"`
+	// Your own flat key/value data, echoed in responses and webhooks.
+	Metadata map[string]any `json:"metadata,omitempty"`
+	// `none` sends the invitee and host no email or SMS. One of: default, none.
+	Notifications *string `json:"notifications,omitempty"`
+	// `interested` takes no seat. Default `going`. One of: going, interested.
+	RsvpStatus *string `json:"rsvpStatus,omitempty"`
 	RecurrenceCount *int64 `json:"recurrenceCount,omitempty"`
 	DurationMinutes *int64 `json:"durationMinutes,omitempty"`
 	Location *CreateBookingRequestLocation `json:"location,omitempty"`
@@ -3971,7 +4019,10 @@ type CreateBookingRequest struct {
 // Who the meeting is booked for.
 type CreateBookingRequestInvitee struct {
 	Name string `json:"name"`
-	Email string `json:"email"`
+	// Optional only when `externalId` is given.
+	Email *string `json:"email,omitempty"`
+	// Your own id for the invitee.
+	ExternalId *string `json:"externalId,omitempty"`
 }
 
 type CreateBookingRequestLocation struct {
@@ -4016,6 +4067,9 @@ type CreateEventTypeRequest struct {
 	Recurrence *EventTypeRecurrenceDto2 `json:"recurrence,omitempty"`
 	RoundRobin *RoundRobinSettingsDto2 `json:"roundRobin,omitempty"`
 	Settings *EventTypeSettingsDto2 `json:"settings,omitempty"`
+	// Your own id for this event type, unique per organization.
+	ExternalId *string `json:"externalId,omitempty"`
+	Metadata map[string]any `json:"metadata,omitempty"`
 }
 
 type CreateEventTypeRequestLocation struct {
@@ -4181,8 +4235,7 @@ type CreateTeamPublicBookingRequest struct {
 	StartAt string `json:"startAt"`
 	// Invitee's IANA zone, used in their emails.
 	TimeZone string `json:"timeZone"`
-	// Who the meeting is booked for.
-	Invitee CreateBookingRequestInvitee `json:"invitee"`
+	Invitee PublicCreateBookingRequestInvitee `json:"invitee"`
 	// Answers to the event type's questions, by question id.
 	Answers map[string]string `json:"answers,omitempty"`
 	RecurrenceCount *int64 `json:"recurrenceCount,omitempty"`
@@ -4214,10 +4267,14 @@ type CreateWebhookRequest struct {
 	CustomHeaders map[string]string `json:"customHeaders,omitempty"`
 	// Payload version. One of: 1, 2.
 	Version *string `json:"version,omitempty"`
+	// Body format: `calendoro`, `calendly_v2` or `calcom_v2`. One of: calendoro, calendly_v2, calcom_v2.
+	PayloadFormat *string `json:"payloadFormat,omitempty"`
 	// Scope to these users; empty with empty teamIds means the whole organization.
 	UserIds []string `json:"userIds,omitempty"`
 	// Scope to members of these teams.
 	TeamIds []string `json:"teamIds,omitempty"`
+	// Up to 5 distinct offsets, 5 to 10080 minutes, for booking.starting_soon.
+	StartingSoonOffsetsMinutes []int64 `json:"startingSoonOffsetsMinutes,omitempty"`
 }
 
 type CrmAttachGreenhouseLinkResponse struct {
@@ -4363,6 +4420,73 @@ type CrmUpdateConnectionRequest struct {
 	SyncTeamIds []string `json:"syncTeamIds,omitempty"`
 }
 
+type CrosslyCancelOccurrenceRequest struct {
+	Reason *string `json:"reason,omitempty"`
+	// False cancels the bookings without emailing invitees and guests.
+	Notify *bool `json:"notify,omitempty"`
+}
+
+type CrosslyCancelOccurrenceResponse struct {
+	// `occ_<event type id>_<start as epoch milliseconds>`.
+	OccurrenceId string `json:"occurrenceId"`
+	StartAt string `json:"startAt"`
+	EndAt string `json:"endAt"`
+	// Seats still free; an event type without seats counts one.
+	SeatsLeft int64 `json:"seatsLeft"`
+	Cancelled bool `json:"cancelled"`
+	CancelledBookings int64 `json:"cancelledBookings"`
+}
+
+type CrosslyExternalEventDto struct {
+	ExternalId string `json:"externalId"`
+	Title string `json:"title"`
+	StartAt string `json:"startAt"`
+	EndAt *string `json:"endAt"`
+	AllDay bool `json:"allDay"`
+	// One of: confirmed, cancelled.
+	Status string `json:"status"`
+	Url *string `json:"url"`
+	Kind *string `json:"kind"`
+	BlocksAvailability bool `json:"blocksAvailability"`
+}
+
+type CrosslyExternalEventRequest struct {
+	Title string `json:"title"`
+	StartAt string `json:"startAt"`
+	// Null for an all-day event without an end (it covers 24 hours) or a point in time.
+	EndAt *string `json:"endAt"`
+	AllDay bool `json:"allDay"`
+	// One of: confirmed, cancelled.
+	Status string `json:"status"`
+	Url *string `json:"url,omitempty"`
+	// Your own label, for filtering.
+	Kind *string `json:"kind,omitempty"`
+	// True makes it busy time for every host of the organization.
+	BlocksAvailability *bool `json:"blocksAvailability,omitempty"`
+}
+
+type CrosslyListExternalEventsResponse struct {
+	Data []CrosslyExternalEventDto `json:"data"`
+	// Pass as `cursor` to get the next page; null on the last page.
+	NextCursor *string `json:"nextCursor,omitempty"`
+}
+
+type CrosslyListOccurrencesResponse struct {
+	Data []CrosslyOccurrenceDto `json:"data"`
+	// Pass as `cursor` to get the next page; null on the last page.
+	NextCursor *string `json:"nextCursor,omitempty"`
+}
+
+type CrosslyOccurrenceDto struct {
+	// `occ_<event type id>_<start as epoch milliseconds>`.
+	OccurrenceId string `json:"occurrenceId"`
+	StartAt string `json:"startAt"`
+	EndAt string `json:"endAt"`
+	// Seats still free; an event type without seats counts one.
+	SeatsLeft int64 `json:"seatsLeft"`
+	Cancelled bool `json:"cancelled"`
+}
+
 type DeveloperAuthorizedAppDto struct {
 	AppId string `json:"appId"`
 	Name string `json:"name"`
@@ -4411,6 +4535,8 @@ type DeveloperCreateOAuthAppRequest struct {
 	Type string `json:"type"`
 	RedirectUris []string `json:"redirectUris"`
 	Scopes []string `json:"scopes"`
+	// Confidential apps with the `platform:tenants` scope only.
+	PlatformTenants *bool `json:"platformTenants,omitempty"`
 }
 
 type DeveloperCreateOAuthAppResponse struct {
@@ -4454,6 +4580,8 @@ type DeveloperOAuthAppDto struct {
 	Type string `json:"type"`
 	RedirectUris []string `json:"redirectUris"`
 	Scopes []string `json:"scopes"`
+	// Confidential apps only: may create organizations for its customers (client_credentials, scope `platform:tenants`).
+	PlatformTenants bool `json:"platformTenants"`
 	CreatedAt string `json:"createdAt"`
 }
 
@@ -4473,7 +4601,7 @@ type DeveloperRequestLogDto2 struct {
 }
 
 type DeveloperTriggerEventRequest struct {
-	// The event to send a sample of. One of: booking.created, booking.confirmed, booking.rescheduled, booking.cancelled, booking.completed, booking.no_show, booking.updated, invitee.created, invitee.updated, event_type.created, event_type.updated, integration.connected, integration.disconnected, integration.sync_failed, routing.resolved, booking.requested, booking.rejected, booking.paid, meeting.started, meeting.ended, poll.created, poll.response, poll.finalized, recording.ready, transcript.ready, out_of_office.created, out_of_office.updated, out_of_office.deleted, booking.payment_initiated, routing.no_booking, routing.wrong_assignment, integration.delegation_failed, meeting.host_no_show, meeting.guest_no_show, booking.no_show_cleared, event_type.deleted, meeting_recap.created, meeting_recap.updated, meeting_recap.deleted, contact.created, contact.updated, contact.deleted.
+	// The event to send a sample of. One of: booking.created, booking.confirmed, booking.rescheduled, booking.cancelled, booking.completed, booking.no_show, booking.updated, invitee.created, invitee.updated, event_type.created, event_type.updated, integration.connected, integration.disconnected, integration.sync_failed, routing.resolved, booking.requested, booking.rejected, booking.paid, meeting.started, meeting.ended, poll.created, poll.response, poll.finalized, recording.ready, transcript.ready, out_of_office.created, out_of_office.updated, out_of_office.deleted, booking.payment_initiated, routing.no_booking, routing.wrong_assignment, integration.delegation_failed, meeting.host_no_show, meeting.guest_no_show, booking.no_show_cleared, event_type.deleted, meeting_recap.created, meeting_recap.updated, meeting_recap.deleted, contact.created, contact.updated, contact.deleted, import.completed, import.failed, booking.starting_soon, occurrence.cancelled, seats.changed, external_event.upserted, external_event.deleted.
 	Type string `json:"type"`
 	// Live credentials only: just this listener rather than all of yours.
 	ListenerId *string `json:"listenerId,omitempty"`
@@ -4485,6 +4613,10 @@ type DeveloperTriggerEventResponse struct {
 	Mode string `json:"mode"`
 	// One of: test_endpoints_and_listeners, your_listeners_only.
 	Delivery string `json:"delivery"`
+}
+
+type DeveloperUpdateOAuthAppRequest struct {
+	PlatformTenants bool `json:"platformTenants"`
 }
 
 type DomainsBrandingDto struct {
@@ -4856,6 +4988,10 @@ type EventTypeDto struct {
 	Recurrence *EventTypeRecurrenceDto `json:"recurrence"`
 	RoundRobin *RoundRobinSettingsDto `json:"roundRobin"`
 	Settings EventTypeSettingsDto `json:"settings"`
+	// Your own id for this event type, unique per organization.
+	ExternalId *string `json:"externalId"`
+	// Your own flat key/value data (max 50 keys).
+	Metadata map[string]any `json:"metadata"`
 	CreatedAt string `json:"createdAt"`
 	UpdatedAt string `json:"updatedAt"`
 }
@@ -4958,13 +5094,35 @@ type EventTypePublicSettingsDto struct {
 type EventTypeRecurrenceDto struct {
 	// One of: weekly, biweekly, monthly.
 	Frequency string `json:"frequency"`
+	// Most occurrences an invitee can book in one go.
 	MaxOccurrences int64 `json:"maxOccurrences"`
+	// Every n weeks (biweekly: n x 2 weeks) or months.
+	Interval *int64 `json:"interval,omitempty"`
+	// No occurrence after this instant.
+	Until *string `json:"until,omitempty"`
+	// Most occurrences, counted from the first.
+	Count *int64 `json:"count,omitempty"`
+	// Weekly and biweekly: days of the week, MO to SU.
+	ByWeekday []string `json:"byWeekday,omitempty"`
+	// First occurrence; defaults to the event type's earliest booking.
+	StartAt *string `json:"startAt,omitempty"`
 }
 
 type EventTypeRecurrenceDto2 struct {
 	// One of: weekly, biweekly, monthly.
 	Frequency string `json:"frequency"`
-	MaxOccurrences int64 `json:"maxOccurrences"`
+	// Most occurrences an invitee can book in one go.
+	MaxOccurrences *int64 `json:"maxOccurrences,omitempty"`
+	// Every n weeks (biweekly: n x 2 weeks) or months.
+	Interval *int64 `json:"interval,omitempty"`
+	// No occurrence after this instant.
+	Until *string `json:"until,omitempty"`
+	// Most occurrences, counted from the first.
+	Count *int64 `json:"count,omitempty"`
+	// Weekly and biweekly: days of the week, MO to SU.
+	ByWeekday []string `json:"byWeekday,omitempty"`
+	// First occurrence; defaults to the event type's earliest booking.
+	StartAt *string `json:"startAt,omitempty"`
 }
 
 type EventTypeSettingsDto struct {
@@ -5387,6 +5545,14 @@ type HostopsBookOnBehalfRequest struct {
 	Invitee CreateBookingRequestInvitee `json:"invitee"`
 	// Answers to the event type's questions, by question id.
 	Answers map[string]string `json:"answers,omitempty"`
+	// Your own id for this booking; a repeat on the same event type is a 409.
+	ExternalId *string `json:"externalId,omitempty"`
+	// Your own flat key/value data, echoed in responses and webhooks.
+	Metadata map[string]any `json:"metadata,omitempty"`
+	// `none` sends the invitee and host no email or SMS. One of: default, none.
+	Notifications *string `json:"notifications,omitempty"`
+	// `interested` takes no seat. Default `going`. One of: going, interested.
+	RsvpStatus *string `json:"rsvpStatus,omitempty"`
 	RecurrenceCount *int64 `json:"recurrenceCount,omitempty"`
 	DurationMinutes *int64 `json:"durationMinutes,omitempty"`
 	Location *CreateBookingRequestLocation `json:"location,omitempty"`
@@ -5532,16 +5698,11 @@ type Ideas2ContextPackDto struct {
 
 type Ideas2CreateRelayRequest struct {
 	EventTypeId string `json:"eventTypeId"`
-	Participants []Ideas2CreateRelayRequestParticipantsItem `json:"participants"`
+	Participants []PublicCreateBookingRequestInvitee `json:"participants"`
 	WindowDays *int64 `json:"windowDays,omitempty"`
 	ExpiresInDays *int64 `json:"expiresInDays,omitempty"`
 	TimeZone string `json:"timeZone"`
 	Locale *string `json:"locale,omitempty"`
-}
-
-type Ideas2CreateRelayRequestParticipantsItem struct {
-	Name string `json:"name"`
-	Email string `json:"email"`
 }
 
 type Ideas2FairnessDto struct {
@@ -5809,10 +5970,6 @@ type IdeasNoShowRiskDtoFactorsItem struct {
 	Value string `json:"value"`
 }
 
-type IdeasPublicReceiptRequest struct {
-	Token string `json:"token"`
-}
-
 type IdeasReceiptDto struct {
 	Receipt string `json:"receipt"`
 	Claims IdeasReceiptDtoClaims `json:"claims"`
@@ -5912,22 +6069,41 @@ type ImportsRunDto struct {
 	Status string `json:"status"`
 	// One of: invalid_token, rate_limited, provider_error, account_unavailable, timed_out, internal.
 	ErrorCode *string `json:"errorCode"`
+	DryRun bool `json:"dryRun"`
 	Counts ImportsRunDtoCounts `json:"counts"`
 	Notices []ImportsRunDtoNoticesItem `json:"notices"`
+	Mapping []ImportsRunDtoMappingItem `json:"mapping,omitempty"`
 	CreatedAt string `json:"createdAt"`
 	FinishedAt *string `json:"finishedAt"`
+	RolledBackAt *string `json:"rolledBackAt"`
 }
 
 type ImportsRunDtoCounts struct {
 	EventTypes int64 `json:"eventTypes"`
 	Schedules int64 `json:"schedules"`
 	Bookings int64 `json:"bookings"`
+	Contacts int64 `json:"contacts"`
+	RoutingForms int64 `json:"routingForms"`
+	Webhooks int64 `json:"webhooks"`
+	LinkAliases int64 `json:"linkAliases"`
 	Duplicates int64 `json:"duplicates"`
+	Skipped int64 `json:"skipped"`
 	Failed int64 `json:"failed"`
+}
+
+type ImportsRunDtoMappingItem struct {
+	// One of: schedule, event_type, booking, contact, link_alias.
+	Kind string `json:"kind"`
+	SourceId string `json:"sourceId"`
+	TargetId *string `json:"targetId"`
+	SourceUrl *string `json:"sourceUrl"`
+	AliasPath *string `json:"aliasPath"`
 }
 
 type ImportsRunDtoNoticesItem struct {
 	Row *int64 `json:"row"`
+	Kind string `json:"kind"`
+	SourceId *string `json:"sourceId"`
 	Message string `json:"message"`
 }
 
@@ -5947,6 +6123,42 @@ type ImportsUploadCsvRequest struct {
 	// One of: all, upcoming.
 	Bookings *string `json:"bookings,omitempty"`
 	DayFirst *bool `json:"dayFirst,omitempty"`
+}
+
+type ImportsV2Request struct {
+	// One of: calendly, calcom, savvycal, acuity, microsoft_bookings, youcanbookme.
+	Source string `json:"source"`
+	Credentials ImportsV2RequestCredentials `json:"credentials"`
+	Include []string `json:"include,omitempty"`
+	Bookings *ImportsV2RequestBookings `json:"bookings,omitempty"`
+	Options *ImportsV2RequestOptions `json:"options,omitempty"`
+}
+
+type ImportsV2RequestBookings struct {
+	// One of: upcoming, all.
+	Range *string `json:"range,omitempty"`
+	From *string `json:"from,omitempty"`
+}
+
+type ImportsV2RequestCredentials struct {
+	ApiKey *string `json:"apiKey,omitempty"`
+	UserId *string `json:"userId,omitempty"`
+	AccountId *string `json:"accountId,omitempty"`
+	OauthConnectionId *string `json:"oauthConnectionId,omitempty"`
+}
+
+type ImportsV2RequestOptions struct {
+	DryRun *bool `json:"dryRun,omitempty"`
+	Notify *bool `json:"notify,omitempty"`
+	FireWebhooks *bool `json:"fireWebhooks,omitempty"`
+	CreateLinkAliases *bool `json:"createLinkAliases,omitempty"`
+}
+
+type ImportsV2StartDto struct {
+	Id string `json:"id"`
+	// One of: queued, running, succeeded, failed.
+	Status string `json:"status"`
+	DryRun bool `json:"dryRun"`
 }
 
 type InsightsCreateWrongAssignmentRequest struct {
@@ -6179,6 +6391,43 @@ type InsightsWrongAssignmentDto struct {
 	CreatedAt string `json:"createdAt"`
 }
 
+type LinkAliasBulkRequest struct {
+	Aliases []LinkAliasCreate2 `json:"aliases"`
+}
+
+type LinkAliasCreate2 struct {
+	Path string `json:"path"`
+	Target ParityPatchTestsQuery `json:"target"`
+	Source *string `json:"source,omitempty"`
+	PreserveQuery *bool `json:"preserveQuery,omitempty"`
+}
+
+type LinkAliasDto struct {
+	Id string `json:"id"`
+	Url string `json:"url"`
+	Path string `json:"path"`
+	Target LinkAliasDtoTarget `json:"target"`
+	Source *string `json:"source"`
+	PreserveQuery bool `json:"preserveQuery"`
+}
+
+type LinkAliasDtoTarget struct {
+	EventTypeId string `json:"eventTypeId"`
+}
+
+type LinkAliasResolveDto struct {
+	Username string `json:"username"`
+	Slug string `json:"slug"`
+	Location string `json:"location"`
+	Params map[string]string `json:"params"`
+}
+
+type LinkAliasesBulkResponse struct {
+	Data []LinkAliasDto `json:"data"`
+	// Pass as `cursor` to get the next page; null on the last page.
+	NextCursor *string `json:"nextCursor,omitempty"`
+}
+
 type LinksCreateRequest struct {
 	EventTypeId string `json:"eventTypeId"`
 	Label *string `json:"label,omitempty"`
@@ -6296,7 +6545,7 @@ type LinksPrefillDto struct {
 type LinksPublicBookingRequest struct {
 	StartAt string `json:"startAt"`
 	TimeZone string `json:"timeZone"`
-	Invitee Ideas2CreateRelayRequestParticipantsItem `json:"invitee"`
+	Invitee PublicCreateBookingRequestInvitee `json:"invitee"`
 	Answers map[string]string `json:"answers,omitempty"`
 	// One of: en, es, fr, de, pt, ja, it, nl, pl, sv, da, nb, fi, ru, uk, tr, ar, he, ko, zh-CN, zh-TW, cs, sk, hu, ro, bg, el, hr, sr, sl, lt, lv, et, vi, th, id, ms, hi, bn, fa, ca, fil, sw.
 	Locale *string `json:"locale,omitempty"`
@@ -6608,6 +6857,9 @@ type ManagedCreateTemplateRequestEventType struct {
 	RequiresConfirmation *bool `json:"requiresConfirmation,omitempty"`
 	Recurrence *EventTypeRecurrenceDto2 `json:"recurrence,omitempty"`
 	Settings *EventTypeSettingsDto2 `json:"settings,omitempty"`
+	// Your own id for this event type, unique per organization.
+	ExternalId *string `json:"externalId,omitempty"`
+	Metadata map[string]any `json:"metadata,omitempty"`
 }
 
 type ManagedEventTypeLocksDto struct {
@@ -7528,6 +7780,10 @@ type ParityPatchTestDto struct {
 	TestedAt string `json:"testedAt"`
 }
 
+type ParityPatchTestsQuery struct {
+	EventTypeId string `json:"eventTypeId"`
+}
+
 type ParityPickSpotRequest struct {
 	Token string `json:"token"`
 	Spot string `json:"spot"`
@@ -7748,6 +8004,10 @@ type ParityTemplatePushDto struct {
 type ParityTriggerRunDto struct {
 	Assigned int64 `json:"assigned"`
 	Skipped int64 `json:"skipped"`
+}
+
+type ParityUnlockPageRequest struct {
+	Password string `json:"password"`
 }
 
 type ParityUploadFileRequest struct {
@@ -8020,6 +8280,44 @@ type PaymentsRefundRequest struct {
 	AmountMinor *int64 `json:"amountMinor,omitempty"`
 }
 
+type PlatformCreateTenantRequest struct {
+	// Your id for this customer. Unique per app.
+	ExternalId string `json:"externalId"`
+	Name string `json:"name"`
+	TimeZone string `json:"timeZone"`
+	Owner CommercePaymentLinkCheckoutRequest `json:"owner"`
+}
+
+type PlatformCreateTenantResponse struct {
+	AccessToken string `json:"accessToken"`
+	RefreshToken string `json:"refreshToken"`
+	ExpiresIn int64 `json:"expiresIn"`
+	OrganizationId string `json:"organizationId"`
+	UserId string `json:"userId"`
+	ClaimUrl string `json:"claimUrl"`
+}
+
+type PlatformListTenantsResponse struct {
+	Data []PlatformTenantDto `json:"data"`
+	// Pass as `cursor` to get the next page; null on the last page.
+	NextCursor *string `json:"nextCursor,omitempty"`
+}
+
+type PlatformTenantDto struct {
+	OrganizationId string `json:"organizationId"`
+	ExternalId string `json:"externalId"`
+	Name string `json:"name"`
+	OwnerUserId string `json:"ownerUserId"`
+	Claimed bool `json:"claimed"`
+	CreatedAt string `json:"createdAt"`
+}
+
+type PlatformTokenPair struct {
+	AccessToken string `json:"accessToken"`
+	RefreshToken string `json:"refreshToken"`
+	ExpiresIn int64 `json:"expiresIn"`
+}
+
 type PollBestDto struct {
 	StartAt string `json:"startAt"`
 	EndAt string `json:"endAt"`
@@ -8203,6 +8501,12 @@ type PublicBookingDto struct {
 	TimeZone string `json:"timeZone"`
 	// The person who booked.
 	Invitee BookingDtoInvitee `json:"invitee"`
+	// Your own id for this booking, unique per event type.
+	ExternalId *string `json:"externalId"`
+	// Your own flat key/value data.
+	Metadata map[string]any `json:"metadata"`
+	// Only `going` takes a seat. One of: going, interested.
+	RsvpStatus string `json:"rsvpStatus"`
 	// Booking question answers by question id. A file question's answer is its upload id.
 	Answers map[string]string `json:"answers"`
 	// File questions only: the attached file's name by question id. Absent when the booking has no files.
@@ -8261,8 +8565,7 @@ type PublicCreateBookingRequest struct {
 	StartAt string `json:"startAt"`
 	// Invitee's IANA zone, used in their emails.
 	TimeZone string `json:"timeZone"`
-	// Who the meeting is booked for.
-	Invitee CreateBookingRequestInvitee `json:"invitee"`
+	Invitee PublicCreateBookingRequestInvitee `json:"invitee"`
 	// Answers to the event type's questions, by question id.
 	Answers map[string]string `json:"answers,omitempty"`
 	RecurrenceCount *int64 `json:"recurrenceCount,omitempty"`
@@ -8278,6 +8581,11 @@ type PublicCreateBookingRequest struct {
 	PageAccess *string `json:"pageAccess,omitempty"`
 	Reservation *string `json:"reservation,omitempty"`
 	DryRun *bool `json:"dryRun,omitempty"`
+}
+
+type PublicCreateBookingRequestInvitee struct {
+	Name string `json:"name"`
+	Email string `json:"email"`
 }
 
 type PublicCreateBookingRequestTrust struct {
@@ -11121,8 +11429,7 @@ type ServicesPublicBookingRequest struct {
 	StartAt string `json:"startAt"`
 	// Invitee's IANA zone, used in their emails.
 	TimeZone string `json:"timeZone"`
-	// Who the meeting is booked for.
-	Invitee CreateBookingRequestInvitee `json:"invitee"`
+	Invitee PublicCreateBookingRequestInvitee `json:"invitee"`
 	// Answers to the event type's questions, by question id.
 	Answers map[string]string `json:"answers,omitempty"`
 	RecurrenceCount *int64 `json:"recurrenceCount,omitempty"`
@@ -11664,6 +11971,12 @@ type TrustLegalDto struct {
 	CookieText string `json:"cookieText"`
 	PrivacyUrl *string `json:"privacyUrl"`
 	PrivacyText string `json:"privacyText"`
+	// One of: builtin, none, cookiemunch, onetrust, cookiebot, usercentrics, didomi, iubenda, termly, cookieyes, osano, consentmanager, quantcast, axeptio, trustarc, cookiefirst, cookieinformation, civic.
+	CmpProvider *string `json:"cmpProvider,omitempty"`
+	CmpConfig map[string]string `json:"cmpConfig,omitempty"`
+	// One of: none, chatly, intercom, crisp, tawk, tidio, hubspot, zendesk, livechat, drift, freshchat, gorgias, helpscout, olark, smartsupp, chatwoot.
+	ChatProvider *string `json:"chatProvider,omitempty"`
+	ChatConfig map[string]string `json:"chatConfig,omitempty"`
 }
 
 type TrustLegalDto2 struct {
@@ -11671,6 +11984,12 @@ type TrustLegalDto2 struct {
 	CookieText string `json:"cookieText"`
 	PrivacyUrl *string `json:"privacyUrl"`
 	PrivacyText string `json:"privacyText"`
+	// One of: builtin, none, cookiemunch, onetrust, cookiebot, usercentrics, didomi, iubenda, termly, cookieyes, osano, consentmanager, quantcast, axeptio, trustarc, cookiefirst, cookieinformation, civic.
+	CmpProvider *string `json:"cmpProvider,omitempty"`
+	CmpConfig map[string]string `json:"cmpConfig,omitempty"`
+	// One of: none, chatly, intercom, crisp, tawk, tidio, hubspot, zendesk, livechat, drift, freshchat, gorgias, helpscout, olark, smartsupp, chatwoot.
+	ChatProvider *string `json:"chatProvider,omitempty"`
+	ChatConfig map[string]string `json:"chatConfig,omitempty"`
 }
 
 type TrustListBlocklistResponse struct {
@@ -11715,6 +12034,12 @@ type TrustPublicLegalDto struct {
 	CookieText string `json:"cookieText"`
 	PrivacyUrl *string `json:"privacyUrl"`
 	PrivacyText string `json:"privacyText"`
+	// One of: builtin, none, cookiemunch, onetrust, cookiebot, usercentrics, didomi, iubenda, termly, cookieyes, osano, consentmanager, quantcast, axeptio, trustarc, cookiefirst, cookieinformation, civic.
+	CmpProvider *string `json:"cmpProvider,omitempty"`
+	CmpConfig map[string]string `json:"cmpConfig,omitempty"`
+	// One of: none, chatly, intercom, crisp, tawk, tidio, hubspot, zendesk, livechat, drift, freshchat, gorgias, helpscout, olark, smartsupp, chatwoot.
+	ChatProvider *string `json:"chatProvider,omitempty"`
+	ChatConfig map[string]string `json:"chatConfig,omitempty"`
 	Organization string `json:"organization"`
 }
 
@@ -11838,6 +12163,10 @@ type UpdateEventTypeRequest struct {
 	Recurrence *EventTypeRecurrenceDto2 `json:"recurrence,omitempty"`
 	RoundRobin *RoundRobinSettingsDto2 `json:"roundRobin,omitempty"`
 	Settings *EventTypeSettingsDto2 `json:"settings,omitempty"`
+	// Your own id for this event type, unique per organization.
+	ExternalId *string `json:"externalId,omitempty"`
+	// Your own flat key/value data (max 50 keys).
+	Metadata map[string]any `json:"metadata,omitempty"`
 }
 
 type UpdatePollRequest struct {
@@ -11881,8 +12210,11 @@ type UpdateWebhookRequest struct {
 	CustomHeaders map[string]string `json:"customHeaders,omitempty"`
 	// One of: 1, 2.
 	Version *string `json:"version,omitempty"`
+	// One of: calendoro, calendly_v2, calcom_v2.
+	PayloadFormat *string `json:"payloadFormat,omitempty"`
 	UserIds []string `json:"userIds,omitempty"`
 	TeamIds []string `json:"teamIds,omitempty"`
+	StartingSoonOffsetsMinutes []int64 `json:"startingSoonOffsetsMinutes,omitempty"`
 }
 
 type UserDto struct {
@@ -12328,6 +12660,27 @@ type WebhookBookingRescheduledEventData struct {
 	PreviousStartAt string `json:"previousStartAt"`
 }
 
+type WebhookBookingStartingSoonEvent struct {
+	// Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
+	Id string `json:"id"`
+	// One of: booking.starting_soon.
+	Type string `json:"type"`
+	// When it happened, an ISO 8601 instant.
+	CreatedAt string `json:"createdAt"`
+	Data WebhookBookingStartingSoonEventData `json:"data"`
+	// Present on version 2 endpoints. One of: 2.
+	Version *string `json:"version,omitempty"`
+	// Version 2 endpoints only.
+	BookingId *string `json:"bookingId,omitempty"`
+	// Version 2 endpoints only.
+	EventTypeId *string `json:"eventTypeId,omitempty"`
+}
+
+type WebhookBookingStartingSoonEventData struct {
+	Booking BookingDto `json:"booking"`
+	OffsetMinutes int64 `json:"offsetMinutes"`
+}
+
 type WebhookBookingUpdatedEvent struct {
 	// Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
 	Id string `json:"id"`
@@ -12450,10 +12803,14 @@ type WebhookEndpointDto struct {
 	CustomHeaderNames []string `json:"customHeaderNames"`
 	// Payload version. 2 adds top-level `version`, `bookingId` and `eventTypeId`. One of: 1, 2.
 	Version string `json:"version"`
+	// Body format: `calendoro` (default), `calendly_v2` or `calcom_v2`; the latter two only deliver events they have a mapping for and ignore payloadTemplate and version. One of: calendoro, calendly_v2, calcom_v2.
+	PayloadFormat string `json:"payloadFormat"`
 	// Scope: only events about these users (as host or owner). Empty with empty teamIds means the whole organization.
 	UserIds []string `json:"userIds"`
 	// Scope: only events about members of these teams, or these teams' event types.
 	TeamIds []string `json:"teamIds"`
+	// Minutes before a booking starts at which booking.starting_soon is sent to this endpoint; empty sends none.
+	StartingSoonOffsetsMinutes []int64 `json:"startingSoonOffsetsMinutes"`
 }
 
 type WebhookEventTypeCreatedEvent struct {
@@ -12496,6 +12853,91 @@ type WebhookEventTypeUpdatedEvent struct {
 	// When it happened, an ISO 8601 instant.
 	CreatedAt string `json:"createdAt"`
 	Data EventTypeDto `json:"data"`
+	// Present on version 2 endpoints. One of: 2.
+	Version *string `json:"version,omitempty"`
+	// Version 2 endpoints only.
+	BookingId *string `json:"bookingId,omitempty"`
+	// Version 2 endpoints only.
+	EventTypeId *string `json:"eventTypeId,omitempty"`
+}
+
+type WebhookExternalEventDeletedEvent struct {
+	// Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
+	Id string `json:"id"`
+	// One of: external_event.deleted.
+	Type string `json:"type"`
+	// When it happened, an ISO 8601 instant.
+	CreatedAt string `json:"createdAt"`
+	Data WebhookExternalEventUpsertedEventData `json:"data"`
+	// Present on version 2 endpoints. One of: 2.
+	Version *string `json:"version,omitempty"`
+	// Version 2 endpoints only.
+	BookingId *string `json:"bookingId,omitempty"`
+	// Version 2 endpoints only.
+	EventTypeId *string `json:"eventTypeId,omitempty"`
+}
+
+type WebhookExternalEventUpsertedEvent struct {
+	// Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
+	Id string `json:"id"`
+	// One of: external_event.upserted.
+	Type string `json:"type"`
+	// When it happened, an ISO 8601 instant.
+	CreatedAt string `json:"createdAt"`
+	Data WebhookExternalEventUpsertedEventData `json:"data"`
+	// Present on version 2 endpoints. One of: 2.
+	Version *string `json:"version,omitempty"`
+	// Version 2 endpoints only.
+	BookingId *string `json:"bookingId,omitempty"`
+	// Version 2 endpoints only.
+	EventTypeId *string `json:"eventTypeId,omitempty"`
+}
+
+type WebhookExternalEventUpsertedEventData struct {
+	ExternalId string `json:"externalId"`
+	Title string `json:"title"`
+	StartAt string `json:"startAt"`
+	EndAt *string `json:"endAt"`
+	AllDay bool `json:"allDay"`
+	// One of: confirmed, cancelled.
+	Status string `json:"status"`
+	Url *string `json:"url"`
+	Kind *string `json:"kind"`
+	BlocksAvailability bool `json:"blocksAvailability"`
+}
+
+type WebhookImportCompletedEvent struct {
+	// Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
+	Id string `json:"id"`
+	// One of: import.completed.
+	Type string `json:"type"`
+	// When it happened, an ISO 8601 instant.
+	CreatedAt string `json:"createdAt"`
+	Data WebhookImportCompletedEventData `json:"data"`
+	// Present on version 2 endpoints. One of: 2.
+	Version *string `json:"version,omitempty"`
+	// Version 2 endpoints only.
+	BookingId *string `json:"bookingId,omitempty"`
+	// Version 2 endpoints only.
+	EventTypeId *string `json:"eventTypeId,omitempty"`
+}
+
+type WebhookImportCompletedEventData struct {
+	Id string `json:"id"`
+	Source string `json:"source"`
+	DryRun bool `json:"dryRun"`
+	Counts map[string]float64 `json:"counts"`
+	ErrorCode *string `json:"errorCode"`
+}
+
+type WebhookImportFailedEvent struct {
+	// Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
+	Id string `json:"id"`
+	// One of: import.failed.
+	Type string `json:"type"`
+	// When it happened, an ISO 8601 instant.
+	CreatedAt string `json:"createdAt"`
+	Data WebhookImportCompletedEventData `json:"data"`
 	// Present on version 2 endpoints. One of: 2.
 	Version *string `json:"version,omitempty"`
 	// Version 2 endpoints only.
@@ -12753,6 +13195,30 @@ type WebhookMeetingStartedEvent struct {
 	EventTypeId *string `json:"eventTypeId,omitempty"`
 }
 
+type WebhookOccurrenceCancelledEvent struct {
+	// Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
+	Id string `json:"id"`
+	// One of: occurrence.cancelled.
+	Type string `json:"type"`
+	// When it happened, an ISO 8601 instant.
+	CreatedAt string `json:"createdAt"`
+	Data WebhookOccurrenceCancelledEventData `json:"data"`
+	// Present on version 2 endpoints. One of: 2.
+	Version *string `json:"version,omitempty"`
+	// Version 2 endpoints only.
+	BookingId *string `json:"bookingId,omitempty"`
+	// Version 2 endpoints only.
+	EventTypeId *string `json:"eventTypeId,omitempty"`
+}
+
+type WebhookOccurrenceCancelledEventData struct {
+	EventTypeId string `json:"eventTypeId"`
+	OccurrenceId string `json:"occurrenceId"`
+	StartAt string `json:"startAt"`
+	Reason *string `json:"reason"`
+	CancelledBookings int64 `json:"cancelledBookings"`
+}
+
 type WebhookOutOfOfficeCreatedEvent struct {
 	// Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
 	Id string `json:"id"`
@@ -12974,6 +13440,28 @@ type WebhookRoutingWrongAssignmentEventData struct {
 	CorrectHostId *string `json:"correctHostId"`
 	Reason *string `json:"reason"`
 	FormId *string `json:"formId"`
+}
+
+type WebhookSeatsChangedEvent struct {
+	// Stable event id, prefixed `wev_`. Deduplicate on it: delivery is at least once.
+	Id string `json:"id"`
+	// One of: seats.changed.
+	Type string `json:"type"`
+	// When it happened, an ISO 8601 instant.
+	CreatedAt string `json:"createdAt"`
+	Data WebhookSeatsChangedEventData `json:"data"`
+	// Present on version 2 endpoints. One of: 2.
+	Version *string `json:"version,omitempty"`
+	// Version 2 endpoints only.
+	BookingId *string `json:"bookingId,omitempty"`
+	// Version 2 endpoints only.
+	EventTypeId *string `json:"eventTypeId,omitempty"`
+}
+
+type WebhookSeatsChangedEventData struct {
+	EventTypeId string `json:"eventTypeId"`
+	OccurrenceStartAt string `json:"occurrenceStartAt"`
+	SeatsLeft int64 `json:"seatsLeft"`
 }
 
 type WebhookSecretResponse struct {

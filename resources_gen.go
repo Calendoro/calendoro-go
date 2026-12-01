@@ -32,7 +32,7 @@ func (s *AIAssistantService) AiConfirmAction(ctx context.Context, id string, opt
 //
 // Saves a reusable email template. Variables in double braces are filled from the booking.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *AIAssistantService) AiCreateEmailTemplate(ctx context.Context, body *AiEmailTemplateRequest, opts ...RequestOption) (*AiEmailTemplateDto, error) {
 	return send[AiEmailTemplateDto](ctx, s.c, Request{Method: "POST", Path: "/v1/ai/email-templates", Body: body, Idempotent: true}, opts)
 }
@@ -50,7 +50,7 @@ func (s *AIAssistantService) AiCreateHabit(ctx context.Context, body *AiHabitReq
 //
 // Allows the time once (booking it outside normal availability) or declines it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:write` scope.
 func (s *AIAssistantService) AiDecideExceptionRequest(ctx context.Context, id string, body *AiDecideExceptionRequest, opts ...RequestOption) (*AiExceptionRequestDto2, error) {
 	return send[AiExceptionRequestDto2](ctx, s.c, Request{Method: "POST", Path: "/v1/ai/exceptions/{id}", PathParams: map[string]string{"id": id}, Body: body, Idempotent: true}, opts)
 }
@@ -68,7 +68,7 @@ func (s *AIAssistantService) AiDeleteConversation(ctx context.Context, id string
 //
 // Deletes one of the caller's email templates.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *AIAssistantService) AiDeleteEmailTemplate(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/ai/email-templates/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -86,7 +86,7 @@ func (s *AIAssistantService) AiDeleteHabit(ctx context.Context, id string, opts 
 //
 // Drops a follow-up draft without sending it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:write` scope.
 func (s *AIAssistantService) AiDiscardFollowupDraft(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/ai/followups/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -95,7 +95,7 @@ func (s *AIAssistantService) AiDiscardFollowupDraft(ctx context.Context, id stri
 //
 // Writes a template subject and body from a short description of what the email is for.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `ai:use` scope.
 func (s *AIAssistantService) AiDraftEmailTemplate(ctx context.Context, body *AiDraftTemplateRequest, opts ...RequestOption) (*AiDraftTemplateResponse, error) {
 	return send[AiDraftTemplateResponse](ctx, s.c, Request{Method: "POST", Path: "/v1/ai/email-templates/draft", Body: body, Idempotent: true}, opts)
 }
@@ -104,7 +104,7 @@ func (s *AIAssistantService) AiDraftEmailTemplate(ctx context.Context, body *AiD
 //
 // Returns the organization's own email domain for the assistant, if any, and whether its MX record is verified.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *AIAssistantService) AiGetAgentDomain(ctx context.Context, opts ...RequestOption) (*AiAgentDomainDto, error) {
 	return send[AiAgentDomainDto](ctx, s.c, Request{Method: "GET", Path: "/v1/ai/agent-domain"}, opts)
 }
@@ -113,7 +113,7 @@ func (s *AIAssistantService) AiGetAgentDomain(ctx context.Context, opts ...Reque
 //
 // Returns the caller's scheduling assistant name, follow-up nudges, all-party agreement, SMS phone, follow-up drafts and the address people copy in.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *AIAssistantService) AiGetAssistSettings(ctx context.Context, opts ...RequestOption) (*AiAssistSettingsDto, error) {
 	return send[AiAssistSettingsDto](ctx, s.c, Request{Method: "GET", Path: "/v1/ai/assist-settings"}, opts)
 }
@@ -131,7 +131,7 @@ func (s *AIAssistantService) AiGetConversation(ctx context.Context, id string, o
 //
 // Returns the caller's email agent address and status.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *AIAssistantService) AiGetEmailAgent(ctx context.Context, opts ...RequestOption) (*AiEmailAgentDto, error) {
 	return send[AiEmailAgentDto](ctx, s.c, Request{Method: "GET", Path: "/v1/ai/email-agent"}, opts)
 }
@@ -180,7 +180,7 @@ func (s *AIAssistantService) AiGetSuggestions(ctx context.Context, params *AiGet
 //
 // Returns voice booking settings.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *AIAssistantService) AiGetVoiceSettings(ctx context.Context, opts ...RequestOption) (*AiVoiceSettingsDto, error) {
 	return send[AiVoiceSettingsDto](ctx, s.c, Request{Method: "GET", Path: "/v1/ai/voice-settings"}, opts)
 }
@@ -272,7 +272,7 @@ func (p *AiListEmailMessagesParams) query() map[string]any {
 //
 // Lists messages the email agent handled.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *AIAssistantService) AiListEmailMessages(ctx context.Context, params *AiListEmailMessagesParams, opts ...RequestOption) (*AiListEmailMessagesResponse, error) {
 	return send[AiListEmailMessagesResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/ai/email-agent/messages", Query: params.query()}, opts)
 }
@@ -308,7 +308,7 @@ func (p *AiListEmailTemplatesParams) query() map[string]any {
 //
 // Lists the caller's reusable email templates.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:read` scope.
 func (s *AIAssistantService) AiListEmailTemplates(ctx context.Context, params *AiListEmailTemplatesParams, opts ...RequestOption) (*AiListEmailTemplatesResponse, error) {
 	return send[AiListEmailTemplatesResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/ai/email-templates", Query: params.query()}, opts)
 }
@@ -344,7 +344,7 @@ func (p *AiListExceptionRequestsParams) query() map[string]any {
 //
 // Lists times the assistant could not book because they break the caller's availability, waiting for the caller to allow or decline.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:read` scope.
 func (s *AIAssistantService) AiListExceptionRequests(ctx context.Context, params *AiListExceptionRequestsParams, opts ...RequestOption) (*AiListExceptionRequestsResponse, error) {
 	return send[AiListExceptionRequestsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/ai/exceptions", Query: params.query()}, opts)
 }
@@ -380,7 +380,7 @@ func (p *AiListFollowupDraftsParams) query() map[string]any {
 //
 // Lists AI-written follow-up emails waiting for review after the caller's meetings, with how confident the AI was.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:read` scope.
 func (s *AIAssistantService) AiListFollowupDrafts(ctx context.Context, params *AiListFollowupDraftsParams, opts ...RequestOption) (*AiListFollowupDraftsResponse, error) {
 	return send[AiListFollowupDraftsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/ai/followups", Query: params.query()}, opts)
 }
@@ -484,7 +484,7 @@ func (s *AIAssistantService) AiPublicVoiceCodeSend(ctx context.Context, id strin
 //
 // Sets the organization's own domain for the assistant's address. Needs organization admin rights.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *AIAssistantService) AiPutAgentDomain(ctx context.Context, body *AiPutAgentDomainRequest, opts ...RequestOption) (*AiAgentDomainDto, error) {
 	return send[AiAgentDomainDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/ai/agent-domain", Body: body}, opts)
 }
@@ -493,7 +493,7 @@ func (s *AIAssistantService) AiPutAgentDomain(ctx context.Context, body *AiPutAg
 //
 // Changes the caller's assistant settings. The SMS phone must be a number the caller already verified.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *AIAssistantService) AiPutAssistSettings(ctx context.Context, body *AiPutAssistSettingsRequest, opts ...RequestOption) (*AiAssistSettingsDto, error) {
 	return send[AiAssistSettingsDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/ai/assist-settings", Body: body}, opts)
 }
@@ -502,7 +502,7 @@ func (s *AIAssistantService) AiPutAssistSettings(ctx context.Context, body *AiPu
 //
 // Changes voice booking settings.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *AIAssistantService) AiPutVoiceSettings(ctx context.Context, body *AiPutVoiceSettingsRequest, opts ...RequestOption) (*AiVoiceSettingsDto, error) {
 	return send[AiVoiceSettingsDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/ai/voice-settings", Body: body}, opts)
 }
@@ -520,7 +520,7 @@ func (s *AIAssistantService) AiRotateEmailAgent(ctx context.Context, opts ...Req
 //
 // Sends a follow-up draft, optionally with an edited subject and body.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:write` scope.
 func (s *AIAssistantService) AiSendFollowupDraft(ctx context.Context, id string, body *AiSendFollowupRequest, opts ...RequestOption) (*AiFollowupDraftDto, error) {
 	return send[AiFollowupDraftDto](ctx, s.c, Request{Method: "POST", Path: "/v1/ai/followups/{id}/send", PathParams: map[string]string{"id": id}, Body: body, Idempotent: true}, opts)
 }
@@ -538,7 +538,7 @@ func (s *AIAssistantService) AiSendMessage(ctx context.Context, body *AiSendMess
 //
 // Creates published event types from a short description of the caller's work. Without a live AI model, sensible defaults are used.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `ai:use` scope.
 func (s *AIAssistantService) AiSetupGenerate(ctx context.Context, body *AiSetupRequest, opts ...RequestOption) (*AiSetupResponse, error) {
 	return send[AiSetupResponse](ctx, s.c, Request{Method: "POST", Path: "/v1/ai/setup", Body: body, Idempotent: true}, opts)
 }
@@ -547,7 +547,7 @@ func (s *AIAssistantService) AiSetupGenerate(ctx context.Context, body *AiSetupR
 //
 // Turns the email agent on or off.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *AIAssistantService) AiUpdateEmailAgent(ctx context.Context, body *AiUpdateEmailAgentRequest, opts ...RequestOption) (*AiEmailAgentDto, error) {
 	return send[AiEmailAgentDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/ai/email-agent", Body: body}, opts)
 }
@@ -556,7 +556,7 @@ func (s *AIAssistantService) AiUpdateEmailAgent(ctx context.Context, body *AiUpd
 //
 // Changes one of the caller's email templates.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *AIAssistantService) AiUpdateEmailTemplate(ctx context.Context, id string, body *AiEmailTemplateRequest, opts ...RequestOption) (*AiEmailTemplateDto, error) {
 	return send[AiEmailTemplateDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/ai/email-templates/{id}", PathParams: map[string]string{"id": id}, Body: body}, opts)
 }
@@ -583,7 +583,7 @@ func (s *AIAssistantService) AiUpdatePreferences(ctx context.Context, body *AiUp
 //
 // Checks the domain's MX record points at Calendoro's inbound mail servers.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *AIAssistantService) AiVerifyAgentDomain(ctx context.Context, opts ...RequestOption) (*AiAgentDomainDto, error) {
 	return send[AiAgentDomainDto](ctx, s.c, Request{Method: "POST", Path: "/v1/ai/agent-domain/verify", Idempotent: true}, opts)
 }
@@ -622,7 +622,7 @@ func (s *APIKeysAndDeveloperToolsService) DeveloperCreateListener(ctx context.Co
 //
 // Creates an OAuth 2.1 client with redirect URIs and allowed scopes. The client secret is returned once.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *APIKeysAndDeveloperToolsService) DeveloperCreateOAuthApp(ctx context.Context, body *DeveloperCreateOAuthAppRequest, opts ...RequestOption) (*DeveloperCreateOAuthAppResponse, error) {
 	return send[DeveloperCreateOAuthAppResponse](ctx, s.c, Request{Method: "POST", Path: "/v1/developer/oauth-apps", Body: body, Idempotent: true}, opts)
 }
@@ -741,7 +741,7 @@ func (p *DeveloperListOAuthAppsParams) query() map[string]any {
 //
 // Lists the OAuth apps registered by this organization.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:read` scope.
 func (s *APIKeysAndDeveloperToolsService) DeveloperListOAuthApps(ctx context.Context, params *DeveloperListOAuthAppsParams, opts ...RequestOption) (*DeveloperListOAuthAppsResponse, error) {
 	return send[DeveloperListOAuthAppsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/developer/oauth-apps", Query: params.query()}, opts)
 }
@@ -845,6 +845,15 @@ func (s *APIKeysAndDeveloperToolsService) DeveloperTriggerEvent(ctx context.Cont
 	return send[DeveloperTriggerEventResponse](ctx, s.c, Request{Method: "POST", Path: "/v1/developer/events/trigger", Body: body, Idempotent: true}, opts)
 }
 
+// DeveloperUpdateOAuthApp Update an OAuth app
+//
+// Turns platform tenant creation on or off for a confidential app. Needs the `platform:tenants` scope on the app.
+//
+// Needs a user session; API keys and OAuth tokens are refused.
+func (s *APIKeysAndDeveloperToolsService) DeveloperUpdateOAuthApp(ctx context.Context, id string, body *DeveloperUpdateOAuthAppRequest, opts ...RequestOption) (*DeveloperOAuthAppDto, error) {
+	return send[DeveloperOAuthAppDto](ctx, s.c, Request{Method: "PATCH", Path: "/v1/developer/oauth-apps/{id}", PathParams: map[string]string{"id": id}, Body: body}, opts)
+}
+
 // ListApiKeysParams holds the query parameters of ListApiKeys.
 type ListApiKeysParams struct {
 	// The `nextCursor` of the previous page. Omit for the first page. Treat it as opaque.
@@ -881,6 +890,82 @@ func (s *APIKeysAndDeveloperToolsService) ListApiKeysIter(ctx context.Context, p
 	return paginate[ApiKeyDto](ctx, s.c, Request{Method: "GET", Path: "/v1/api-keys", Query: params.query()}, opts)
 }
 
+// PlatformClaim Claim an organization
+//
+// Signed in as the owner the app named, spends a claim link so the owner takes over the organization. The email is then marked verified.
+//
+// Needs a user session; API keys and OAuth tokens are refused.
+func (s *APIKeysAndDeveloperToolsService) PlatformClaim(ctx context.Context, token string, opts ...RequestOption) (*Ok, error) {
+	return send[Ok](ctx, s.c, Request{Method: "POST", Path: "/v1/public/claims/{token}", PathParams: map[string]string{"token": token}, Idempotent: true}, opts)
+}
+
+// PlatformCreateTenant Create a customer organization
+//
+// For an OAuth app with a client-credentials token: creates an organization and its passwordless owner, grants the app access as that owner and returns the token pair plus a 30-day one-time `claimUrl`. `externalId` is unique per app (409 carries the existing `organizationId`).
+//
+// Needs a session, or an API key or OAuth token with the `platform:tenants` scope.
+func (s *APIKeysAndDeveloperToolsService) PlatformCreateTenant(ctx context.Context, body *PlatformCreateTenantRequest, opts ...RequestOption) (*PlatformCreateTenantResponse, error) {
+	return send[PlatformCreateTenantResponse](ctx, s.c, Request{Method: "POST", Path: "/v1/platform/tenants", Body: body, Idempotent: true}, opts)
+}
+
+// PlatformGetTenant Get an organization this app created
+//
+// Returns one organization created by the calling app.
+//
+// Needs a session, or an API key or OAuth token with the `platform:tenants` scope.
+func (s *APIKeysAndDeveloperToolsService) PlatformGetTenant(ctx context.Context, id string, opts ...RequestOption) (*PlatformTenantDto, error) {
+	return send[PlatformTenantDto](ctx, s.c, Request{Method: "GET", Path: "/v1/platform/tenants/{id}", PathParams: map[string]string{"id": id}}, opts)
+}
+
+// PlatformIssueTenantTokens Re-issue an organization's tokens
+//
+// Revokes the app's earlier tokens for the organization's owner and returns a new access and refresh token.
+//
+// Needs a session, or an API key or OAuth token with the `platform:tenants` scope.
+func (s *APIKeysAndDeveloperToolsService) PlatformIssueTenantTokens(ctx context.Context, id string, opts ...RequestOption) (*PlatformTokenPair, error) {
+	return send[PlatformTokenPair](ctx, s.c, Request{Method: "POST", Path: "/v1/platform/tenants/{id}/tokens", PathParams: map[string]string{"id": id}, Idempotent: true}, opts)
+}
+
+// PlatformListTenantsParams holds the query parameters of PlatformListTenants.
+type PlatformListTenantsParams struct {
+	ExternalId *string
+	// The `nextCursor` of the previous page. Omit for the first page. Treat it as opaque.
+	Cursor *string
+	// Most items to return on this page. API keys and OAuth tokens default to 100.
+	Limit *int64
+}
+
+func (p *PlatformListTenantsParams) query() map[string]any {
+	q := map[string]any{}
+	if p == nil {
+		return q
+	}
+	if p.ExternalId != nil {
+		q["externalId"] = *p.ExternalId
+	}
+	if p.Cursor != nil {
+		q["cursor"] = *p.Cursor
+	}
+	if p.Limit != nil {
+		q["limit"] = *p.Limit
+	}
+	return q
+}
+
+// PlatformListTenants List the organizations this app created
+//
+// Lists only organizations created by the calling app, optionally by `externalId`.
+//
+// Needs a session, or an API key or OAuth token with the `platform:tenants` scope.
+func (s *APIKeysAndDeveloperToolsService) PlatformListTenants(ctx context.Context, params *PlatformListTenantsParams, opts ...RequestOption) (*PlatformListTenantsResponse, error) {
+	return send[PlatformListTenantsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/platform/tenants", Query: params.query()}, opts)
+}
+
+// PlatformListTenantsIter iterates every item of PlatformListTenants, fetching pages as needed.
+func (s *APIKeysAndDeveloperToolsService) PlatformListTenantsIter(ctx context.Context, params *PlatformListTenantsParams, opts ...RequestOption) iter.Seq2[PlatformTenantDto, error] {
+	return paginate[PlatformTenantDto](ctx, s.c, Request{Method: "GET", Path: "/v1/platform/tenants", Query: params.query()}, opts)
+}
+
 // RevokeApiKey Revoke an API key
 //
 // Disables a key right away. Requests using it then fail with 401.
@@ -912,7 +997,7 @@ func (s *APIKeysAndDeveloperToolsService) SurfacesGetAgentPolicy(ctx context.Con
 //
 // Returns the MCP endpoint URL and the tools it offers, with the scope each one needs.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:read` scope.
 func (s *APIKeysAndDeveloperToolsService) SurfacesGetMcpInfo(ctx context.Context, opts ...RequestOption) (*SurfacesMcpInfoDto, error) {
 	return send[SurfacesMcpInfoDto](ctx, s.c, Request{Method: "GET", Path: "/v1/surfaces/mcp"}, opts)
 }
@@ -991,7 +1076,7 @@ func (s *AccountService) AccountsDeleteSecondaryEmail(ctx context.Context, id st
 //
 // Returns email verification, two-factor and related security state for the signed-in user, as the account settings page shows them.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:read` scope.
 func (s *AccountService) AccountsGet(ctx context.Context, opts ...RequestOption) (*AccountsDto, error) {
 	return send[AccountsDto](ctx, s.c, Request{Method: "GET", Path: "/v1/account"}, opts)
 }
@@ -1129,7 +1214,7 @@ func (p *AdminActiveAnnouncementsParams) query() map[string]any {
 //
 // Returns operator announcements that should be shown to signed-in users right now.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:read` scope.
 func (s *AccountService) AdminActiveAnnouncements(ctx context.Context, params *AdminActiveAnnouncementsParams, opts ...RequestOption) (*AdminActiveAnnouncementsResponse, error) {
 	return send[AdminActiveAnnouncementsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/announcements", Query: params.query()}, opts)
 }
@@ -1152,7 +1237,7 @@ func (s *AccountService) GetApiIdentity(ctx context.Context, opts ...RequestOpti
 //
 // Returns the signed-in user's interface and email language.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:read` scope.
 func (s *AccountService) GetDomainsLocale(ctx context.Context, opts ...RequestOption) (*DomainsLocaleDto, error) {
 	return send[DomainsLocaleDto](ctx, s.c, Request{Method: "GET", Path: "/v1/users/me/locale"}, opts)
 }
@@ -1161,7 +1246,7 @@ func (s *AccountService) GetDomainsLocale(ctx context.Context, opts ...RequestOp
 //
 // Returns the signed-in user: id, email, name, username and time zone. API keys should use GET /v1/me instead.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:read` scope.
 func (s *AccountService) GetMe(ctx context.Context, opts ...RequestOption) (*UserDto, error) {
 	return send[UserDto](ctx, s.c, Request{Method: "GET", Path: "/v1/users/me"}, opts)
 }
@@ -1170,7 +1255,7 @@ func (s *AccountService) GetMe(ctx context.Context, opts ...RequestOption) (*Use
 //
 // Returns which first-run steps the signed-in user has finished.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:read` scope.
 func (s *AccountService) MarketingGetOnboarding(ctx context.Context, opts ...RequestOption) (*MarketingOnboardingDto, error) {
 	return send[MarketingOnboardingDto](ctx, s.c, Request{Method: "GET", Path: "/v1/onboarding"}, opts)
 }
@@ -1179,7 +1264,7 @@ func (s *AccountService) MarketingGetOnboarding(ctx context.Context, opts ...Req
 //
 // Records which first-run steps the signed-in user has finished or dismissed.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:write` scope.
 func (s *AccountService) MarketingPutOnboarding(ctx context.Context, body *MarketingPutOnboardingRequest, opts ...RequestOption) (*MarketingOnboardingDto, error) {
 	return send[MarketingOnboardingDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/onboarding", Body: body}, opts)
 }
@@ -1233,7 +1318,7 @@ func (s *AccountService) OrgsRevokeSession(ctx context.Context, id string, opts 
 //
 // Sets the signed-in user's interface and email language.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:write` scope.
 func (s *AccountService) UpdateDomainsLocale(ctx context.Context, body *DomainsLocaleDto2, opts ...RequestOption) (*DomainsLocaleDto, error) {
 	return send[DomainsLocaleDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/users/me/locale", Body: body}, opts)
 }
@@ -1242,7 +1327,7 @@ func (s *AccountService) UpdateDomainsLocale(ctx context.Context, body *DomainsL
 //
 // Changes the signed-in user's name, username or default time zone. Changing the username changes their booking links.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:write` scope.
 func (s *AccountService) UpdateMe(ctx context.Context, body *UpdateUserRequest, opts ...RequestOption) (*UserDto, error) {
 	return send[UserDto](ctx, s.c, Request{Method: "PATCH", Path: "/v1/users/me", Body: body}, opts)
 }
@@ -1474,7 +1559,7 @@ func (s *AnalyticsService) AnalyticsGetMetrics(ctx context.Context, params *Anal
 //
 // Removes a host no-show record.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:write` scope.
 func (s *AnalyticsService) InsightsClearHostNoShow(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/insights/host-no-shows/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -1483,7 +1568,7 @@ func (s *AnalyticsService) InsightsClearHostNoShow(ctx context.Context, id strin
 //
 // Reports a meeting that went to the wrong person, feeding routing review.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `routing:write` scope.
 func (s *AnalyticsService) InsightsCreateWrongAssignment(ctx context.Context, body *InsightsCreateWrongAssignmentRequest, opts ...RequestOption) (*InsightsWrongAssignmentDto, error) {
 	return send[InsightsWrongAssignmentDto](ctx, s.c, Request{Method: "POST", Path: "/v1/insights/wrong-assignments", Body: body, Idempotent: true}, opts)
 }
@@ -1833,7 +1918,7 @@ func (s *AnalyticsService) InsightsListWrongAssignmentsIter(ctx context.Context,
 //
 // Closes a report after review.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `routing:write` scope.
 func (s *AnalyticsService) InsightsResolveWrongAssignment(ctx context.Context, id string, opts ...RequestOption) (*InsightsWrongAssignmentDto, error) {
 	return send[InsightsWrongAssignmentDto](ctx, s.c, Request{Method: "POST", Path: "/v1/insights/wrong-assignments/{id}/resolve", PathParams: map[string]string{"id": id}, Idempotent: true}, opts)
 }
@@ -1842,7 +1927,7 @@ func (s *AnalyticsService) InsightsResolveWrongAssignment(ctx context.Context, i
 //
 // Records that the host missed a meeting.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:write` scope.
 func (s *AnalyticsService) InsightsSetHostNoShow(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "PUT", Path: "/v1/insights/host-no-shows/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -1860,7 +1945,7 @@ func (s *AnalyticsService) InsightsSubmitPublicFeedback(ctx context.Context, id 
 //
 // Turns post-meeting feedback emails on or off and sets their wording.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *AnalyticsService) InsightsUpdateSettings(ctx context.Context, body *InsightsUpdateSettingsRequest, opts ...RequestOption) (*InsightsSettingsDto, error) {
 	return send[InsightsSettingsDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/insights/settings", Body: body}, opts)
 }
@@ -1872,7 +1957,7 @@ type AppleMessagesForBusinessService struct{ c *Client }
 //
 // Stops taking conversations for the organization's business id. Past messages stay in the inbox.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *AppleMessagesForBusinessService) ChannelsDeleteApple(ctx context.Context, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/channels/apple"}, opts)
 }
@@ -1881,7 +1966,7 @@ func (s *AppleMessagesForBusinessService) ChannelsDeleteApple(ctx context.Contex
 //
 // Whether this server has a messaging service provider for Apple Messages for Business, the organization's business id, auto-reply and the provider webhook URL.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *AppleMessagesForBusinessService) ChannelsGetApple(ctx context.Context, opts ...RequestOption) (*ChannelsAppleSettingsDto, error) {
 	return send[ChannelsAppleSettingsDto](ctx, s.c, Request{Method: "GET", Path: "/v1/channels/apple"}, opts)
 }
@@ -1912,7 +1997,7 @@ func (p *ChannelsGetAppleThreadParams) query() map[string]any {
 //
 // The messages of one conversation, oldest first. Opening it marks it read.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *AppleMessagesForBusinessService) ChannelsGetAppleThread(ctx context.Context, conversationId string, params *ChannelsGetAppleThreadParams, opts ...RequestOption) (*ChannelsGetAppleThreadResponse, error) {
 	return send[ChannelsGetAppleThreadResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/channels/apple/threads/{conversationId}", PathParams: map[string]string{"conversationId": conversationId}, Query: params.query()}, opts)
 }
@@ -1948,7 +2033,7 @@ func (p *ChannelsListAppleThreadsParams) query() map[string]any {
 //
 // Conversations customers started, newest first, with the last message and unread count.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *AppleMessagesForBusinessService) ChannelsListAppleThreads(ctx context.Context, params *ChannelsListAppleThreadsParams, opts ...RequestOption) (*ChannelsListAppleThreadsResponse, error) {
 	return send[ChannelsListAppleThreadsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/channels/apple/threads", Query: params.query()}, opts)
 }
@@ -1962,7 +2047,7 @@ func (s *AppleMessagesForBusinessService) ChannelsListAppleThreadsIter(ctx conte
 //
 // Saves the organization's Apple Messages for Business id and the auto-reply sent when a customer starts a conversation (typically a booking link). Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *AppleMessagesForBusinessService) ChannelsPutApple(ctx context.Context, body *ChannelsPutAppleRequest, opts ...RequestOption) (*ChannelsAppleSettingsDto, error) {
 	return send[ChannelsAppleSettingsDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/channels/apple", Body: body}, opts)
 }
@@ -1971,9 +2056,37 @@ func (s *AppleMessagesForBusinessService) ChannelsPutApple(ctx context.Context, 
 //
 // Sends a reply through the provider into a conversation the customer started; businesses can't write first. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *AppleMessagesForBusinessService) ChannelsReplyApple(ctx context.Context, conversationId string, body *ChannelsAppleReplyRequest, opts ...RequestOption) (*ChannelsAppleMessageDto, error) {
 	return send[ChannelsAppleMessageDto](ctx, s.c, Request{Method: "POST", Path: "/v1/channels/apple/threads/{conversationId}", PathParams: map[string]string{"conversationId": conversationId}, Body: body, Idempotent: true}, opts)
+}
+
+// AppsService groups the Apps operations.
+type AppsService struct{ c *Client }
+
+// AppsHookRecentParams holds the query parameters of AppsHookRecent.
+type AppsHookRecentParams struct {
+	Limit *int64
+}
+
+func (p *AppsHookRecentParams) query() map[string]any {
+	q := map[string]any{}
+	if p == nil {
+		return q
+	}
+	if p.Limit != nil {
+		q["limit"] = *p.Limit
+	}
+	return q
+}
+
+// AppsHookRecent Recent payloads of an event
+//
+// Returns up to `limit` (1 to 25) of the newest real payloads of one event in exactly the REST hook body shape, newest first, or one sample when there are none. Zapier and similar tools use it for sample data and polling.
+//
+// Needs a session, or an API key or OAuth token with the `webhooks:read` scope.
+func (s *AppsService) AppsHookRecent(ctx context.Context, event string, params *AppsHookRecentParams, opts ...RequestOption) (*AppsHookSamplesResponse, error) {
+	return send[AppsHookSamplesResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/apps/hooks/recent/{event}", PathParams: map[string]string{"event": event}, Query: params.query()}, opts)
 }
 
 // AppsAndIntegrationsService groups the Apps and integrations operations.
@@ -2019,7 +2132,7 @@ func (s *AppsAndIntegrationsService) AppsDeleteConnection(ctx context.Context, i
 //
 // Removes the caller's weather feed; calendars subscribed to it stop getting forecasts.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:write` scope.
 func (s *AppsAndIntegrationsService) AppsDeleteWeather(ctx context.Context, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/apps/weather"}, opts)
 }
@@ -2073,7 +2186,7 @@ func (s *AppsAndIntegrationsService) AppsGetTracking(ctx context.Context, eventT
 //
 // Returns the caller's place and the private calendar feed URL with the daily forecast for it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:read` scope.
 func (s *AppsAndIntegrationsService) AppsGetWeather(ctx context.Context, opts ...RequestOption) (*AppsWeatherDto, error) {
 	return send[AppsWeatherDto](ctx, s.c, Request{Method: "GET", Path: "/v1/apps/weather"}, opts)
 }
@@ -2106,7 +2219,7 @@ func (p *AppsGiphySearchParams) query() map[string]any {
 //
 // Finds GIFs to show on an event type's booking confirmation. Needs GIPHY_API_KEY on the server.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:read` scope.
 func (s *AppsAndIntegrationsService) AppsGiphySearch(ctx context.Context, params *AppsGiphySearchParams, opts ...RequestOption) (*AppsGiphySearchResponse, error) {
 	return send[AppsGiphySearchResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/apps/giphy/search", Query: params.query()}, opts)
 }
@@ -2338,7 +2451,7 @@ func (s *AppsAndIntegrationsService) AppsPutTracking(ctx context.Context, eventT
 //
 // Sets the place and units of the caller's weather feed. The feed URL stays the same.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:write` scope.
 func (s *AppsAndIntegrationsService) AppsPutWeather(ctx context.Context, body *AppsPutWeatherRequest, opts ...RequestOption) (*AppsWeatherDto, error) {
 	return send[AppsWeatherDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/apps/weather", Body: body}, opts)
 }
@@ -2444,7 +2557,7 @@ func (s *AppsAndIntegrationsService) AppsSlackListInstallsIter(ctx context.Conte
 
 // AppsSubscribeHook Subscribe a REST hook
 //
-// Subscribes a URL to a booking event, for Zapier-style tools.
+// Subscribes a URL to any webhook catalog event, for Zapier-style tools. A 410 from the URL unsubscribes it.
 //
 // Needs a session, or an API key or OAuth token with the `webhooks:write` scope.
 func (s *AppsAndIntegrationsService) AppsSubscribeHook(ctx context.Context, body *AppsSubscribeHookRequest, opts ...RequestOption) (*AppsSubscribedHookDto, error) {
@@ -2515,7 +2628,7 @@ func (p *AppsWeatherPlacesParams) query() map[string]any {
 //
 // Searches places by name (Open-Meteo geocoding).
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:read` scope.
 func (s *AppsAndIntegrationsService) AppsWeatherPlaces(ctx context.Context, params *AppsWeatherPlacesParams, opts ...RequestOption) (*AppsWeatherPlacesResponse, error) {
 	return send[AppsWeatherPlacesResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/apps/weather/places", Query: params.query()}, opts)
 }
@@ -2529,7 +2642,7 @@ func (s *AppsAndIntegrationsService) AppsWeatherPlacesIter(ctx context.Context, 
 //
 // Checks the texted code and saves the number.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:write` scope.
 func (s *AppsAndIntegrationsService) ConfirmSmsPhoneVerification(ctx context.Context, id string, body *SmsConfirmVerificationRequest, opts ...RequestOption) (*SmsMyPhoneDto, error) {
 	return send[SmsMyPhoneDto](ctx, s.c, Request{Method: "POST", Path: "/v1/sms/phone/verifications/{id}/confirm", PathParams: map[string]string{"id": id}, Body: body, Idempotent: true}, opts)
 }
@@ -2693,7 +2806,7 @@ func (s *AppsAndIntegrationsService) GetSmsEventTypeSettings(ctx context.Context
 //
 // Returns the signed-in user's verified number.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:read` scope.
 func (s *AppsAndIntegrationsService) GetSmsMyPhone(ctx context.Context, opts ...RequestOption) (*SmsMyPhoneDto, error) {
 	return send[SmsMyPhoneDto](ctx, s.c, Request{Method: "GET", Path: "/v1/sms/phone"}, opts)
 }
@@ -2792,7 +2905,7 @@ func (s *AppsAndIntegrationsService) PutSmsEventTypeSettings(ctx context.Context
 //
 // Texts a code to prove the signed-in user's number.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:write` scope.
 func (s *AppsAndIntegrationsService) StartSmsPhoneVerification(ctx context.Context, body *SmsInboxPhoneParams, opts ...RequestOption) (*SmsVerificationDto, error) {
 	return send[SmsVerificationDto](ctx, s.c, Request{Method: "POST", Path: "/v1/sms/phone/verifications", Body: body, Idempotent: true}, opts)
 }
@@ -2813,7 +2926,7 @@ type AssistantsService struct{ c *Client }
 //
 // Saves how an executive likes meetings booked, shown to their assistant when booking on their behalf. Either side of the link can edit it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:write` scope.
 func (s *AssistantsService) HostopsPutAssistantProfile(ctx context.Context, principalId string, assistantId string, body *HostopsPutAssistantProfileRequest, opts ...RequestOption) (*HostopsAssistantDto, error) {
 	return send[HostopsAssistantDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/assistants/{principalId}/{assistantId}", PathParams: map[string]string{"principalId": principalId, "assistantId": assistantId}, Body: body}, opts)
 }
@@ -3141,7 +3254,7 @@ func (s *AvailabilityService) GetTeamCommonSchedule(ctx context.Context, id stri
 //
 // Lets one person act on another person's calendar, for example to book on their behalf.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:write` scope.
 func (s *AvailabilityService) HostopsAddAssistant(ctx context.Context, body *HostopsAddAssistantRequest, opts ...RequestOption) (*HostopsAssistantDto, error) {
 	return send[HostopsAssistantDto](ctx, s.c, Request{Method: "POST", Path: "/v1/assistants", Body: body, Idempotent: true}, opts)
 }
@@ -3150,7 +3263,7 @@ func (s *AvailabilityService) HostopsAddAssistant(ctx context.Context, body *Hos
 //
 // Blocks a period for a host and can forward their bookings to a colleague. Sends the out_of_office.created webhook event.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `out_of_office:write` scope.
 func (s *AvailabilityService) HostopsCreateOutOfOffice(ctx context.Context, body *HostopsOutOfOfficeRequest, opts ...RequestOption) (*HostopsOutOfOfficeSavedDto, error) {
 	return send[HostopsOutOfOfficeSavedDto](ctx, s.c, Request{Method: "POST", Path: "/v1/out-of-office", Body: body, Idempotent: true}, opts)
 }
@@ -3159,7 +3272,7 @@ func (s *AvailabilityService) HostopsCreateOutOfOffice(ctx context.Context, body
 //
 // Removes an out-of-office period and reopens those times. Sends out_of_office.deleted.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `out_of_office:write` scope.
 func (s *AvailabilityService) HostopsDeleteOutOfOffice(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/out-of-office/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -3190,7 +3303,7 @@ func (p *HostopsListAssistantsParams) query() map[string]any {
 //
 // Lists who may book and manage meetings on behalf of whom.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:read` scope.
 func (s *AvailabilityService) HostopsListAssistants(ctx context.Context, params *HostopsListAssistantsParams, opts ...RequestOption) (*HostopsListAssistantsResponse, error) {
 	return send[HostopsListAssistantsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/assistants", Query: params.query()}, opts)
 }
@@ -3244,7 +3357,7 @@ func (s *AvailabilityService) HostopsListOutOfOfficeIter(ctx context.Context, pa
 //
 // Ends an assistant's right to act for this person.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:write` scope.
 func (s *AvailabilityService) HostopsRemoveAssistant(ctx context.Context, principalId string, assistantId string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/assistants/{principalId}/{assistantId}", PathParams: map[string]string{"principalId": principalId, "assistantId": assistantId}}, opts)
 }
@@ -3282,7 +3395,7 @@ func (s *AvailabilityService) HostopsTroubleshoot(ctx context.Context, params *H
 //
 // Changes the dates or forwarding of an out-of-office period. Sends out_of_office.updated.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `out_of_office:write` scope.
 func (s *AvailabilityService) HostopsUpdateOutOfOffice(ctx context.Context, id string, body *HostopsOutOfOfficeRequest, opts ...RequestOption) (*HostopsOutOfOfficeSavedDto, error) {
 	return send[HostopsOutOfOfficeSavedDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/out-of-office/{id}", PathParams: map[string]string{"id": id}, Body: body}, opts)
 }
@@ -3345,7 +3458,7 @@ func (s *AvailabilityService) PutTeamCommonSchedule(ctx context.Context, id stri
 //
 // From startDate to endDate (inclusive) the caller's weekly hours and date overrides are read in timeZone instead of the schedule's own. Overlapping trips are refused.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `availability:write` scope.
 func (s *AvailabilityService) SchedulingCreateTravel(ctx context.Context, body *SchedulingTravelRequest, opts ...RequestOption) (*SchedulingTravelDto, error) {
 	return send[SchedulingTravelDto](ctx, s.c, Request{Method: "POST", Path: "/v1/travel-schedules", Body: body, Idempotent: true}, opts)
 }
@@ -3354,7 +3467,7 @@ func (s *AvailabilityService) SchedulingCreateTravel(ctx context.Context, body *
 //
 // Deletes a trip; those dates follow the schedule's own time zone again.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `availability:write` scope.
 func (s *AvailabilityService) SchedulingDeleteTravel(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/travel-schedules/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -3385,7 +3498,7 @@ func (p *SchedulingListTravelParams) query() map[string]any {
 //
 // Lists the caller's trips: dates when their working hours follow another time zone.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `availability:read` scope.
 func (s *AvailabilityService) SchedulingListTravel(ctx context.Context, params *SchedulingListTravelParams, opts ...RequestOption) (*SchedulingListTravelResponse, error) {
 	return send[SchedulingListTravelResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/travel-schedules", Query: params.query()}, opts)
 }
@@ -3411,7 +3524,7 @@ type AvailabilityRulesService struct{ c *Client }
 //
 // Returns the caller's book-over title rules, time-block title, break after meetings, #nosync tag, reminders and colour for created events, offered-time holds and weekly stats setting.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `availability:read` scope.
 func (s *AvailabilityRulesService) CalsyncGetAvailPrefs(ctx context.Context, opts ...RequestOption) (*CalsyncAvailPrefsDto, error) {
 	return send[CalsyncAvailPrefsDto](ctx, s.c, Request{Method: "GET", Path: "/v1/calendar-ai/prefs"}, opts)
 }
@@ -3436,7 +3549,7 @@ func (p *CalsyncGetPlannerParams) query() map[string]any {
 //
 // Returns the caller's bookings, habit and task blocks, focus time and calendar events for one week. Habit and task blocks in the future are movable.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `availability:read` scope.
 func (s *AvailabilityRulesService) CalsyncGetPlanner(ctx context.Context, params *CalsyncGetPlannerParams, opts ...RequestOption) (*CalsyncPlannerDto, error) {
 	return send[CalsyncPlannerDto](ctx, s.c, Request{Method: "GET", Path: "/v1/calendar-ai/planner", Query: params.query()}, opts)
 }
@@ -3445,7 +3558,7 @@ func (s *AvailabilityRulesService) CalsyncGetPlanner(ctx context.Context, params
 //
 // Returns the organization's meeting rules: longest meeting, video link required, earliest and latest times, no weekends.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `availability:read` scope.
 func (s *AvailabilityRulesService) CalsyncGetQualityRules(ctx context.Context, opts ...RequestOption) (*CalsyncQualityRulesDto, error) {
 	return send[CalsyncQualityRulesDto](ctx, s.c, Request{Method: "GET", Path: "/v1/calendar-ai/quality-rules"}, opts)
 }
@@ -3474,7 +3587,7 @@ func (p *CalsyncGetStatsParams) query() map[string]any {
 //
 // Returns minutes in bookings, other calendar meetings, focus time and habits for one week; with team=true, every member's totals (needs analytics access).
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `availability:read` scope.
 func (s *AvailabilityRulesService) CalsyncGetStats(ctx context.Context, params *CalsyncGetStatsParams, opts ...RequestOption) (*CalsyncStatsDto, error) {
 	return send[CalsyncStatsDto](ctx, s.c, Request{Method: "GET", Path: "/v1/calendar-ai/stats", Query: params.query()}, opts)
 }
@@ -3505,7 +3618,7 @@ func (p *CalsyncListQualityChecksParams) query() map[string]any {
 //
 // Lists problems in the caller's next 7 days of bookings and calendar events: conflicts, missing video links, pending confirmations and broken organization rules.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `availability:read` scope.
 func (s *AvailabilityRulesService) CalsyncListQualityChecks(ctx context.Context, params *CalsyncListQualityChecksParams, opts ...RequestOption) (*CalsyncListQualityChecksResponse, error) {
 	return send[CalsyncListQualityChecksResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/calendar-ai/quality-checks", Query: params.query()}, opts)
 }
@@ -3519,7 +3632,7 @@ func (s *AvailabilityRulesService) CalsyncListQualityChecksIter(ctx context.Cont
 //
 // Moves one future habit or task block to a new start, keeping its length, and moves its calendar event with it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:write` scope.
 func (s *AvailabilityRulesService) CalsyncPlannerMove(ctx context.Context, body *CalsyncPlannerMoveRequest, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "POST", Path: "/v1/calendar-ai/planner/move", Body: body, Idempotent: true}, opts)
 }
@@ -3528,7 +3641,7 @@ func (s *AvailabilityRulesService) CalsyncPlannerMove(ctx context.Context, body 
 //
 // Changes any of the caller's availability rules. Title rules and time blocks read event titles from push-synced Google and Microsoft calendars; the rest apply to every calendar.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `availability:write` scope.
 func (s *AvailabilityRulesService) CalsyncPutAvailPrefs(ctx context.Context, body *CalsyncPutAvailPrefsRequest, opts ...RequestOption) (*CalsyncAvailPrefsDto, error) {
 	return send[CalsyncAvailPrefsDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/calendar-ai/prefs", Body: body}, opts)
 }
@@ -3537,7 +3650,7 @@ func (s *AvailabilityRulesService) CalsyncPutAvailPrefs(ctx context.Context, bod
 //
 // Sets the organization's meeting rules. Needs organization admin rights.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `availability:write` scope.
 func (s *AvailabilityRulesService) CalsyncPutQualityRules(ctx context.Context, body *CalsyncQualityRulesDto2, opts ...RequestOption) (*CalsyncQualityRulesDto, error) {
 	return send[CalsyncQualityRulesDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/calendar-ai/quality-rules", Body: body}, opts)
 }
@@ -3576,7 +3689,7 @@ func (s *BillingService) BillingCreatePortal(ctx context.Context, opts ...Reques
 //
 // Returns the organization's plan, seats, usage and renewal date.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:read` scope.
 func (s *BillingService) BillingGetOverview(ctx context.Context, opts ...RequestOption) (*BillingOverviewDto, error) {
 	return send[BillingOverviewDto](ctx, s.c, Request{Method: "GET", Path: "/v1/billing"}, opts)
 }
@@ -3607,7 +3720,7 @@ func (p *BillingListInvoicesParams) query() map[string]any {
 //
 // Lists invoices for the organization's own Calendoro subscription.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:read` scope.
 func (s *BillingService) BillingListInvoices(ctx context.Context, params *BillingListInvoicesParams, opts ...RequestOption) (*BillingListInvoicesResponse, error) {
 	return send[BillingListInvoicesResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/billing/invoices", Query: params.query()}, opts)
 }
@@ -3915,6 +4028,8 @@ type ListBookingsParams struct {
 	Order *string
 	EventTypeId *string
 	Q *string
+	ExternalId *string
+	Metadata map[string]string
 }
 
 func (p *ListBookingsParams) query() map[string]any {
@@ -3945,6 +4060,12 @@ func (p *ListBookingsParams) query() map[string]any {
 	}
 	if p.Q != nil {
 		q["q"] = *p.Q
+	}
+	if p.ExternalId != nil {
+		q["externalId"] = *p.ExternalId
+	}
+	if p.Metadata != nil {
+		q["metadata"] = p.Metadata
 	}
 	return q
 }
@@ -4057,7 +4178,7 @@ func (s *BookingsService) RescheduleBooking(ctx context.Context, id string, body
 //
 // Saves the current bookings-list filters under a name, for the caller only.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:write` scope.
 func (s *BookingsService) SchedulingCreateFilterView(ctx context.Context, body *SchedulingFilterViewRequest, opts ...RequestOption) (*SchedulingFilterViewDto, error) {
 	return send[SchedulingFilterViewDto](ctx, s.c, Request{Method: "POST", Path: "/v1/booking-views", Body: body, Idempotent: true}, opts)
 }
@@ -4066,7 +4187,7 @@ func (s *BookingsService) SchedulingCreateFilterView(ctx context.Context, body *
 //
 // Removes one of the caller's saved bookings-list views.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:write` scope.
 func (s *BookingsService) SchedulingDeleteFilterView(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/booking-views/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -4150,7 +4271,7 @@ func (p *SchedulingListFilterViewsParams) query() map[string]any {
 //
 // Lists the caller's saved bookings-list filters (tab, event type and search text).
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:read` scope.
 func (s *BookingsService) SchedulingListFilterViews(ctx context.Context, params *SchedulingListFilterViewsParams, opts ...RequestOption) (*SchedulingListFilterViewsResponse, error) {
 	return send[SchedulingListFilterViewsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/booking-views", Query: params.query()}, opts)
 }
@@ -4225,7 +4346,7 @@ type CalendarDefenseService struct{ c *Client }
 //
 // Returns the caller's no-meeting days, travel time, Slack status setting and email language.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `availability:read` scope.
 func (s *CalendarDefenseService) ParityGetDefense(ctx context.Context, opts ...RequestOption) (*ParityDefenseDto, error) {
 	return send[ParityDefenseDto](ctx, s.c, Request{Method: "GET", Path: "/v1/parity/defense"}, opts)
 }
@@ -4256,7 +4377,7 @@ func (p *ParityListDeclinedInvitesParams) query() map[string]any {
 //
 // Returns the invites Calendoro declined for the caller, and why.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `availability:read` scope.
 func (s *CalendarDefenseService) ParityListDeclinedInvites(ctx context.Context, params *ParityListDeclinedInvitesParams, opts ...RequestOption) (*ParityListDeclinedInvitesResponse, error) {
 	return send[ParityListDeclinedInvitesResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/parity/declined-invites", Query: params.query()}, opts)
 }
@@ -4292,7 +4413,7 @@ func (p *ParityListMeetingChecksParams) query() map[string]any {
 //
 // Lists meetings in the next week that have no video link yet or still wait for the caller's confirmation.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `availability:read` scope.
 func (s *CalendarDefenseService) ParityListMeetingChecks(ctx context.Context, params *ParityListMeetingChecksParams, opts ...RequestOption) (*ParityListMeetingChecksResponse, error) {
 	return send[ParityListMeetingChecksResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/parity/meeting-checks", Query: params.query()}, opts)
 }
@@ -4328,7 +4449,7 @@ func (p *ParityListMovableMeetingsParams) query() map[string]any {
 //
 // Returns meetings the caller organizes that sit on protected time, with a suggested new time inside their working hours. Nothing moves on its own.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `availability:read` scope.
 func (s *CalendarDefenseService) ParityListMovableMeetings(ctx context.Context, params *ParityListMovableMeetingsParams, opts ...RequestOption) (*ParityListMovableMeetingsResponse, error) {
 	return send[ParityListMovableMeetingsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/parity/movable-meetings", Query: params.query()}, opts)
 }
@@ -4342,7 +4463,7 @@ func (s *CalendarDefenseService) ParityListMovableMeetingsIter(ctx context.Conte
 //
 // Moves one meeting on the caller's calendar, or with series set its whole recurring series by the same amount on the same day. Works on Google, Microsoft, CalDAV/iCloud (servers with implicit scheduling tell attendees) and Exchange. The calendar provider tells the attendees.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:write` scope.
 func (s *CalendarDefenseService) ParityMoveMeeting(ctx context.Context, body *ParityMoveMeetingRequest, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "POST", Path: "/v1/parity/movable-meetings/move", Body: body, Idempotent: true}, opts)
 }
@@ -4351,9 +4472,75 @@ func (s *CalendarDefenseService) ParityMoveMeeting(ctx context.Context, body *Pa
 //
 // Sets the caller's no-meeting days and travel time, which limit offered slots at once, plus Slack status and email language.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `availability:write` scope.
 func (s *CalendarDefenseService) ParityPutDefense(ctx context.Context, body *ParityPutDefenseRequest, opts ...RequestOption) (*ParityDefenseDto, error) {
 	return send[ParityDefenseDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/parity/defense", Body: body}, opts)
+}
+
+// CalendarFeedsService groups the Calendar feeds operations.
+type CalendarFeedsService struct{ c *Client }
+
+// CalendarFeedsCreate Create a calendar feed
+//
+// Creates a secret .ics URL that calendar apps can subscribe to, covering your bookings, the organization's or chosen event types, from pastDays back to futureDays ahead. The URL is returned once.
+//
+// Needs a session, or an API key or OAuth token with the `calendar_feeds:write` scope.
+func (s *CalendarFeedsService) CalendarFeedsCreate(ctx context.Context, body *CalendarFeedCreateRequest, opts ...RequestOption) (*CalendarFeedDto, error) {
+	return send[CalendarFeedDto](ctx, s.c, Request{Method: "POST", Path: "/v1/calendar-feeds", Body: body, Idempotent: true}, opts)
+}
+
+// CalendarFeedsDelete Delete a calendar feed
+//
+// Deletes the feed; its URL answers 404 from then on.
+//
+// Needs a session, or an API key or OAuth token with the `calendar_feeds:write` scope.
+func (s *CalendarFeedsService) CalendarFeedsDelete(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
+	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/calendar-feeds/{id}", PathParams: map[string]string{"id": id}}, opts)
+}
+
+// CalendarFeedsListParams holds the query parameters of CalendarFeedsList.
+type CalendarFeedsListParams struct {
+	// The `nextCursor` of the previous page. Omit for the first page. Treat it as opaque.
+	Cursor *string
+	// Most items to return on this page. API keys and OAuth tokens default to 100.
+	Limit *int64
+}
+
+func (p *CalendarFeedsListParams) query() map[string]any {
+	q := map[string]any{}
+	if p == nil {
+		return q
+	}
+	if p.Cursor != nil {
+		q["cursor"] = *p.Cursor
+	}
+	if p.Limit != nil {
+		q["limit"] = *p.Limit
+	}
+	return q
+}
+
+// CalendarFeedsList List calendar feeds
+//
+// Lists the organization's subscribe-by-URL calendar feeds with their scope, window and when each was last fetched. The feed URLs themselves are shown only when created or rotated.
+//
+// Needs a session, or an API key or OAuth token with the `availability:read` scope.
+func (s *CalendarFeedsService) CalendarFeedsList(ctx context.Context, params *CalendarFeedsListParams, opts ...RequestOption) (*CalendarFeedsListResponse, error) {
+	return send[CalendarFeedsListResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/calendar-feeds", Query: params.query()}, opts)
+}
+
+// CalendarFeedsListIter iterates every item of CalendarFeedsList, fetching pages as needed.
+func (s *CalendarFeedsService) CalendarFeedsListIter(ctx context.Context, params *CalendarFeedsListParams, opts ...RequestOption) iter.Seq2[CalendarFeedDto, error] {
+	return paginate[CalendarFeedDto](ctx, s.c, Request{Method: "GET", Path: "/v1/calendar-feeds", Query: params.query()}, opts)
+}
+
+// CalendarFeedsRotate Rotate a calendar feed URL
+//
+// Issues a new secret URL for the feed. The old URL stops working immediately, so subscribers must re-subscribe.
+//
+// Needs a session, or an API key or OAuth token with the `calendar_feeds:write` scope.
+func (s *CalendarFeedsService) CalendarFeedsRotate(ctx context.Context, id string, opts ...RequestOption) (*CalendarFeedDto, error) {
+	return send[CalendarFeedDto](ctx, s.c, Request{Method: "POST", Path: "/v1/calendar-feeds/{id}/rotate", PathParams: map[string]string{"id": id}, Idempotent: true}, opts)
 }
 
 // CalendarsService groups the Calendars operations.
@@ -4372,7 +4559,7 @@ func (s *CalendarsService) AuthorizeCalendar(ctx context.Context, provider strin
 //
 // Connects a CalDAV server with its URL and credentials. The credential is stored encrypted and never returned.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *CalendarsService) CalconnectConnectCaldav(ctx context.Context, body *CalconnectConnectCaldavRequest, opts ...RequestOption) (*CalendarConnectionDto, error) {
 	return send[CalendarConnectionDto](ctx, s.c, Request{Method: "POST", Path: "/v1/calconnect/connections/caldav", Body: body, Idempotent: true}, opts)
 }
@@ -4381,7 +4568,7 @@ func (s *CalendarsService) CalconnectConnectCaldav(ctx context.Context, body *Ca
 //
 // Connects an on-premises Exchange mailbox through Exchange Web Services.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *CalendarsService) CalconnectConnectEws(ctx context.Context, body *CalconnectConnectCaldavRequest, opts ...RequestOption) (*CalendarConnectionDto, error) {
 	return send[CalendarConnectionDto](ctx, s.c, Request{Method: "POST", Path: "/v1/calconnect/connections/ews", Body: body, Idempotent: true}, opts)
 }
@@ -4390,7 +4577,7 @@ func (s *CalendarsService) CalconnectConnectEws(ctx context.Context, body *Calco
 //
 // Connects iCloud with an Apple ID and an app-specific password, which is never returned.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *CalendarsService) CalconnectConnectIcloud(ctx context.Context, body *CalconnectConnectIcloudRequest, opts ...RequestOption) (*CalendarConnectionDto, error) {
 	return send[CalendarConnectionDto](ctx, s.c, Request{Method: "POST", Path: "/v1/calconnect/connections/icloud", Body: body, Idempotent: true}, opts)
 }
@@ -4399,7 +4586,7 @@ func (s *CalendarsService) CalconnectConnectIcloud(ctx context.Context, body *Ca
 //
 // Adds a read-only ICS URL whose events block availability. Bookings cannot be written to it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *CalendarsService) CalconnectConnectIcs(ctx context.Context, body *CalconnectConnectIcsRequest, opts ...RequestOption) (*CalendarConnectionDto, error) {
 	return send[CalendarConnectionDto](ctx, s.c, Request{Method: "POST", Path: "/v1/calconnect/connections/ics", Body: body, Idempotent: true}, opts)
 }
@@ -4408,7 +4595,7 @@ func (s *CalendarsService) CalconnectConnectIcs(ctx context.Context, body *Calco
 //
 // Adds a rule that decides whether matching calendar events block availability.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *CalendarsService) CalconnectCreateBlockRule(ctx context.Context, body *CalconnectCreateBlockRuleRequest, opts ...RequestOption) (*CalconnectBlockRuleDto, error) {
 	return send[CalconnectBlockRuleDto](ctx, s.c, Request{Method: "POST", Path: "/v1/calconnect/block-rules", Body: body, Idempotent: true}, opts)
 }
@@ -4417,7 +4604,7 @@ func (s *CalendarsService) CalconnectCreateBlockRule(ctx context.Context, body *
 //
 // Removes a block rule; matching events go back to the default busy handling.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *CalendarsService) CalconnectDeleteBlockRule(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/calconnect/block-rules/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -4426,7 +4613,7 @@ func (s *CalendarsService) CalconnectDeleteBlockRule(ctx context.Context, id str
 //
 // Removes a delegation and the access it granted to members' calendars.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *CalendarsService) CalconnectDeleteDelegation(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/calconnect/delegations/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -4435,7 +4622,7 @@ func (s *CalendarsService) CalconnectDeleteDelegation(ctx context.Context, id st
 //
 // Reports how recent fetches of an ICS subscription went, to diagnose a feed that stopped blocking times.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *CalendarsService) CalconnectIcsReport(ctx context.Context, id string, opts ...RequestOption) (*CalconnectIcsReportDto, error) {
 	return send[CalconnectIcsReportDto](ctx, s.c, Request{Method: "GET", Path: "/v1/calconnect/connections/{id}/ics-report", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -4466,7 +4653,7 @@ func (p *CalconnectListBlockRulesParams) query() map[string]any {
 //
 // Lists rules that decide which calendar events count as busy.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *CalendarsService) CalconnectListBlockRules(ctx context.Context, params *CalconnectListBlockRulesParams, opts ...RequestOption) (*CalconnectListBlockRulesResponse, error) {
 	return send[CalconnectListBlockRulesResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/calconnect/block-rules", Query: params.query()}, opts)
 }
@@ -4502,7 +4689,7 @@ func (p *CalconnectListDelegationsParams) query() map[string]any {
 //
 // Lists organization-level calendar delegations from Google Workspace or Microsoft 365.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *CalendarsService) CalconnectListDelegations(ctx context.Context, params *CalconnectListDelegationsParams, opts ...RequestOption) (*CalconnectListDelegationsResponse, error) {
 	return send[CalconnectListDelegationsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/calconnect/delegations", Query: params.query()}, opts)
 }
@@ -4516,7 +4703,7 @@ func (s *CalendarsService) CalconnectListDelegationsIter(ctx context.Context, pa
 //
 // Stores delegation credentials so members' calendars connect without each of them approving it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *CalendarsService) CalconnectSaveDelegation(ctx context.Context, body any, opts ...RequestOption) (*CalconnectDelegationDto, error) {
 	return send[CalconnectDelegationDto](ctx, s.c, Request{Method: "POST", Path: "/v1/calconnect/delegations", Body: body, Idempotent: true}, opts)
 }
@@ -4525,7 +4712,7 @@ func (s *CalendarsService) CalconnectSaveDelegation(ctx context.Context, body an
 //
 // Connects calendars for members covered by this delegation now rather than waiting.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *CalendarsService) CalconnectSyncDelegation(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "POST", Path: "/v1/calconnect/delegations/{id}/sync", PathParams: map[string]string{"id": id}, Idempotent: true}, opts)
 }
@@ -4534,7 +4721,7 @@ func (s *CalendarsService) CalconnectSyncDelegation(ctx context.Context, id stri
 //
 // Returns how outside calendar changes are applied to bookings.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *CalendarsService) CalsyncGetSettings(ctx context.Context, opts ...RequestOption) (*CalsyncSettingsDto, error) {
 	return send[CalsyncSettingsDto](ctx, s.c, Request{Method: "GET", Path: "/v1/calsync/settings"}, opts)
 }
@@ -4565,7 +4752,7 @@ func (p *CalsyncGetStatusParams) query() map[string]any {
 //
 // Shows the state of two-way sync for each of the caller's calendars, including recent failures.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *CalendarsService) CalsyncGetStatus(ctx context.Context, params *CalsyncGetStatusParams, opts ...RequestOption) (*CalsyncStatusResponse, error) {
 	return send[CalsyncStatusResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/calsync/status", Query: params.query()}, opts)
 }
@@ -4574,7 +4761,7 @@ func (s *CalendarsService) CalsyncGetStatus(ctx context.Context, params *Calsync
 //
 // Changes how outside calendar changes are applied to bookings.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *CalendarsService) CalsyncUpdateSettings(ctx context.Context, body *CalsyncSettingsDto2, opts ...RequestOption) (*CalsyncSettingsDto, error) {
 	return send[CalsyncSettingsDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/calsync/settings", Body: body}, opts)
 }
@@ -4646,7 +4833,7 @@ func (s *CalendarsService) UpdateCalendarConnection(ctx context.Context, id stri
 //
 // Returns GoTo's consent URL. Refused when the server has no GOTO_CLIENT_ID/SECRET.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *CalendarsService) VideoAuthorizeGoto(ctx context.Context, opts ...RequestOption) (*AccountsSocialUrlDto, error) {
 	return send[AccountsSocialUrlDto](ctx, s.c, Request{Method: "POST", Path: "/v1/video-connections/goto/authorize", Idempotent: true}, opts)
 }
@@ -4655,7 +4842,7 @@ func (s *CalendarsService) VideoAuthorizeGoto(ctx context.Context, opts ...Reque
 //
 // Returns Zoom's consent URL for a person to open in a browser.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *CalendarsService) VideoAuthorizeZoom(ctx context.Context, opts ...RequestOption) (*AccountsSocialUrlDto, error) {
 	return send[AccountsSocialUrlDto](ctx, s.c, Request{Method: "POST", Path: "/v1/video-connections/zoom/authorize", Idempotent: true}, opts)
 }
@@ -4664,7 +4851,7 @@ func (s *CalendarsService) VideoAuthorizeZoom(ctx context.Context, opts ...Reque
 //
 // Exchanges GoTo's code and state for the caller's GoTo Webinar connection.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *CalendarsService) VideoCompleteGoto(ctx context.Context, body *AppsSlackCompleteRequest, opts ...RequestOption) (*VideoWebinarConnectionDto, error) {
 	return send[VideoWebinarConnectionDto](ctx, s.c, Request{Method: "POST", Path: "/v1/video-connections/goto/complete", Body: body, Idempotent: true}, opts)
 }
@@ -4673,7 +4860,7 @@ func (s *CalendarsService) VideoCompleteGoto(ctx context.Context, body *AppsSlac
 //
 // Exchanges Zoom's code and state for a connection, so Zoom bookings get meeting links. Sends integration.connected.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *CalendarsService) VideoCompleteZoomAuthorization(ctx context.Context, body *AppsSlackCompleteRequest, opts ...RequestOption) (*VideoConnectionDto, error) {
 	return send[VideoConnectionDto](ctx, s.c, Request{Method: "POST", Path: "/v1/video-connections/zoom/complete", Body: body, Idempotent: true}, opts)
 }
@@ -4682,7 +4869,7 @@ func (s *CalendarsService) VideoCompleteZoomAuthorization(ctx context.Context, b
 //
 // Removes a video connection; new bookings stop receiving links from it. Sends integration.disconnected.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *CalendarsService) VideoDeleteConnection(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/video-connections/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -4691,7 +4878,7 @@ func (s *CalendarsService) VideoDeleteConnection(ctx context.Context, id string,
 //
 // Removes the caller's GoTo Webinar connection. Registrants already added stay registered.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *CalendarsService) VideoDeleteGoto(ctx context.Context, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/video-connections/goto"}, opts)
 }
@@ -4700,7 +4887,7 @@ func (s *CalendarsService) VideoDeleteGoto(ctx context.Context, opts ...RequestO
 //
 // Removes the app and the member connections made from it. Meetings already created stay in Zoom. Needs integrations:manage.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *CalendarsService) VideoDeleteZoomOrg(ctx context.Context, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/video/zoom-org"}, opts)
 }
@@ -4709,7 +4896,7 @@ func (s *CalendarsService) VideoDeleteZoomOrg(ctx context.Context, opts ...Reque
 //
 // Returns the caller's GoTo Webinar connection, whether GoTo is available on this server, and whether they have a Zoom connection for Zoom webinars.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *CalendarsService) VideoGetWebinarAccounts(ctx context.Context, opts ...RequestOption) (*VideoWebinarAccountsDto, error) {
 	return send[VideoWebinarAccountsDto](ctx, s.c, Request{Method: "GET", Path: "/v1/video-connections/webinars"}, opts)
 }
@@ -4718,7 +4905,7 @@ func (s *CalendarsService) VideoGetWebinarAccounts(ctx context.Context, opts ...
 //
 // Returns the Zoom webinar or GoTo webinar this event type's bookings register their invitee on, if any.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `event_types:read` scope.
 func (s *CalendarsService) VideoGetWebinarSettings(ctx context.Context, id string, opts ...RequestOption) (*VideoWebinarSettingsDto, error) {
 	return send[VideoWebinarSettingsDto](ctx, s.c, Request{Method: "GET", Path: "/v1/event-types/{id}/webinar", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -4727,7 +4914,7 @@ func (s *CalendarsService) VideoGetWebinarSettings(ctx context.Context, id strin
 //
 // Returns the Zoom Server-to-Server OAuth app the organization manages Zoom with, without its secret, and how many members it covers. Needs integrations:manage.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *CalendarsService) VideoGetZoomOrg(ctx context.Context, opts ...RequestOption) (*VideoZoomOrgDto, error) {
 	return send[VideoZoomOrgDto](ctx, s.c, Request{Method: "GET", Path: "/v1/video/zoom-org"}, opts)
 }
@@ -4736,7 +4923,7 @@ func (s *CalendarsService) VideoGetZoomOrg(ctx context.Context, opts ...RequestO
 //
 // Returns the waiting room, join-before-host, mute-on-entry and passcode settings used for this event type's Zoom meetings.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `event_types:read` scope.
 func (s *CalendarsService) VideoGetZoomSettings(ctx context.Context, id string, opts ...RequestOption) (*VideoZoomSettingsDto, error) {
 	return send[VideoZoomSettingsDto](ctx, s.c, Request{Method: "GET", Path: "/v1/event-types/{id}/zoom-settings", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -4767,7 +4954,7 @@ func (p *VideoListConnectionsParams) query() map[string]any {
 //
 // Lists the caller's connected video accounts, such as Zoom.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *CalendarsService) VideoListConnections(ctx context.Context, params *VideoListConnectionsParams, opts ...RequestOption) (*VideoListConnectionsResponse, error) {
 	return send[VideoListConnectionsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/video-connections", Query: params.query()}, opts)
 }
@@ -4852,7 +5039,7 @@ func (p *VideoMeetGuestLogParams) query() map[string]any {
 //
 // Returns everyone who entered the booking's room, in join order, with the name and email each guest gave, when they were let in and when they left. Kept 90 days.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *CalendarsService) VideoMeetGuestLog(ctx context.Context, id string, params *VideoMeetGuestLogParams, opts ...RequestOption) (*VideoMeetGuestLogResponse, error) {
 	return send[VideoMeetGuestLogResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/video/meet/{id}/guests", PathParams: map[string]string{"id": id}, Query: params.query()}, opts)
 }
@@ -4893,7 +5080,7 @@ func (s *CalendarsService) VideoMeetLeave(ctx context.Context, id string, body *
 //
 // Lists guests waiting to be let into your Calendoro Meet rooms right now, longest wait first, and how long admitted guests waited over the last 24 hours. With bookings:manage_all, covers every host.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:read` scope.
 func (s *CalendarsService) VideoMeetQueue(ctx context.Context, opts ...RequestOption) (*VideoMeetQueueDto, error) {
 	return send[VideoMeetQueueDto](ctx, s.c, Request{Method: "GET", Path: "/v1/video/meet/queue"}, opts)
 }
@@ -4902,7 +5089,7 @@ func (s *CalendarsService) VideoMeetQueue(ctx context.Context, opts ...RequestOp
 //
 // Returns a short-lived URL for a Calendoro Meet recording, for someone who can see that booking's recordings.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `recordings:read` scope.
 func (s *CalendarsService) VideoMeetRecordingMedia(ctx context.Context, id string, opts ...RequestOption) (*VideoMeetRecordingMediaResponse, error) {
 	return send[VideoMeetRecordingMediaResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/video/recordings/{id}/media", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -4938,7 +5125,7 @@ func (s *CalendarsService) VideoMeetStartRecording(ctx context.Context, id strin
 //
 // Bookings of this event type add the invitee as a registrant of the webinar, and a cancel removes them. Zoom needs the host's Zoom connection; GoTo needs the host's GoTo Webinar connection. Both null turns it off.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `event_types:write` scope.
 func (s *CalendarsService) VideoPutWebinarSettings(ctx context.Context, id string, body *VideoWebinarSettingsDto2, opts ...RequestOption) (*VideoWebinarSettingsDto, error) {
 	return send[VideoWebinarSettingsDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/event-types/{id}/webinar", PathParams: map[string]string{"id": id}, Body: body}, opts)
 }
@@ -4947,7 +5134,7 @@ func (s *CalendarsService) VideoPutWebinarSettings(ctx context.Context, id strin
 //
 // Checks and stores a Zoom Server-to-Server OAuth app (account id, client id and secret). Members without their own Zoom then get Zoom meetings created for their email on that account. Needs integrations:manage.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *CalendarsService) VideoPutZoomOrg(ctx context.Context, body *VideoPutZoomOrgRequest, opts ...RequestOption) (*VideoZoomOrgDto, error) {
 	return send[VideoZoomOrgDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/video/zoom-org", Body: body}, opts)
 }
@@ -4956,7 +5143,7 @@ func (s *CalendarsService) VideoPutZoomOrg(ctx context.Context, body *VideoPutZo
 //
 // Sets the Zoom meeting settings for this event type. They apply to Zoom meetings created or updated from now on; a passcode is only added to new meetings.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `event_types:write` scope.
 func (s *CalendarsService) VideoPutZoomSettings(ctx context.Context, id string, body *VideoZoomSettingsDto2, opts ...RequestOption) (*VideoZoomSettingsDto, error) {
 	return send[VideoZoomSettingsDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/event-types/{id}/zoom-settings", PathParams: map[string]string{"id": id}, Body: body}, opts)
 }
@@ -5061,7 +5248,7 @@ type ChannelsService struct{ c *Client }
 //
 // Claims a number in the organization's own Twilio account and points its calls at the agent. Fails if that account doesn't own it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *ChannelsService) ChannelsAddPhoneNumber(ctx context.Context, body *ChannelsAddPhoneNumberRequest, opts ...RequestOption) (*ChannelsPhoneNumberDto, error) {
 	return send[ChannelsPhoneNumberDto](ctx, s.c, Request{Method: "POST", Path: "/v1/channels/phone-numbers", Body: body, Idempotent: true}, opts)
 }
@@ -5097,7 +5284,7 @@ func (s *ChannelsService) ChannelsChatSendCode(ctx context.Context, tenantSlug s
 //
 // Takes a waiting lead and tells them someone is on it. Only one rep can win a claim.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *ChannelsService) ChannelsClaimHandoff(ctx context.Context, id string, opts ...RequestOption) (*ChannelsQueueItemDto, error) {
 	return send[ChannelsQueueItemDto](ctx, s.c, Request{Method: "POST", Path: "/v1/channels/handoff-queue/{id}/claim", PathParams: map[string]string{"id": id}, Idempotent: true}, opts)
 }
@@ -5124,7 +5311,7 @@ func (s *ChannelsService) ChannelsCompleteBot(ctx context.Context, tenantSlug st
 //
 // Adds a banner, offer or scripted bot shown to visitors matching its audience (page, referrer, campaign, returning). Text may use {utm_campaign}, {utm_source} and {company}.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *ChannelsService) ChannelsCreateExperience(ctx context.Context, body *ChannelsCreateExperienceRequest, opts ...RequestOption) (*ChannelsExperienceDto, error) {
 	return send[ChannelsExperienceDto](ctx, s.c, Request{Method: "POST", Path: "/v1/channels/experiences", Body: body, Idempotent: true}, opts)
 }
@@ -5133,7 +5320,7 @@ func (s *ChannelsService) ChannelsCreateExperience(ctx context.Context, body *Ch
 //
 // Adds a source (an FAQ or product page) or a guideline (tone, what not to say). Sources matching a visitor's question and every guideline go into the AI's context.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *ChannelsService) ChannelsCreateKnowledge(ctx context.Context, body *ChannelsCreateKnowledgeRequest, opts ...RequestOption) (*ChannelsKnowledgeDto, error) {
 	return send[ChannelsKnowledgeDto](ctx, s.c, Request{Method: "POST", Path: "/v1/channels/knowledge", Body: body, Idempotent: true}, opts)
 }
@@ -5142,7 +5329,7 @@ func (s *ChannelsService) ChannelsCreateKnowledge(ctx context.Context, body *Cha
 //
 // Removes an experience.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *ChannelsService) ChannelsDeleteExperience(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/channels/experiences/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -5151,7 +5338,7 @@ func (s *ChannelsService) ChannelsDeleteExperience(ctx context.Context, id strin
 //
 // Removes a source or guideline.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *ChannelsService) ChannelsDeleteKnowledge(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/channels/knowledge/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -5160,7 +5347,7 @@ func (s *ChannelsService) ChannelsDeleteKnowledge(ctx context.Context, id string
 //
 // Removes the LINE bot and every client's LINE subscription.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *ChannelsService) ChannelsDeleteLine(ctx context.Context, opts ...RequestOption) (*ChannelsLineDto, error) {
 	return send[ChannelsLineDto](ctx, s.c, Request{Method: "DELETE", Path: "/v1/channels/line"}, opts)
 }
@@ -5169,7 +5356,7 @@ func (s *ChannelsService) ChannelsDeleteLine(ctx context.Context, opts ...Reques
 //
 // Stops the agent answering a number. The number stays in the Twilio account.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *ChannelsService) ChannelsDeletePhoneNumber(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/channels/phone-numbers/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -5178,7 +5365,7 @@ func (s *ChannelsService) ChannelsDeletePhoneNumber(ctx context.Context, id stri
 //
 // Returns what enrichment found about a booking's invitee and the first-party visitor signals that came with it, for someone who can manage that booking.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:read` scope.
 func (s *ChannelsService) ChannelsGetBookingContext(ctx context.Context, id string, opts ...RequestOption) (*ChannelsBookingContextDto, error) {
 	return send[ChannelsBookingContextDto](ctx, s.c, Request{Method: "GET", Path: "/v1/channels/bookings/{id}/context", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -5205,7 +5392,7 @@ func (s *ChannelsService) ChannelsGetChat(ctx context.Context, tenantSlug string
 //
 // Returns the live chat and instant phone connect settings.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *ChannelsService) ChannelsGetEngagement(ctx context.Context, opts ...RequestOption) (*ChannelsEngagementDto, error) {
 	return send[ChannelsEngagementDto](ctx, s.c, Request{Method: "GET", Path: "/v1/channels/engagement"}, opts)
 }
@@ -5270,7 +5457,7 @@ func (s *ChannelsService) ChannelsGetExperiencesIter(ctx context.Context, tenant
 //
 // Says whether the organization has a LINE bot, and the webhook URL to set in the LINE Developers console.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *ChannelsService) ChannelsGetLine(ctx context.Context, opts ...RequestOption) (*ChannelsLineDto, error) {
 	return send[ChannelsLineDto](ctx, s.c, Request{Method: "GET", Path: "/v1/channels/line"}, opts)
 }
@@ -5304,7 +5491,7 @@ func (s *ChannelsService) ChannelsGetPublicConsent(ctx context.Context, id strin
 //
 // Returns the phone, chat, enrichment and notetaker settings. Stored secrets are never returned, only whether one is set.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *ChannelsService) ChannelsGetSettings(ctx context.Context, opts ...RequestOption) (*ChannelsSettingsDto, error) {
 	return send[ChannelsSettingsDto](ctx, s.c, Request{Method: "GET", Path: "/v1/channels/settings"}, opts)
 }
@@ -5335,7 +5522,7 @@ func (p *ChannelsListCallsParams) query() map[string]any {
 //
 // Lists recent calls with transcripts. Hosts see their own numbers; managers see all. Only the caller's last four digits are kept.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *ChannelsService) ChannelsListCalls(ctx context.Context, params *ChannelsListCallsParams, opts ...RequestOption) (*ChannelsListCallsResponse, error) {
 	return send[ChannelsListCallsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/channels/calls", Query: params.query()}, opts)
 }
@@ -5371,7 +5558,7 @@ func (p *ChannelsListChatSessionsParams) query() map[string]any {
 //
 // Lists recent chat widget conversations with transcripts.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *ChannelsService) ChannelsListChatSessions(ctx context.Context, params *ChannelsListChatSessionsParams, opts ...RequestOption) (*ChannelsListChatSessionsResponse, error) {
 	return send[ChannelsListChatSessionsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/channels/chat-sessions", Query: params.query()}, opts)
 }
@@ -5407,7 +5594,7 @@ func (p *ChannelsListExperiencesParams) query() map[string]any {
 //
 // Lists the website experiences shown by the embed.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *ChannelsService) ChannelsListExperiences(ctx context.Context, params *ChannelsListExperiencesParams, opts ...RequestOption) (*ChannelsListExperiencesResponse, error) {
 	return send[ChannelsListExperiencesResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/channels/experiences", Query: params.query()}, opts)
 }
@@ -5443,7 +5630,7 @@ func (p *ChannelsListHandoffQueueParams) query() map[string]any {
 //
 // Lists leads waiting for a rep on the caller's teams, plus those the caller claimed. Oldest first.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *ChannelsService) ChannelsListHandoffQueue(ctx context.Context, params *ChannelsListHandoffQueueParams, opts ...RequestOption) (*ChannelsListHandoffQueueResponse, error) {
 	return send[ChannelsListHandoffQueueResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/channels/handoff-queue", Query: params.query()}, opts)
 }
@@ -5479,7 +5666,7 @@ func (p *ChannelsListKnowledgeParams) query() map[string]any {
 //
 // Lists the sources and guidelines the chat AI answers from.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *ChannelsService) ChannelsListKnowledge(ctx context.Context, params *ChannelsListKnowledgeParams, opts ...RequestOption) (*ChannelsListKnowledgeResponse, error) {
 	return send[ChannelsListKnowledgeResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/channels/knowledge", Query: params.query()}, opts)
 }
@@ -5515,7 +5702,7 @@ func (p *ChannelsListNotetakerEventsParams) query() map[string]any {
 //
 // Lists the caller's event types with their notetaker bot and auto-record settings.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *ChannelsService) ChannelsListNotetakerEvents(ctx context.Context, params *ChannelsListNotetakerEventsParams, opts ...RequestOption) (*ChannelsListNotetakerEventsResponse, error) {
 	return send[ChannelsListNotetakerEventsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/channels/notetaker/events", Query: params.query()}, opts)
 }
@@ -5551,7 +5738,7 @@ func (p *ChannelsListPhoneConnectsParams) query() map[string]any {
 //
 // Recent instant calls to leads who left a phone number: who was rung and whether they connected. Only the lead's last four digits are shown.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *ChannelsService) ChannelsListPhoneConnects(ctx context.Context, params *ChannelsListPhoneConnectsParams, opts ...RequestOption) (*ChannelsListPhoneConnectsResponse, error) {
 	return send[ChannelsListPhoneConnectsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/channels/phone-connects", Query: params.query()}, opts)
 }
@@ -5587,7 +5774,7 @@ func (p *ChannelsListPhoneNumbersParams) query() map[string]any {
 //
 // Lists the numbers answered by the AI booking agent.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *ChannelsService) ChannelsListPhoneNumbers(ctx context.Context, params *ChannelsListPhoneNumbersParams, opts ...RequestOption) (*ChannelsListPhoneNumbersResponse, error) {
 	return send[ChannelsListPhoneNumbersResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/channels/phone-numbers", Query: params.query()}, opts)
 }
@@ -5601,7 +5788,7 @@ func (s *ChannelsService) ChannelsListPhoneNumbersIter(ctx context.Context, para
 //
 // Takes a chat offered to the caller. Too late (it moved to a teammate) is a conflict.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *ChannelsService) ChannelsLiveAccept(ctx context.Context, id string, opts ...RequestOption) (*ChannelsLiveSessionDto, error) {
 	return send[ChannelsLiveSessionDto](ctx, s.c, Request{Method: "POST", Path: "/v1/channels/live/sessions/{id}/accept", PathParams: map[string]string{"id": id}, Idempotent: true}, opts)
 }
@@ -5610,7 +5797,7 @@ func (s *ChannelsService) ChannelsLiveAccept(ctx context.Context, id string, opt
 //
 // Ends the chat for both sides.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *ChannelsService) ChannelsLiveClose(ctx context.Context, id string, opts ...RequestOption) (*ChannelsLiveSessionDto, error) {
 	return send[ChannelsLiveSessionDto](ctx, s.c, Request{Method: "POST", Path: "/v1/channels/live/sessions/{id}/close", PathParams: map[string]string{"id": id}, Idempotent: true}, opts)
 }
@@ -5619,7 +5806,7 @@ func (s *ChannelsService) ChannelsLiveClose(ctx context.Context, id string, opts
 //
 // The caller's live chats, plus every open chat for managers. Polling it keeps the caller online for new chats.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *ChannelsService) ChannelsLiveInbox(ctx context.Context, opts ...RequestOption) (*ChannelsLiveInboxDto, error) {
 	return send[ChannelsLiveInboxDto](ctx, s.c, Request{Method: "GET", Path: "/v1/channels/live/inbox"}, opts)
 }
@@ -5628,7 +5815,7 @@ func (s *ChannelsService) ChannelsLiveInbox(ctx context.Context, opts ...Request
 //
 // A manager takes over any open chat: the AI stops and the manager talks to the visitor.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *ChannelsService) ChannelsLiveJoin(ctx context.Context, id string, opts ...RequestOption) (*ChannelsLiveSessionDto, error) {
 	return send[ChannelsLiveSessionDto](ctx, s.c, Request{Method: "POST", Path: "/v1/channels/live/sessions/{id}/join", PathParams: map[string]string{"id": id}, Idempotent: true}, opts)
 }
@@ -5646,7 +5833,7 @@ func (s *ChannelsService) ChannelsLivePoll(ctx context.Context, tenantSlug strin
 //
 // Sends the rep's message to the visitor.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *ChannelsService) ChannelsLiveSend(ctx context.Context, id string, body *ChannelsLiveSendRequest3, opts ...RequestOption) (*ChannelsLiveSessionDto, error) {
 	return send[ChannelsLiveSessionDto](ctx, s.c, Request{Method: "POST", Path: "/v1/channels/live/sessions/{id}/messages", PathParams: map[string]string{"id": id}, Body: body, Idempotent: true}, opts)
 }
@@ -5655,7 +5842,7 @@ func (s *ChannelsService) ChannelsLiveSend(ctx context.Context, id string, body 
 //
 // Says whether the caller takes live chats while their inbox is open.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *ChannelsService) ChannelsLiveSetAvailability(ctx context.Context, body *ChannelsLiveSetAvailabilityRequest, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "PUT", Path: "/v1/channels/live/availability", Body: body}, opts)
 }
@@ -5664,7 +5851,7 @@ func (s *ChannelsService) ChannelsLiveSetAvailability(ctx context.Context, body 
 //
 // Posts the rep's instant meeting link in the chat.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *ChannelsService) ChannelsLiveVideo(ctx context.Context, id string, opts ...RequestOption) (*ChannelsLiveSessionDto, error) {
 	return send[ChannelsLiveSessionDto](ctx, s.c, Request{Method: "POST", Path: "/v1/channels/live/sessions/{id}/video", PathParams: map[string]string{"id": id}, Idempotent: true}, opts)
 }
@@ -5691,7 +5878,7 @@ func (s *ChannelsService) ChannelsPublicChatOptions(ctx context.Context, booking
 //
 // Turns live chat (with the team that takes chats and seconds to accept) and instant phone connect (team, number to call from, routing forms) on or off. Fields left out keep their value.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *ChannelsService) ChannelsPutEngagement(ctx context.Context, body *ChannelsPutEngagementRequest, opts ...RequestOption) (*ChannelsEngagementDto, error) {
 	return send[ChannelsEngagementDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/channels/engagement", Body: body}, opts)
 }
@@ -5700,7 +5887,7 @@ func (s *ChannelsService) ChannelsPutEngagement(ctx context.Context, body *Chann
 //
 // Saves the LINE channel access token and secret after checking them with LINE. Clients can then get booking notices on LINE.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *ChannelsService) ChannelsPutLine(ctx context.Context, body *ChannelsPutLineRequest, opts ...RequestOption) (*ChannelsLineDto, error) {
 	return send[ChannelsLineDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/channels/line", Body: body}, opts)
 }
@@ -5709,7 +5896,7 @@ func (s *ChannelsService) ChannelsPutLine(ctx context.Context, body *ChannelsPut
 //
 // Turns the bot or Zoom auto-record on for an event type. Requires recording consent to be on, or the every-participant rule for groups.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *ChannelsService) ChannelsPutNotetakerEvent(ctx context.Context, id string, body *ChannelsPutNotetakerEventRequest, opts ...RequestOption) (*ChannelsNotetakerEventDto, error) {
 	return send[ChannelsNotetakerEventDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/channels/notetaker/events/{id}", PathParams: map[string]string{"id": id}, Body: body}, opts)
 }
@@ -5718,7 +5905,7 @@ func (s *ChannelsService) ChannelsPutNotetakerEvent(ctx context.Context, id stri
 //
 // Changes those settings. A monthly AI turn cap above the plan's maximum is saved as that maximum. Switching on phone, enrichment or the notetaker needs an admin to accept that the legal review is their organization's.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *ChannelsService) ChannelsPutSettings(ctx context.Context, body *ChannelsPutSettingsRequest, opts ...RequestOption) (*ChannelsSettingsDto, error) {
 	return send[ChannelsSettingsDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/channels/settings", Body: body}, opts)
 }
@@ -5745,7 +5932,7 @@ func (s *ChannelsService) ChannelsSendChatMessage(ctx context.Context, tenantSlu
 //
 // "agent" answers with the AI; "forward" rings a person and texts a booking link to callers nobody answered.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *ChannelsService) ChannelsSetPhoneNumberMode(ctx context.Context, id string, body *ChannelsPhoneNumberModeRequest, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "PUT", Path: "/v1/channels/phone-numbers/{id}/mode", PathParams: map[string]string{"id": id}, Body: body}, opts)
 }
@@ -5839,7 +6026,7 @@ func (s *ChannelsService) ChannelsStartChat(ctx context.Context, tenantSlug stri
 //
 // Changes an experience. A bot's script is checked: every step it goes to must exist, and a routing form end must have each answer's field.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *ChannelsService) ChannelsUpdateExperience(ctx context.Context, id string, body *ChannelsUpdateExperienceRequest, opts ...RequestOption) (*ChannelsExperienceDto, error) {
 	return send[ChannelsExperienceDto](ctx, s.c, Request{Method: "PATCH", Path: "/v1/channels/experiences/{id}", PathParams: map[string]string{"id": id}, Body: body}, opts)
 }
@@ -5851,7 +6038,7 @@ type ClassOperationsService struct{ c *Client }
 //
 // Returns the spots people can pick in a class. Empty means pick-a-spot is off.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `services:read` scope.
 func (s *ClassOperationsService) ParityGetClassLayout(ctx context.Context, id string, opts ...RequestOption) (*ParityClassLayoutDto, error) {
 	return send[ParityClassLayoutDto](ctx, s.c, Request{Method: "GET", Path: "/v1/parity/classes/{id}/layout", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -5882,7 +6069,7 @@ func (p *ParityGetRosterParams) query() map[string]any {
 //
 // Lists who is booked on a class session, with check-in and spot, for the front desk.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `services:read` scope.
 func (s *ClassOperationsService) ParityGetRoster(ctx context.Context, id string, params *ParityGetRosterParams, opts ...RequestOption) (*ParityGetRosterResponse, error) {
 	return send[ParityGetRosterResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/parity/class-sessions/{id}/roster", PathParams: map[string]string{"id": id}, Query: params.query()}, opts)
 }
@@ -5928,7 +6115,7 @@ func (s *ClassOperationsService) ParityPublicSpots(ctx context.Context, id strin
 //
 // Sets the labelled spots people can pick in a class. An empty list turns pick-a-spot off.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `services:write` scope.
 func (s *ClassOperationsService) ParityPutClassLayout(ctx context.Context, id string, body *ParityPutClassLayoutRequest, opts ...RequestOption) (*ParityClassLayoutDto, error) {
 	return send[ParityClassLayoutDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/parity/classes/{id}/layout", PathParams: map[string]string{"id": id}, Body: body}, opts)
 }
@@ -5937,7 +6124,7 @@ func (s *ClassOperationsService) ParityPutClassLayout(ctx context.Context, id st
 //
 // Marks a person on a booking as arrived, or takes the mark back.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:write` scope.
 func (s *ClassOperationsService) ParitySetCheckIn(ctx context.Context, id string, body *ParityCheckInRequest, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "PUT", Path: "/v1/parity/bookings/{id}/check-in", PathParams: map[string]string{"id": id}, Body: body}, opts)
 }
@@ -5949,7 +6136,7 @@ type ClientRecordsService struct{ c *Client }
 //
 // Removes a client file for good.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:write` scope.
 func (s *ClientRecordsService) ParityDeleteClientFile(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/parity/client-files/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -5958,7 +6145,7 @@ func (s *ClientRecordsService) ParityDeleteClientFile(ctx context.Context, id st
 //
 // Returns a client file's content as base64. The read is written to the audit log. For big files use parityGetClientFileLink.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:read` scope.
 func (s *ClientRecordsService) ParityGetClientFile(ctx context.Context, id string, opts ...RequestOption) (*ParityFileContentDto, error) {
 	return send[ParityFileContentDto](ctx, s.c, Request{Method: "GET", Path: "/v1/parity/client-files/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -5967,7 +6154,7 @@ func (s *ClientRecordsService) ParityGetClientFile(ctx context.Context, id strin
 //
 // Returns a link that downloads the file as an attachment for the next 5 minutes. The read is written to the audit log.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:read` scope.
 func (s *ClientRecordsService) ParityGetClientFileLink(ctx context.Context, id string, opts ...RequestOption) (*ParityFileLinkDto, error) {
 	return send[ParityFileLinkDto](ctx, s.c, Request{Method: "POST", Path: "/v1/parity/client-files/{id}/link", PathParams: map[string]string{"id": id}, Idempotent: true}, opts)
 }
@@ -6000,7 +6187,7 @@ func (p *ParityListClientFilesParams) query() map[string]any {
 //
 // Lists files kept for a client. Hosts see clients they have bookings with; others need bookings:manage_all.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:read` scope.
 func (s *ClientRecordsService) ParityListClientFiles(ctx context.Context, params *ParityListClientFilesParams, opts ...RequestOption) (*ParityListClientFilesResponse, error) {
 	return send[ParityListClientFilesResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/parity/client-files", Query: params.query()}, opts)
 }
@@ -6038,7 +6225,7 @@ func (p *ParityListSoapNotesParams) query() map[string]any {
 //
 // Lists a client's clinical notes, decrypted. The read is written to the audit log.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:read` scope.
 func (s *ClientRecordsService) ParityListSoapNotes(ctx context.Context, params *ParityListSoapNotesParams, opts ...RequestOption) (*ParityListSoapNotesResponse, error) {
 	return send[ParityListSoapNotesResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/parity/soap-notes", Query: params.query()}, opts)
 }
@@ -6052,7 +6239,7 @@ func (s *ClientRecordsService) ParityListSoapNotesIter(ctx context.Context, para
 //
 // Creates or changes the clinical note of a booking the caller manages. A signed note can't change.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:write` scope.
 func (s *ClientRecordsService) ParitySaveSoapNote(ctx context.Context, body *ParitySaveSoapRequest, opts ...RequestOption) (*ParitySoapNoteDto, error) {
 	return send[ParitySoapNoteDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/parity/soap-notes", Body: body}, opts)
 }
@@ -6061,7 +6248,7 @@ func (s *ClientRecordsService) ParitySaveSoapNote(ctx context.Context, body *Par
 //
 // Makes a clinical note final.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:write` scope.
 func (s *ClientRecordsService) ParitySignSoapNote(ctx context.Context, id string, opts ...RequestOption) (*ParitySoapNoteDto, error) {
 	return send[ParitySoapNoteDto](ctx, s.c, Request{Method: "POST", Path: "/v1/parity/soap-notes/{id}/sign", PathParams: map[string]string{"id": id}, Idempotent: true}, opts)
 }
@@ -6079,7 +6266,7 @@ func (s *ClientRecordsService) ParityStartAnswerUpload(ctx context.Context, id s
 //
 // Returns a URL valid for 15 minutes. PUT the file's bytes there with the given headers; the answer is the stored file. Files are encrypted at rest, up to PARITY_MAX_UPLOAD_BYTES.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:write` scope.
 func (s *ClientRecordsService) ParityStartClientFileUpload(ctx context.Context, body *ParityStartClientFileUploadRequest, opts ...RequestOption) (*ParityUploadTicketDto, error) {
 	return send[ParityUploadTicketDto](ctx, s.c, Request{Method: "POST", Path: "/v1/parity/client-files/uploads", Body: body, Idempotent: true}, opts)
 }
@@ -6088,7 +6275,7 @@ func (s *ClientRecordsService) ParityStartClientFileUpload(ctx context.Context, 
 //
 // Stores a small file for a client from base64, encrypted at rest. The size limit is in PARITY_MAX_FILE_BYTES; bigger files use parityStartClientFileUpload.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:write` scope.
 func (s *ClientRecordsService) ParityUploadClientFile(ctx context.Context, body *ParityUploadFileRequest, opts ...RequestOption) (*ParityClientFileDto, error) {
 	return send[ParityClientFileDto](ctx, s.c, Request{Method: "POST", Path: "/v1/parity/client-files", Body: body, Idempotent: true}, opts)
 }
@@ -6118,7 +6305,7 @@ func (s *CommerceService) CommerceCancelClassSession(ctx context.Context, id str
 //
 // Charges an invoice to the customer's saved card. Moves real money, so API keys cannot call it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `payments:write` scope.
 func (s *CommerceService) CommerceChargeInvoiceCard(ctx context.Context, id string, body *CommerceChargeCardRequest, opts ...RequestOption) (*CommerceInvoiceDto, error) {
 	return send[CommerceInvoiceDto](ctx, s.c, Request{Method: "POST", Path: "/v1/commerce/invoices/{id}/charge-card", PathParams: map[string]string{"id": id}, Body: body, Idempotent: true}, opts)
 }
@@ -6127,7 +6314,7 @@ func (s *CommerceService) CommerceChargeInvoiceCard(ctx context.Context, id stri
 //
 // Stores PayPal credentials and the webhook id PayPal shows.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `payments:write` scope.
 func (s *CommerceService) CommerceConnectPaypal(ctx context.Context, body *CommercePaypalConnectRequest, opts ...RequestOption) (*CommercePaypalStatusDto, error) {
 	return send[CommercePaypalStatusDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/commerce/paypal", Body: body}, opts)
 }
@@ -6258,7 +6445,7 @@ func (s *CommerceService) CommerceDeactivateTaxRate(ctx context.Context, id stri
 //
 // Stops taking PayPal payments.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `payments:write` scope.
 func (s *CommerceService) CommerceDisconnectPaypal(ctx context.Context, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/commerce/paypal"}, opts)
 }
@@ -7268,7 +7455,7 @@ type ConnectionsService struct{ c *Client }
 //
 // Removes a system and its stored credentials.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *ConnectionsService) ParityDeleteConnector(ctx context.Context, kind string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/parity/connectors/{kind}", PathParams: map[string]string{"kind": kind}}, opts)
 }
@@ -7277,7 +7464,7 @@ func (s *ConnectionsService) ParityDeleteConnector(ctx context.Context, kind str
 //
 // Says whether USD PayPal checkouts open Venmo.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `payments:read` scope.
 func (s *ConnectionsService) ParityGetVenmo(ctx context.Context, opts ...RequestOption) (*ParityVenmoDto, error) {
 	return send[ParityVenmoDto](ctx, s.c, Request{Method: "GET", Path: "/v1/parity/venmo"}, opts)
 }
@@ -7286,7 +7473,7 @@ func (s *ConnectionsService) ParityGetVenmo(ctx context.Context, opts ...Request
 //
 // Returns the caller's Vital user id and sleep threshold, and where the organization points Vital's webhook.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *ConnectionsService) ParityGetVital(ctx context.Context, opts ...RequestOption) (*ParityVitalSettingsDto, error) {
 	return send[ParityVitalSettingsDto](ctx, s.c, Request{Method: "GET", Path: "/v1/parity/vital"}, opts)
 }
@@ -7317,7 +7504,7 @@ func (p *ParityListConnectorsParams) query() map[string]any {
 //
 // Lists connected marketing, sales, HR and Square accounts with their last sync. Credentials are never returned.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *ConnectionsService) ParityListConnectors(ctx context.Context, params *ParityListConnectorsParams, opts ...RequestOption) (*ParityListConnectorsResponse, error) {
 	return send[ParityListConnectorsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/parity/connectors", Query: params.query()}, opts)
 }
@@ -7331,7 +7518,7 @@ func (s *ConnectionsService) ParityListConnectorsIter(ctx context.Context, param
 //
 // Stores a system's credentials encrypted.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *ConnectionsService) ParityPutConnector(ctx context.Context, body *ParityPutConnectorRequest, opts ...RequestOption) (*ParityConnectorDto, error) {
 	return send[ParityConnectorDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/parity/connectors", Body: body}, opts)
 }
@@ -7340,7 +7527,7 @@ func (s *ConnectionsService) ParityPutConnector(ctx context.Context, body *Parit
 //
 // Turns Venmo on or off for USD PayPal checkouts.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `payments:write` scope.
 func (s *ConnectionsService) ParityPutVenmo(ctx context.Context, body *ParityVenmoDto2, opts ...RequestOption) (*ParityVenmoDto, error) {
 	return send[ParityVenmoDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/parity/venmo", Body: body}, opts)
 }
@@ -7349,7 +7536,7 @@ func (s *ConnectionsService) ParityPutVenmo(ctx context.Context, body *ParityVen
 //
 // Links the caller's Vital user id. A night under the threshold asks that day's invitees to pick a new time, once per day. A null id unlinks.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *ConnectionsService) ParityPutVital(ctx context.Context, body *ParityPutVitalSettingsRequest, opts ...RequestOption) (*ParityVitalSettingsDto, error) {
 	return send[ParityVitalSettingsDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/parity/vital", Body: body}, opts)
 }
@@ -7358,7 +7545,7 @@ func (s *ConnectionsService) ParityPutVital(ctx context.Context, body *ParityPut
 //
 // Reads time off and people from an HR system and returns what it found.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *ConnectionsService) ParitySyncConnector(ctx context.Context, kind string, opts ...RequestOption) (*ParityConnectorDto, error) {
 	return send[ParityConnectorDto](ctx, s.c, Request{Method: "POST", Path: "/v1/parity/connectors/{kind}/sync", PathParams: map[string]string{"kind": kind}, Idempotent: true}, opts)
 }
@@ -7370,7 +7557,7 @@ type ContactListsService struct{ c *Client }
 //
 // Creates an empty named contact list.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:write` scope.
 func (s *ContactListsService) ParityCreateContactList(ctx context.Context, body *ParityCreateContactListRequest, opts ...RequestOption) (*ParityContactListDto, error) {
 	return send[ParityContactListDto](ctx, s.c, Request{Method: "POST", Path: "/v1/parity/contact-lists", Body: body, Idempotent: true}, opts)
 }
@@ -7379,7 +7566,7 @@ func (s *ContactListsService) ParityCreateContactList(ctx context.Context, body 
 //
 // Emails the caller at the chosen time to get back to someone.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:write` scope.
 func (s *ContactListsService) ParityCreateReminder(ctx context.Context, body *ParityCreateReminderRequest, opts ...RequestOption) (*ParityContactReminderDto, error) {
 	return send[ParityContactReminderDto](ctx, s.c, Request{Method: "POST", Path: "/v1/parity/contact-reminders", Body: body, Idempotent: true}, opts)
 }
@@ -7388,7 +7575,7 @@ func (s *ContactListsService) ParityCreateReminder(ctx context.Context, body *Pa
 //
 // Removes a contact list; the contacts themselves stay.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:write` scope.
 func (s *ContactListsService) ParityDeleteContactList(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/parity/contact-lists/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -7397,7 +7584,7 @@ func (s *ContactListsService) ParityDeleteContactList(ctx context.Context, id st
 //
 // Cancels one of the caller's contact reminders.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:write` scope.
 func (s *ContactListsService) ParityDeleteReminder(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/parity/contact-reminders/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -7428,7 +7615,7 @@ func (p *ParityListContactListsParams) query() map[string]any {
 //
 // Lists the organization's named contact lists with their addresses.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:read` scope.
 func (s *ContactListsService) ParityListContactLists(ctx context.Context, params *ParityListContactListsParams, opts ...RequestOption) (*ParityListContactListsResponse, error) {
 	return send[ParityListContactListsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/parity/contact-lists", Query: params.query()}, opts)
 }
@@ -7464,7 +7651,7 @@ func (p *ParityListRemindersParams) query() map[string]any {
 //
 // Lists the caller's reminders to get back to someone.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:read` scope.
 func (s *ContactListsService) ParityListReminders(ctx context.Context, params *ParityListRemindersParams, opts ...RequestOption) (*ParityListRemindersResponse, error) {
 	return send[ParityListRemindersResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/parity/contact-reminders", Query: params.query()}, opts)
 }
@@ -7478,7 +7665,7 @@ func (s *ContactListsService) ParityListRemindersIter(ctx context.Context, param
 //
 // Replaces the addresses on a contact list.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:write` scope.
 func (s *ContactListsService) ParitySetListMembers(ctx context.Context, id string, body *ParitySetListMembersRequest, opts ...RequestOption) (*ParityContactListDto, error) {
 	return send[ParityContactListDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/parity/contact-lists/{id}/members", PathParams: map[string]string{"id": id}, Body: body}, opts)
 }
@@ -7558,7 +7745,7 @@ func (s *ContactsService) ContactsCreate(ctx context.Context, body *ContactsCrea
 //
 // Adds a rule that runs on every new booking, or only on one event type. Needs org:manage.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:write` scope.
 func (s *ContactsService) ContactsCreateAutomation(ctx context.Context, body *ContactsAutomationRequest, opts ...RequestOption) (*ContactsAutomationDto, error) {
 	return send[ContactsAutomationDto](ctx, s.c, Request{Method: "POST", Path: "/v1/contacts/automations", Body: body, Idempotent: true}, opts)
 }
@@ -7585,7 +7772,7 @@ func (s *ContactsService) ContactsCreateOpportunity(ctx context.Context, body *C
 //
 // Creates a contact list whose members are the contacts matching the criteria, recomputed on every read.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:write` scope.
 func (s *ContactsService) ContactsCreateSmartList(ctx context.Context, body *ContactsSmartListRequest, opts ...RequestOption) (*ParityContactListDto, error) {
 	return send[ParityContactListDto](ctx, s.c, Request{Method: "POST", Path: "/v1/contacts/smart-lists", Body: body, Idempotent: true}, opts)
 }
@@ -7594,7 +7781,7 @@ func (s *ContactsService) ContactsCreateSmartList(ctx context.Context, body *Con
 //
 // Saves the current contact filters and sort under a name, optionally shared.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:write` scope.
 func (s *ContactsService) ContactsCreateView(ctx context.Context, body *ContactsViewRequest, opts ...RequestOption) (*ContactsViewDto, error) {
 	return send[ContactsViewDto](ctx, s.c, Request{Method: "POST", Path: "/v1/contacts/views", Body: body, Idempotent: true}, opts)
 }
@@ -7612,7 +7799,7 @@ func (s *ContactsService) ContactsDelete(ctx context.Context, id string, opts ..
 //
 // Removes a contact automation.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:write` scope.
 func (s *ContactsService) ContactsDeleteAutomation(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/contacts/automations/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -7639,7 +7826,7 @@ func (s *ContactsService) ContactsDeleteOpportunity(ctx context.Context, id stri
 //
 // Removes one of the caller's saved views.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:write` scope.
 func (s *ContactsService) ContactsDeleteView(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/contacts/views/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -7728,7 +7915,7 @@ func (p *ContactsFocusParams) query() map[string]any {
 //
 // Suggests stage updates, check-ins for idle opportunities and booking links for new leads. Nothing changes until the caller acts.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:read` scope.
 func (s *ContactsService) ContactsFocus(ctx context.Context, params *ContactsFocusParams, opts ...RequestOption) (*ContactsFocusResponse, error) {
 	return send[ContactsFocusResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/contacts/focus", Query: params.query()}, opts)
 }
@@ -7751,7 +7938,7 @@ func (s *ContactsService) ContactsFormIntake(ctx context.Context, token string, 
 //
 // Returns everything held about one contact, to answer a data access request.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:read` scope.
 func (s *ContactsService) ContactsGdprExport(ctx context.Context, id string, opts ...RequestOption) (*ContactsGdprExportDto, error) {
 	return send[ContactsGdprExportDto](ctx, s.c, Request{Method: "GET", Path: "/v1/contacts/{id}/gdpr-export", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -7915,7 +8102,7 @@ func (p *ContactsListAutomationsParams) query() map[string]any {
 //
 // Lists rules that tag, list, map answers, set status or owner, or open an opportunity when a booking is made.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:read` scope.
 func (s *ContactsService) ContactsListAutomations(ctx context.Context, params *ContactsListAutomationsParams, opts ...RequestOption) (*ContactsListAutomationsResponse, error) {
 	return send[ContactsListAutomationsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/contacts/automations", Query: params.query()}, opts)
 }
@@ -8107,7 +8294,7 @@ func (p *ContactsListViewsParams) query() map[string]any {
 //
 // Lists the caller's saved contact filters and the ones shared with the organization.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:read` scope.
 func (s *ContactsService) ContactsListViews(ctx context.Context, params *ContactsListViewsParams, opts ...RequestOption) (*ContactsListViewsResponse, error) {
 	return send[ContactsListViewsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/contacts/views", Query: params.query()}, opts)
 }
@@ -8222,6 +8409,57 @@ func (s *EventTypesService) CreateEventType(ctx context.Context, body *CreateEve
 	return send[EventTypeDto](ctx, s.c, Request{Method: "POST", Path: "/v1/event-types", Body: body, Idempotent: true}, opts)
 }
 
+// CrosslyCancelOccurrence Cancel one occurrence
+//
+// Cancels every live booking at that occurrence and marks it cancelled. Pass notify false to skip the invitee emails. Sends occurrence.cancelled and booking.cancelled for each booking. Cancelling twice is harmless.
+//
+// Needs a session, or an API key or OAuth token with the `event_types:write` scope.
+func (s *EventTypesService) CrosslyCancelOccurrence(ctx context.Context, id string, occurrenceId string, body *CrosslyCancelOccurrenceRequest, opts ...RequestOption) (*CrosslyCancelOccurrenceResponse, error) {
+	return send[CrosslyCancelOccurrenceResponse](ctx, s.c, Request{Method: "POST", Path: "/v1/event-types/{id}/occurrences/{occurrenceId}/cancel", PathParams: map[string]string{"id": id, "occurrenceId": occurrenceId}, Body: body, Idempotent: true}, opts)
+}
+
+// CrosslyListOccurrencesParams holds the query parameters of CrosslyListOccurrences.
+type CrosslyListOccurrencesParams struct {
+	// Start of the window, an ISO 8601 instant.
+	From string
+	// End of the window (exclusive); at most 366 days after `from`.
+	To string
+	// The `nextCursor` of the previous page. Omit for the first page. Treat it as opaque.
+	Cursor *string
+	// Most items to return on this page. API keys and OAuth tokens default to 100.
+	Limit *int64
+}
+
+func (p *CrosslyListOccurrencesParams) query() map[string]any {
+	q := map[string]any{}
+	if p == nil {
+		return q
+	}
+	q["from"] = p.From
+	q["to"] = p.To
+	if p.Cursor != nil {
+		q["cursor"] = *p.Cursor
+	}
+	if p.Limit != nil {
+		q["limit"] = *p.Limit
+	}
+	return q
+}
+
+// CrosslyListOccurrences List occurrences of an event type
+//
+// Returns the occurrences of an event type within a window of at most 366 days: its recurrence rule (interval, until, count, byWeekday) expanded from the first occurrence, plus every start that has bookings. Each has seats left and whether the host cancelled it.
+//
+// Needs a session, or an API key or OAuth token with the `event_types:read` scope.
+func (s *EventTypesService) CrosslyListOccurrences(ctx context.Context, id string, params *CrosslyListOccurrencesParams, opts ...RequestOption) (*CrosslyListOccurrencesResponse, error) {
+	return send[CrosslyListOccurrencesResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/event-types/{id}/occurrences", PathParams: map[string]string{"id": id}, Query: params.query()}, opts)
+}
+
+// CrosslyListOccurrencesIter iterates every item of CrosslyListOccurrences, fetching pages as needed.
+func (s *EventTypesService) CrosslyListOccurrencesIter(ctx context.Context, id string, params *CrosslyListOccurrencesParams, opts ...RequestOption) iter.Seq2[CrosslyOccurrenceDto, error] {
+	return paginate[CrosslyOccurrenceDto](ctx, s.c, Request{Method: "GET", Path: "/v1/event-types/{id}/occurrences", PathParams: map[string]string{"id": id}, Query: params.query()}, opts)
+}
+
 // DeleteEventType Delete an event type
 //
 // Removes an event type so it can no longer be booked. Its public link stops working.
@@ -8324,6 +8562,7 @@ func (s *EventTypesService) HostopsPutEventTypeHosts(ctx context.Context, id str
 // ListEventTypesParams holds the query parameters of ListEventTypes.
 type ListEventTypesParams struct {
 	IncludeHidden *string
+	ExternalId *string
 	// The `nextCursor` of the previous page. Omit for the first page. Treat it as opaque.
 	Cursor *string
 	// Most items to return on this page. API keys and OAuth tokens default to 100.
@@ -8337,6 +8576,9 @@ func (p *ListEventTypesParams) query() map[string]any {
 	}
 	if p.IncludeHidden != nil {
 		q["includeHidden"] = *p.IncludeHidden
+	}
+	if p.ExternalId != nil {
+		q["externalId"] = *p.ExternalId
 	}
 	if p.Cursor != nil {
 		q["cursor"] = *p.Cursor
@@ -8388,6 +8630,75 @@ func (s *EventTypesService) UpdateEventType(ctx context.Context, id string, body
 	return send[EventTypeDto](ctx, s.c, Request{Method: "PATCH", Path: "/v1/event-types/{id}", PathParams: map[string]string{"id": id}, Body: body}, opts)
 }
 
+// ExternalEventsService groups the External events operations.
+type ExternalEventsService struct{ c *Client }
+
+// CrosslyDeleteExternalEvent Delete an external event
+//
+// Removes the event and stops it blocking time. Sends external_event.deleted.
+//
+// Needs a session, or an API key or OAuth token with the `availability:write` scope.
+func (s *ExternalEventsService) CrosslyDeleteExternalEvent(ctx context.Context, externalId string, opts ...RequestOption) (*Ok, error) {
+	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/external-events/{externalId}", PathParams: map[string]string{"externalId": externalId}}, opts)
+}
+
+// CrosslyListExternalEventsParams holds the query parameters of CrosslyListExternalEvents.
+type CrosslyListExternalEventsParams struct {
+	From *string
+	To *string
+	Kind *string
+	// The `nextCursor` of the previous page. Omit for the first page. Treat it as opaque.
+	Cursor *string
+	// Most items to return on this page. API keys and OAuth tokens default to 100.
+	Limit *int64
+}
+
+func (p *CrosslyListExternalEventsParams) query() map[string]any {
+	q := map[string]any{}
+	if p == nil {
+		return q
+	}
+	if p.From != nil {
+		q["from"] = *p.From
+	}
+	if p.To != nil {
+		q["to"] = *p.To
+	}
+	if p.Kind != nil {
+		q["kind"] = *p.Kind
+	}
+	if p.Cursor != nil {
+		q["cursor"] = *p.Cursor
+	}
+	if p.Limit != nil {
+		q["limit"] = *p.Limit
+	}
+	return q
+}
+
+// CrosslyListExternalEvents List external events
+//
+// Returns events pushed from other systems, optionally those overlapping a window and of one kind.
+//
+// Needs a session, or an API key or OAuth token with the `availability:read` scope.
+func (s *ExternalEventsService) CrosslyListExternalEvents(ctx context.Context, params *CrosslyListExternalEventsParams, opts ...RequestOption) (*CrosslyListExternalEventsResponse, error) {
+	return send[CrosslyListExternalEventsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/external-events", Query: params.query()}, opts)
+}
+
+// CrosslyListExternalEventsIter iterates every item of CrosslyListExternalEvents, fetching pages as needed.
+func (s *ExternalEventsService) CrosslyListExternalEventsIter(ctx context.Context, params *CrosslyListExternalEventsParams, opts ...RequestOption) iter.Seq2[CrosslyExternalEventDto, error] {
+	return paginate[CrosslyExternalEventDto](ctx, s.c, Request{Method: "GET", Path: "/v1/external-events", Query: params.query()}, opts)
+}
+
+// CrosslyPutExternalEvent Create or update an external event
+//
+// Upserts an event by your own id. With blocksAvailability true it is busy time for every host of the organization. Sends external_event.upserted.
+//
+// Needs a session, or an API key or OAuth token with the `availability:write` scope.
+func (s *ExternalEventsService) CrosslyPutExternalEvent(ctx context.Context, externalId string, body *CrosslyExternalEventRequest, opts ...RequestOption) (*CrosslyExternalEventDto, error) {
+	return send[CrosslyExternalEventDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/external-events/{externalId}", PathParams: map[string]string{"externalId": externalId}, Body: body}, opts)
+}
+
 // FollowUpsService groups the Follow-ups operations.
 type FollowUpsService struct{ c *Client }
 
@@ -8395,7 +8706,7 @@ type FollowUpsService struct{ c *Client }
 //
 // Returns which automatic follow-ups the organization has turned on.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `event_types:read` scope.
 func (s *FollowUpsService) ParityGetFollowups(ctx context.Context, opts ...RequestOption) (*ParityFollowupsDto, error) {
 	return send[ParityFollowupsDto](ctx, s.c, Request{Method: "GET", Path: "/v1/parity/followups"}, opts)
 }
@@ -8404,7 +8715,7 @@ func (s *FollowUpsService) ParityGetFollowups(ctx context.Context, opts ...Reque
 //
 // Turns on emails for forms left without a booking, alerts for SLA overruns, and no-show marking from video reports.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `event_types:write` scope.
 func (s *FollowUpsService) ParityPutFollowups(ctx context.Context, body *ParityPutFollowupsRequest, opts ...RequestOption) (*ParityFollowupsDto, error) {
 	return send[ParityFollowupsDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/parity/followups", Body: body}, opts)
 }
@@ -8416,7 +8727,7 @@ type GoogleWorkspaceService struct{ c *Client }
 //
 // Creates a Google Task on the booking's day for a booking the caller hosts. Running it again returns the same task. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *GoogleWorkspaceService) CalconnectBookingTask(ctx context.Context, body *CalconnectBookingTaskRequest, opts ...RequestOption) (*CalconnectGoogleTaskDto, error) {
 	return send[CalconnectGoogleTaskDto](ctx, s.c, Request{Method: "POST", Path: "/v1/calconnect/google/tasks", Body: body, Idempotent: true}, opts)
 }
@@ -8425,7 +8736,7 @@ func (s *GoogleWorkspaceService) CalconnectBookingTask(ctx context.Context, body
 //
 // Marks a task completed or open here and in Google Tasks. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *GoogleWorkspaceService) CalconnectCompleteTask(ctx context.Context, id string, body *CalconnectCompleteTaskRequest, opts ...RequestOption) (*CalconnectGoogleTaskDto, error) {
 	return send[CalconnectGoogleTaskDto](ctx, s.c, Request{Method: "POST", Path: "/v1/calconnect/google/tasks/{id}/complete", PathParams: map[string]string{"id": id}, Body: body, Idempotent: true}, opts)
 }
@@ -8456,7 +8767,7 @@ func (p *CalconnectContactEmailsParams) query() map[string]any {
 //
 // Returns the latest mail between the caller's Gmail and any address of the contact: subject, a short snippet, direction and time. Only the caller's own mailbox is shown. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *GoogleWorkspaceService) CalconnectContactEmails(ctx context.Context, id string, params *CalconnectContactEmailsParams, opts ...RequestOption) (*CalconnectContactEmailsResponse, error) {
 	return send[CalconnectContactEmailsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/calconnect/google/contacts/{id}/emails", PathParams: map[string]string{"id": id}, Query: params.query()}, opts)
 }
@@ -8470,7 +8781,7 @@ func (s *GoogleWorkspaceService) CalconnectContactEmailsIter(ctx context.Context
 //
 // Hides a recommended follow-up until a newer email with that contact arrives.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *GoogleWorkspaceService) CalconnectDismissFollowup(ctx context.Context, body *AccountsAddSecondaryEmailRequest, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "POST", Path: "/v1/calconnect/google/followups/dismiss", Body: body, Idempotent: true}, opts)
 }
@@ -8479,7 +8790,7 @@ func (s *GoogleWorkspaceService) CalconnectDismissFollowup(ctx context.Context, 
 //
 // Queues a copy of the booking's attached files and its transcript to the caller's Drive folder. Files already copied are skipped. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *GoogleWorkspaceService) CalconnectDriveCopyBooking(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "POST", Path: "/v1/calconnect/google/drive/bookings/{id}", PathParams: map[string]string{"id": id}, Idempotent: true}, opts)
 }
@@ -8488,7 +8799,7 @@ func (s *GoogleWorkspaceService) CalconnectDriveCopyBooking(ctx context.Context,
 //
 // Creates a Google Task to follow up with the contact, due today, and dismisses the recommendation. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *GoogleWorkspaceService) CalconnectFollowupTask(ctx context.Context, body *AccountsAddSecondaryEmailRequest, opts ...RequestOption) (*CalconnectGoogleTaskDto, error) {
 	return send[CalconnectGoogleTaskDto](ctx, s.c, Request{Method: "POST", Path: "/v1/calconnect/google/followups/task", Body: body, Idempotent: true}, opts)
 }
@@ -8497,7 +8808,7 @@ func (s *GoogleWorkspaceService) CalconnectFollowupTask(ctx context.Context, bod
 //
 // Returns Google's consent URL asking for the extra scopes of the chosen features on top of calendar access. Scopes granted before are kept. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *GoogleWorkspaceService) CalconnectGoogleAuthorize(ctx context.Context, body *CalconnectGoogleAuthorizeRequest, opts ...RequestOption) (*AccountsSocialUrlDto, error) {
 	return send[AccountsSocialUrlDto](ctx, s.c, Request{Method: "POST", Path: "/v1/calconnect/google/authorize", Body: body, Idempotent: true}, opts)
 }
@@ -8506,7 +8817,7 @@ func (s *GoogleWorkspaceService) CalconnectGoogleAuthorize(ctx context.Context, 
 //
 // Says which of Gmail, Google Tasks and Drive this server offers, which the caller's Google connection has been granted, and the caller's settings for them.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *GoogleWorkspaceService) CalconnectGoogleStatus(ctx context.Context, opts ...RequestOption) (*CalconnectGoogleStatusDto, error) {
 	return send[CalconnectGoogleStatusDto](ctx, s.c, Request{Method: "GET", Path: "/v1/calconnect/google"}, opts)
 }
@@ -8515,7 +8826,7 @@ func (s *GoogleWorkspaceService) CalconnectGoogleStatus(ctx context.Context, opt
 //
 // Queues a Gmail read and a Google Tasks completion check for the caller instead of waiting for the next 15-minute run.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *GoogleWorkspaceService) CalconnectGoogleSyncNow(ctx context.Context, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "POST", Path: "/v1/calconnect/google/sync", Idempotent: true}, opts)
 }
@@ -8524,7 +8835,7 @@ func (s *GoogleWorkspaceService) CalconnectGoogleSyncNow(ctx context.Context, op
 //
 // Turns Gmail sync, tasks from bookings and Drive copies on or off. Turning one on needs its scope on the caller's Google connection (412 missing_scope otherwise). Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *GoogleWorkspaceService) CalconnectGoogleUpdateSettings(ctx context.Context, body *CalconnectGoogleUpdateSettingsRequest, opts ...RequestOption) (*CalconnectGoogleStatusDto, error) {
 	return send[CalconnectGoogleStatusDto](ctx, s.c, Request{Method: "PATCH", Path: "/v1/calconnect/google", Body: body}, opts)
 }
@@ -8555,7 +8866,7 @@ func (p *CalconnectListDriveUploadsParams) query() map[string]any {
 //
 // Lists booking files and transcripts copied to the caller's Google Drive, with their links and any failure. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *GoogleWorkspaceService) CalconnectListDriveUploads(ctx context.Context, params *CalconnectListDriveUploadsParams, opts ...RequestOption) (*CalconnectListDriveUploadsResponse, error) {
 	return send[CalconnectListDriveUploadsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/calconnect/google/drive", Query: params.query()}, opts)
 }
@@ -8591,7 +8902,7 @@ func (p *CalconnectListFollowupsParams) query() map[string]any {
 //
 // Contacts who wrote to the caller last, or whom the caller wrote to without a reply for the set number of days, with no upcoming booking. Built on synced Gmail activity. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *GoogleWorkspaceService) CalconnectListFollowups(ctx context.Context, params *CalconnectListFollowupsParams, opts ...RequestOption) (*CalconnectListFollowupsResponse, error) {
 	return send[CalconnectListFollowupsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/calconnect/google/followups", Query: params.query()}, opts)
 }
@@ -8627,7 +8938,7 @@ func (p *CalconnectListTasksParams) query() map[string]any {
 //
 // Lists the tasks Calendoro created for the caller's bookings and follow-ups, with their status. Completing one in Google marks it completed here within 15 minutes. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *GoogleWorkspaceService) CalconnectListTasks(ctx context.Context, params *CalconnectListTasksParams, opts ...RequestOption) (*CalconnectListTasksResponse, error) {
 	return send[CalconnectListTasksResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/calconnect/google/tasks", Query: params.query()}, opts)
 }
@@ -8644,7 +8955,7 @@ type HoldsService struct{ c *Client }
 //
 // Puts a placeholder event on the caller's calendar for each offered time. Booking any of them releases the whole group; unbooked holds go when they expire.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `availability:write` scope.
 func (s *HoldsService) CalsyncCreateHolds(ctx context.Context, body *CalsyncCreateHoldsRequest, opts ...RequestOption) (*CalsyncHoldsResponse, error) {
 	return send[CalsyncHoldsResponse](ctx, s.c, Request{Method: "POST", Path: "/v1/calendar-ai/holds", Body: body, Idempotent: true}, opts)
 }
@@ -8675,7 +8986,7 @@ func (p *CalsyncListHoldsParams) query() map[string]any {
 //
 // Lists placeholder events Calendoro put on the caller's calendar for offered times.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `availability:read` scope.
 func (s *HoldsService) CalsyncListHolds(ctx context.Context, params *CalsyncListHoldsParams, opts ...RequestOption) (*CalsyncListHoldsResponse, error) {
 	return send[CalsyncListHoldsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/calendar-ai/holds", Query: params.query()}, opts)
 }
@@ -8689,7 +9000,7 @@ func (s *HoldsService) CalsyncListHoldsIter(ctx context.Context, params *Calsync
 //
 // Removes every hold in a group from the caller's calendar.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `availability:write` scope.
 func (s *HoldsService) CalsyncReleaseHolds(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/calendar-ai/holds/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -8701,7 +9012,7 @@ type ImportsService struct{ c *Client }
 //
 // Creates a poll from a Doodle export saved as CSV, with the people and answers in it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `polls:write` scope.
 func (s *ImportsService) ParityImportDoodle(ctx context.Context, body *ParityImportDoodleRequest, opts ...RequestOption) (*ParityImportDoodleDto, error) {
 	return send[ParityImportDoodleDto](ctx, s.c, Request{Method: "POST", Path: "/v1/parity/doodle-import", Body: body, Idempotent: true}, opts)
 }
@@ -9013,7 +9324,7 @@ type LinkedInLeadGenFormsService struct{ c *Client }
 //
 // Removes the organization's LinkedIn grant. Contacts already imported stay.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *LinkedInLeadGenFormsService) CrmDeleteLinkedin(ctx context.Context, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/crm/linkedin"}, opts)
 }
@@ -9022,7 +9333,7 @@ func (s *LinkedInLeadGenFormsService) CrmDeleteLinkedin(ctx context.Context, opt
 //
 // Whether this server offers LinkedIn Lead Gen Forms, whether the organization is connected, the ad account and routing form used, and the last sync.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *LinkedInLeadGenFormsService) CrmGetLinkedin(ctx context.Context, opts ...RequestOption) (*CrmLinkedinStatusDto, error) {
 	return send[CrmLinkedinStatusDto](ctx, s.c, Request{Method: "GET", Path: "/v1/crm/linkedin"}, opts)
 }
@@ -9031,7 +9342,7 @@ func (s *LinkedInLeadGenFormsService) CrmGetLinkedin(ctx context.Context, opts .
 //
 // Returns LinkedIn's consent URL (scopes r_marketing_leadgen_automation and r_ads). The member must have a role on the ad account and its company page. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *LinkedInLeadGenFormsService) CrmLinkedinAuthorize(ctx context.Context, opts ...RequestOption) (*AccountsSocialUrlDto, error) {
 	return send[AccountsSocialUrlDto](ctx, s.c, Request{Method: "POST", Path: "/v1/crm/linkedin/authorize", Idempotent: true}, opts)
 }
@@ -9040,7 +9351,7 @@ func (s *LinkedInLeadGenFormsService) CrmLinkedinAuthorize(ctx context.Context, 
 //
 // Exchanges the code LinkedIn sent back. Only the admin who started can finish, within 10 minutes. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *LinkedInLeadGenFormsService) CrmLinkedinComplete(ctx context.Context, body *AppsSlackCompleteRequest, opts ...RequestOption) (*CrmLinkedinStatusDto, error) {
 	return send[CrmLinkedinStatusDto](ctx, s.c, Request{Method: "POST", Path: "/v1/crm/linkedin/complete", Body: body, Idempotent: true}, opts)
 }
@@ -9049,7 +9360,7 @@ func (s *LinkedInLeadGenFormsService) CrmLinkedinComplete(ctx context.Context, b
 //
 // Sets the Campaign Manager ad account whose lead forms are read, and optionally a routing form each lead is submitted to (fields matched by type and question name). Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *LinkedInLeadGenFormsService) CrmPutLinkedin(ctx context.Context, body *CrmPutLinkedinRequest, opts ...RequestOption) (*CrmLinkedinStatusDto, error) {
 	return send[CrmLinkedinStatusDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/crm/linkedin", Body: body}, opts)
 }
@@ -9058,7 +9369,7 @@ func (s *LinkedInLeadGenFormsService) CrmPutLinkedin(ctx context.Context, body *
 //
 // Reads new lead form responses instead of waiting for the next 15-minute run. Each lead with an email becomes a contact, and a routing submission when a form is chosen; a lead is never imported twice. Answers 412 precondition_failed (reason feature_off) when the server has not enabled it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *LinkedInLeadGenFormsService) CrmSyncLinkedin(ctx context.Context, opts ...RequestOption) (*CrmLinkedinStatusDto, error) {
 	return send[CrmLinkedinStatusDto](ctx, s.c, Request{Method: "POST", Path: "/v1/crm/linkedin/sync", Idempotent: true}, opts)
 }
@@ -9441,7 +9752,7 @@ type MultiBusinessService struct{ c *Client }
 //
 // Shares this business's totals with the business that made the code.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *MultiBusinessService) ParityAcceptBusinessLink(ctx context.Context, body *ParityAcceptBusinessLinkRequest, opts ...RequestOption) (*ParityBusinessLinkDto, error) {
 	return send[ParityBusinessLinkDto](ctx, s.c, Request{Method: "POST", Path: "/v1/parity/business-links/accept", Body: body, Idempotent: true}, opts)
 }
@@ -9476,7 +9787,7 @@ func (p *ParityBusinessRollupParams) query() map[string]any {
 //
 // Returns totals for this business and each linked one: counts and sums only.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:read` scope.
 func (s *MultiBusinessService) ParityBusinessRollup(ctx context.Context, params *ParityBusinessRollupParams, opts ...RequestOption) (*ParityBusinessRollupResponse, error) {
 	return send[ParityBusinessRollupResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/parity/business-rollup", Query: params.query()}, opts)
 }
@@ -9490,7 +9801,7 @@ func (s *MultiBusinessService) ParityBusinessRollupIter(ctx context.Context, par
 //
 // Returns a one-time code for the other business's owner to accept.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *MultiBusinessService) ParityCreateBusinessLink(ctx context.Context, opts ...RequestOption) (*ParityBusinessLinkCodeDto, error) {
 	return send[ParityBusinessLinkCodeDto](ctx, s.c, Request{Method: "POST", Path: "/v1/parity/business-links", Idempotent: true}, opts)
 }
@@ -9499,7 +9810,7 @@ func (s *MultiBusinessService) ParityCreateBusinessLink(ctx context.Context, opt
 //
 // Either owner can end a link at any time.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *MultiBusinessService) ParityDeleteBusinessLink(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/parity/business-links/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -9530,7 +9841,7 @@ func (p *ParityListBusinessLinksParams) query() map[string]any {
 //
 // Lists the links this organization's owner made or accepted.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:read` scope.
 func (s *MultiBusinessService) ParityListBusinessLinks(ctx context.Context, params *ParityListBusinessLinksParams, opts ...RequestOption) (*ParityListBusinessLinksResponse, error) {
 	return send[ParityListBusinessLinksResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/parity/business-links", Query: params.query()}, opts)
 }
@@ -9566,7 +9877,7 @@ func (p *ParityListTemplateCopiesParams) query() map[string]any {
 //
 // Returns the templates offered over a link, with each one's copy in the linked business and the fields it keeps as its own.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:read` scope.
 func (s *MultiBusinessService) ParityListTemplateCopies(ctx context.Context, id string, params *ParityListTemplateCopiesParams, opts ...RequestOption) (*ParityListTemplateCopiesResponse, error) {
 	return send[ParityListTemplateCopiesResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/parity/business-links/{id}/templates", PathParams: map[string]string{"id": id}, Query: params.query()}, opts)
 }
@@ -9602,7 +9913,7 @@ func (p *ParityListTemplatesParams) query() map[string]any {
 //
 // Returns this business's event types, services and intake forms, marking the ones it offers to linked businesses.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:read` scope.
 func (s *MultiBusinessService) ParityListTemplates(ctx context.Context, params *ParityListTemplatesParams, opts ...RequestOption) (*ParityListTemplatesResponse, error) {
 	return send[ParityListTemplatesResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/parity/business-templates", Query: params.query()}, opts)
 }
@@ -9616,7 +9927,7 @@ func (s *MultiBusinessService) ParityListTemplatesIter(ctx context.Context, para
 //
 // Copies or updates the offered templates in a linked business that allowed it, skipping locked fields. Bookings and customers are never touched.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *MultiBusinessService) ParityPushTemplates(ctx context.Context, id string, opts ...RequestOption) (*ParityTemplatePushDto, error) {
 	return send[ParityTemplatePushDto](ctx, s.c, Request{Method: "POST", Path: "/v1/parity/business-links/{id}/push", PathParams: map[string]string{"id": id}, Idempotent: true}, opts)
 }
@@ -9625,7 +9936,7 @@ func (s *MultiBusinessService) ParityPushTemplates(ctx context.Context, id strin
 //
 // The linked business's owner locks fields of one copied template, so later pushes leave them alone.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *MultiBusinessService) ParityPutTemplateLocks(ctx context.Context, id string, body *ParityTemplateLocksRequest, opts ...RequestOption) (*ParityTemplateCopyDto, error) {
 	return send[ParityTemplateCopyDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/parity/business-links/{id}/templates/locks", PathParams: map[string]string{"id": id}, Body: body}, opts)
 }
@@ -9634,7 +9945,7 @@ func (s *MultiBusinessService) ParityPutTemplateLocks(ctx context.Context, id st
 //
 // The linked business's owner allows or stops pushes of the other business's templates into theirs. Copies already made stay.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *MultiBusinessService) ParityPutTemplateSync(ctx context.Context, id string, body *AdminSetFlagRequest, opts ...RequestOption) (*ParityBusinessLinkDto, error) {
 	return send[ParityBusinessLinkDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/parity/business-links/{id}/template-sync", PathParams: map[string]string{"id": id}, Body: body}, opts)
 }
@@ -9643,7 +9954,7 @@ func (s *MultiBusinessService) ParityPutTemplateSync(ctx context.Context, id str
 //
 // Sets which event types, services and intake forms this business offers to the businesses linked to it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *MultiBusinessService) ParityPutTemplates(ctx context.Context, body *ParityPutTemplatesRequest, opts ...RequestOption) (*ParityListTemplatesResponse, error) {
 	return send[ParityListTemplatesResponse](ctx, s.c, Request{Method: "PUT", Path: "/v1/parity/business-templates", Body: body}, opts)
 }
@@ -9655,7 +9966,7 @@ type NotificationsService struct{ c *Client }
 //
 // Returns which channels each kind of notification uses, and whether push (`pushAvailable`) and app push (`nativePushAvailable`, APNs or FCM keys set) can be turned on.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:read` scope.
 func (s *NotificationsService) GetNotifyPreferences(ctx context.Context, opts ...RequestOption) (*NotifyPreferencesDto, error) {
 	return send[NotifyPreferencesDto](ctx, s.c, Request{Method: "GET", Path: "/v1/notify/preferences"}, opts)
 }
@@ -9664,7 +9975,7 @@ func (s *NotificationsService) GetNotifyPreferences(ctx context.Context, opts ..
 //
 // Returns the public key a browser needs to subscribe to push notifications.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:read` scope.
 func (s *NotificationsService) GetNotifyPushConfig(ctx context.Context, opts ...RequestOption) (*NotifyPushConfigDto, error) {
 	return send[NotifyPushConfigDto](ctx, s.c, Request{Method: "GET", Path: "/v1/notify/push"}, opts)
 }
@@ -9673,7 +9984,7 @@ func (s *NotificationsService) GetNotifyPushConfig(ctx context.Context, opts ...
 //
 // Returns how many of the signed-in user's notifications are unread.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:read` scope.
 func (s *NotificationsService) GetNotifyUnreadCount(ctx context.Context, opts ...RequestOption) (*NotifyUnreadCountDto, error) {
 	return send[NotifyUnreadCountDto](ctx, s.c, Request{Method: "GET", Path: "/v1/notify/notifications/unread-count"}, opts)
 }
@@ -9706,7 +10017,7 @@ func (p *ListNotifyNotificationsParams) query() map[string]any {
 //
 // Lists the signed-in user's in-app notifications, newest first. Cursor paginated.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:read` scope.
 func (s *NotificationsService) ListNotifyNotifications(ctx context.Context, params *ListNotifyNotificationsParams, opts ...RequestOption) (*NotifyListResponse, error) {
 	return send[NotifyListResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/notify/notifications", Query: params.query()}, opts)
 }
@@ -9715,7 +10026,7 @@ func (s *NotificationsService) ListNotifyNotifications(ctx context.Context, para
 //
 // Marks all of the signed-in user's notifications read.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:write` scope.
 func (s *NotificationsService) MarkNotifyAllRead(ctx context.Context, opts ...RequestOption) (*NotifyMarkAllReadResponse, error) {
 	return send[NotifyMarkAllReadResponse](ctx, s.c, Request{Method: "POST", Path: "/v1/notify/notifications/read-all", Idempotent: true}, opts)
 }
@@ -9724,7 +10035,7 @@ func (s *NotificationsService) MarkNotifyAllRead(ctx context.Context, opts ...Re
 //
 // Marks one notification read.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:write` scope.
 func (s *NotificationsService) MarkNotifyRead(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "POST", Path: "/v1/notify/notifications/{id}/read", PathParams: map[string]string{"id": id}, Idempotent: true}, opts)
 }
@@ -9733,7 +10044,7 @@ func (s *NotificationsService) MarkNotifyRead(ctx context.Context, id string, op
 //
 // Sets which channels each kind of notification uses.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:write` scope.
 func (s *NotificationsService) PutNotifyPreferences(ctx context.Context, body *NotifyPutPreferencesRequest, opts ...RequestOption) (*NotifyPreferencesDto, error) {
 	return send[NotifyPreferencesDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/notify/preferences", Body: body}, opts)
 }
@@ -9742,7 +10053,7 @@ func (s *NotificationsService) PutNotifyPreferences(ctx context.Context, body *N
 //
 // Registers an iOS or Android app device token for the signed-in user. Remove it with the unsubscribe route, using `apns:<token>` or `fcm:<token>` as the endpoint.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:write` scope.
 func (s *NotificationsService) SubscribeNotifyNativePush(ctx context.Context, body any, opts ...RequestOption) (*NotifyPushSubscriptionDto, error) {
 	return send[NotifyPushSubscriptionDto](ctx, s.c, Request{Method: "POST", Path: "/v1/notify/push/native", Body: body, Idempotent: true}, opts)
 }
@@ -9751,7 +10062,7 @@ func (s *NotificationsService) SubscribeNotifyNativePush(ctx context.Context, bo
 //
 // Registers a browser's push subscription for the signed-in user.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:write` scope.
 func (s *NotificationsService) SubscribeNotifyPush(ctx context.Context, body *NotifyPushSubscribeRequest, opts ...RequestOption) (*NotifyPushSubscriptionDto, error) {
 	return send[NotifyPushSubscriptionDto](ctx, s.c, Request{Method: "POST", Path: "/v1/notify/push/subscriptions", Body: body, Idempotent: true}, opts)
 }
@@ -9760,7 +10071,7 @@ func (s *NotificationsService) SubscribeNotifyPush(ctx context.Context, body *No
 //
 // Sends a test notification to the signed-in user's browsers.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:write` scope.
 func (s *NotificationsService) TestNotifyPush(ctx context.Context, opts ...RequestOption) (*NotifyPushTestResponse, error) {
 	return send[NotifyPushTestResponse](ctx, s.c, Request{Method: "POST", Path: "/v1/notify/push/test", Idempotent: true}, opts)
 }
@@ -9769,7 +10080,7 @@ func (s *NotificationsService) TestNotifyPush(ctx context.Context, opts ...Reque
 //
 // Removes a browser's push subscription.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `users:write` scope.
 func (s *NotificationsService) UnsubscribeNotifyPush(ctx context.Context, body *NotifyPushUnsubscribeRequest, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "POST", Path: "/v1/notify/push/unsubscribe", Body: body, Idempotent: true}, opts)
 }
@@ -10030,7 +10341,7 @@ type OrganizationService struct{ c *Client }
 //
 // Sets organization-wide security requirements, such as requiring two-factor authentication for all members.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *OrganizationService) AccountsSetOrganizationSecurity(ctx context.Context, body *AccountsOrgSecurity2, opts ...RequestOption) (*AccountsOrgSecurity, error) {
 	return send[AccountsOrgSecurity](ctx, s.c, Request{Method: "PUT", Path: "/v1/organization/security", Body: body}, opts)
 }
@@ -10098,11 +10409,29 @@ func (s *OrganizationService) GetDomainsInstagram(ctx context.Context, opts ...R
 	return send[DomainsInstagramDto](ctx, s.c, Request{Method: "GET", Path: "/v1/branding/site/instagram"}, opts)
 }
 
+// ImportsCommit Commit a dry run
+//
+// Runs a finished dry run again as a real import, with the credentials it was given (kept 24 hours).
+//
+// Needs a session, or an API key or OAuth token with the `imports:write` scope.
+func (s *OrganizationService) ImportsCommit(ctx context.Context, id string, opts ...RequestOption) (*ImportsV2StartDto, error) {
+	return send[ImportsV2StartDto](ctx, s.c, Request{Method: "POST", Path: "/v1/imports/{id}/commit", PathParams: map[string]string{"id": id}, Idempotent: true}, opts)
+}
+
+// ImportsCreate Start an import
+//
+// Queues an import from Calendly, Cal.com, SavvyCal or Acuity with the other tool's API key. Dry run by default: nothing is written and nobody is notified. Imported meetings never email, text or fire webhooks.
+//
+// Needs a session, or an API key or OAuth token with the `imports:write` scope.
+func (s *OrganizationService) ImportsCreate(ctx context.Context, body *ImportsV2Request, opts ...RequestOption) (*ImportsV2StartDto, error) {
+	return send[ImportsV2StartDto](ctx, s.c, Request{Method: "POST", Path: "/v1/imports", Body: body, Idempotent: true}, opts)
+}
+
 // ImportsGet Get an import
 //
-// Returns one import's progress and any rows it could not bring across.
+// Returns one import's progress, what it created or would create (mapping) and any rows it could not bring across.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `imports:write` scope.
 func (s *OrganizationService) ImportsGet(ctx context.Context, id string, opts ...RequestOption) (*ImportsRunDto, error) {
 	return send[ImportsRunDto](ctx, s.c, Request{Method: "GET", Path: "/v1/imports/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -10133,7 +10462,7 @@ func (p *ImportsListParams) query() map[string]any {
 //
 // Lists data imports from other scheduling tools and their progress.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `imports:write` scope.
 func (s *OrganizationService) ImportsList(ctx context.Context, params *ImportsListParams, opts ...RequestOption) (*ImportsListResponse, error) {
 	return send[ImportsListResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/imports", Query: params.query()}, opts)
 }
@@ -10143,11 +10472,20 @@ func (s *OrganizationService) ImportsListIter(ctx context.Context, params *Impor
 	return paginate[ImportsRunDto](ctx, s.c, Request{Method: "GET", Path: "/v1/imports", Query: params.query()}, opts)
 }
 
+// ImportsRollback Roll back an import
+//
+// Deletes everything the import created. Refused 30 days after the import finished.
+//
+// Needs a session, or an API key or OAuth token with the `imports:write` scope.
+func (s *OrganizationService) ImportsRollback(ctx context.Context, id string, opts ...RequestOption) (*ImportsRunDto, error) {
+	return send[ImportsRunDto](ctx, s.c, Request{Method: "POST", Path: "/v1/imports/{id}/rollback", PathParams: map[string]string{"id": id}, Idempotent: true}, opts)
+}
+
 // ImportsStartApi Import from another tool's API
 //
 // Starts a background import using the other tool's API credentials.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `imports:write` scope.
 func (s *OrganizationService) ImportsStartApi(ctx context.Context, body *ImportsStartApiRequest, opts ...RequestOption) (*ImportsRunDto, error) {
 	return send[ImportsRunDto](ctx, s.c, Request{Method: "POST", Path: "/v1/imports/api", Body: body, Idempotent: true}, opts)
 }
@@ -10156,9 +10494,107 @@ func (s *OrganizationService) ImportsStartApi(ctx context.Context, body *Imports
 //
 // Starts a background import from an uploaded CSV file.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `imports:write` scope.
 func (s *OrganizationService) ImportsUploadCsv(ctx context.Context, body *ImportsUploadCsvRequest, opts ...RequestOption) (*ImportsRunDto, error) {
 	return send[ImportsRunDto](ctx, s.c, Request{Method: "POST", Path: "/v1/imports/csv", Body: body, Idempotent: true}, opts)
+}
+
+// LinkAliasesBulk Create link aliases in bulk
+//
+// Creates up to 500 link aliases at once; all or none.
+//
+// Needs a session, or an API key or OAuth token with the `event_types:write` scope.
+func (s *OrganizationService) LinkAliasesBulk(ctx context.Context, body *LinkAliasBulkRequest, opts ...RequestOption) (*LinkAliasesBulkResponse, error) {
+	return send[LinkAliasesBulkResponse](ctx, s.c, Request{Method: "POST", Path: "/v1/link-aliases/bulk", Body: body, Idempotent: true}, opts)
+}
+
+// LinkAliasesCreate Create a link alias
+//
+// Makes an old link path such as /ada/30min open one of your event types.
+//
+// Needs a session, or an API key or OAuth token with the `event_types:write` scope.
+func (s *OrganizationService) LinkAliasesCreate(ctx context.Context, body *LinkAliasCreate2, opts ...RequestOption) (*LinkAliasDto, error) {
+	return send[LinkAliasDto](ctx, s.c, Request{Method: "POST", Path: "/v1/link-aliases", Body: body, Idempotent: true}, opts)
+}
+
+// LinkAliasesDelete Delete a link alias
+//
+// The old path stops opening the event type.
+//
+// Needs a session, or an API key or OAuth token with the `event_types:write` scope.
+func (s *OrganizationService) LinkAliasesDelete(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
+	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/link-aliases/{id}", PathParams: map[string]string{"id": id}}, opts)
+}
+
+// LinkAliasesListParams holds the query parameters of LinkAliasesList.
+type LinkAliasesListParams struct {
+	Source *string
+	// The `nextCursor` of the previous page. Omit for the first page. Treat it as opaque.
+	Cursor *string
+	// Most items to return on this page. API keys and OAuth tokens default to 100.
+	Limit *int64
+}
+
+func (p *LinkAliasesListParams) query() map[string]any {
+	q := map[string]any{}
+	if p == nil {
+		return q
+	}
+	if p.Source != nil {
+		q["source"] = *p.Source
+	}
+	if p.Cursor != nil {
+		q["cursor"] = *p.Cursor
+	}
+	if p.Limit != nil {
+		q["limit"] = *p.Limit
+	}
+	return q
+}
+
+// LinkAliasesList List link aliases
+//
+// Lists your link aliases, optionally of one source.
+//
+// Needs a session, or an API key or OAuth token with the `event_types:read` scope.
+func (s *OrganizationService) LinkAliasesList(ctx context.Context, params *LinkAliasesListParams, opts ...RequestOption) (*LinkAliasesBulkResponse, error) {
+	return send[LinkAliasesBulkResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/link-aliases", Query: params.query()}, opts)
+}
+
+// LinkAliasesListIter iterates every item of LinkAliasesList, fetching pages as needed.
+func (s *OrganizationService) LinkAliasesListIter(ctx context.Context, params *LinkAliasesListParams, opts ...RequestOption) iter.Seq2[LinkAliasDto, error] {
+	return paginate[LinkAliasDto](ctx, s.c, Request{Method: "GET", Path: "/v1/link-aliases", Query: params.query()}, opts)
+}
+
+// LinkAliasesResolveParams holds the query parameters of LinkAliasesResolve.
+type LinkAliasesResolveParams struct {
+	Path string
+	Host *string
+	Query *string
+}
+
+func (p *LinkAliasesResolveParams) query() map[string]any {
+	q := map[string]any{}
+	if p == nil {
+		return q
+	}
+	q["path"] = p.Path
+	if p.Host != nil {
+		q["host"] = *p.Host
+	}
+	if p.Query != nil {
+		q["query"] = *p.Query
+	}
+	return q
+}
+
+// LinkAliasesResolve Resolve a link alias
+//
+// Public. Turns an alias path into the booking page it opens, with the source tool's query parameters translated to booker prefill parameters.
+//
+// No authentication.
+func (s *OrganizationService) LinkAliasesResolve(ctx context.Context, params *LinkAliasesResolveParams, opts ...RequestOption) (*LinkAliasResolveDto, error) {
+	return send[LinkAliasResolveDto](ctx, s.c, Request{Method: "GET", Path: "/v1/public/link-aliases/resolve", Query: params.query()}, opts)
 }
 
 // ListDomainsParams holds the query parameters of ListDomains.
@@ -10561,7 +10997,7 @@ func (s *OrganizationService) OrgsBulkMembers(ctx context.Context, body any, opt
 //
 // Starts building an export of the organization's data in the background.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `exports:read` scope.
 func (s *OrganizationService) OrgsCreateDataExport(ctx context.Context, opts ...RequestOption) (*OrgsDataExportDto, error) {
 	return send[OrgsDataExportDto](ctx, s.c, Request{Method: "POST", Path: "/v1/data-exports", Idempotent: true}, opts)
 }
@@ -10570,7 +11006,7 @@ func (s *OrganizationService) OrgsCreateDataExport(ctx context.Context, opts ...
 //
 // Creates a short-lived link to a finished data export.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `exports:read` scope.
 func (s *OrganizationService) OrgsCreateDataExportLink(ctx context.Context, id string, opts ...RequestOption) (*OrgsDataExportLinkDto, error) {
 	return send[OrgsDataExportLinkDto](ctx, s.c, Request{Method: "POST", Path: "/v1/data-exports/{id}/link", PathParams: map[string]string{"id": id}, Idempotent: true}, opts)
 }
@@ -10831,7 +11267,7 @@ func (p *OrgsListDataExportsParams) query() map[string]any {
 //
 // Lists requested exports of the organization's data and their progress.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `exports:read` scope.
 func (s *OrganizationService) OrgsListDataExports(ctx context.Context, params *OrgsListDataExportsParams, opts ...RequestOption) (*OrgsListDataExportsResponse, error) {
 	return send[OrgsListDataExportsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/data-exports", Query: params.query()}, opts)
 }
@@ -11100,7 +11536,7 @@ type OwnSMSSenderService struct{ c *Client }
 //
 // Goes back to the deployment's shared SMS sender.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *OwnSMSSenderService) ParityDeleteSmsSender(ctx context.Context, opts ...RequestOption) (*ParitySmsSenderDto, error) {
 	return send[ParitySmsSenderDto](ctx, s.c, Request{Method: "DELETE", Path: "/v1/parity/sms-sender"}, opts)
 }
@@ -11109,7 +11545,7 @@ func (s *OwnSMSSenderService) ParityDeleteSmsSender(ctx context.Context, opts ..
 //
 // Says whether the organization sends texts from its own Twilio number. Never returns the token.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *OwnSMSSenderService) ParityGetSmsSender(ctx context.Context, opts ...RequestOption) (*ParitySmsSenderDto, error) {
 	return send[ParitySmsSenderDto](ctx, s.c, Request{Method: "GET", Path: "/v1/parity/sms-sender"}, opts)
 }
@@ -11118,7 +11554,7 @@ func (s *OwnSMSSenderService) ParityGetSmsSender(ctx context.Context, opts ...Re
 //
 // Makes the organization's texts go out from its own Twilio account and number.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *OwnSMSSenderService) ParityPutSmsSender(ctx context.Context, body *ParityPutSmsSenderRequest, opts ...RequestOption) (*ParitySmsSenderDto, error) {
 	return send[ParitySmsSenderDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/parity/sms-sender", Body: body}, opts)
 }
@@ -11130,7 +11566,7 @@ type PageAccessService struct{ c *Client }
 //
 // Says whether an event type's booking page is open, password protected or for organization members only.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `event_types:read` scope.
 func (s *PageAccessService) ParityGetPageAccess(ctx context.Context, id string, opts ...RequestOption) (*ParityPageAccessDto, error) {
 	return send[ParityPageAccessDto](ctx, s.c, Request{Method: "GET", Path: "/v1/parity/event-types/{id}/access", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -11148,7 +11584,7 @@ func (s *PageAccessService) ParityMemberPageProof(ctx context.Context, id string
 //
 // Locks or opens an event type's booking page. A locked page also leaves the site listing and search results.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `event_types:write` scope.
 func (s *PageAccessService) ParityPutPageAccess(ctx context.Context, id string, body *ParityPutPageAccessRequest, opts ...RequestOption) (*ParityPageAccessDto, error) {
 	return send[ParityPageAccessDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/parity/event-types/{id}/access", PathParams: map[string]string{"id": id}, Body: body}, opts)
 }
@@ -11158,7 +11594,7 @@ func (s *PageAccessService) ParityPutPageAccess(ctx context.Context, id string, 
 // Checks a booking page's password and returns a short-lived proof to send as `access`. Attempts are limited.
 //
 // No authentication.
-func (s *PageAccessService) ParityUnlockPage(ctx context.Context, id string, body *AccountsPasswordRequest, opts ...RequestOption) (*ParityPageProofDto, error) {
+func (s *PageAccessService) ParityUnlockPage(ctx context.Context, id string, body *ParityUnlockPageRequest, opts ...RequestOption) (*ParityPageProofDto, error) {
 	return send[ParityPageProofDto](ctx, s.c, Request{Method: "POST", Path: "/v1/public/page-access/{id}/unlock", PathParams: map[string]string{"id": id}, Body: body}, opts)
 }
 
@@ -11169,7 +11605,7 @@ type ParityToolsService struct{ c *Client }
 //
 // Returns the address /alice+bob where the chosen people all attend, at times they are all free. Each person must be in the caller's organization and allow group links. Nothing is created; the address works when typed by hand too.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `event_types:write` scope.
 func (s *ParityToolsService) ParityCreateGroupLink(ctx context.Context, body *ParityCreateGroupLinkRequest, opts ...RequestOption) (*ParityGroupLinkDto, error) {
 	return send[ParityGroupLinkDto](ctx, s.c, Request{Method: "POST", Path: "/v1/parity/group-links", Body: body, Idempotent: true}, opts)
 }
@@ -11178,7 +11614,7 @@ func (s *ParityToolsService) ParityCreateGroupLink(ctx context.Context, body *Pa
 //
 // Deletes the stored token. Tasks already imported stay in the planner.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *ParityToolsService) ParityDeleteTaskSource(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/parity/task-sources/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -11187,7 +11623,7 @@ func (s *ParityToolsService) ParityDeleteTaskSource(ctx context.Context, id stri
 //
 // Reads the caller's open tasks from Todoist, Asana, Linear, ClickUp or Jira and puts them in the planner. Without keepSyncing the token is used once and not stored; with it the token is stored sealed, the import repeats every 30 minutes, and each task is marked done in the provider once its planned block has run.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `imports:write` scope.
 func (s *ParityToolsService) ParityImportTasks(ctx context.Context, body *ParityImportTasksRequest, opts ...RequestOption) (*ParityImportTasksDto, error) {
 	return send[ParityImportTasksDto](ctx, s.c, Request{Method: "POST", Path: "/v1/parity/task-imports", Body: body, Idempotent: true}, opts)
 }
@@ -11218,7 +11654,7 @@ func (p *ParityListTaskSourcesParams) query() map[string]any {
 //
 // Returns the task providers the caller keeps in sync, with when each last synced and its last error.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *ParityToolsService) ParityListTaskSources(ctx context.Context, params *ParityListTaskSourcesParams, opts ...RequestOption) (*ParityListTaskSourcesResponse, error) {
 	return send[ParityListTaskSourcesResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/parity/task-sources", Query: params.query()}, opts)
 }
@@ -11258,7 +11694,7 @@ func (p *ParityLocationRollupParams) query() map[string]any {
 //
 // Counts bookings, cancellations and customers per location over a period.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `analytics:read` scope.
 func (s *ParityToolsService) ParityLocationRollup(ctx context.Context, params *ParityLocationRollupParams, opts ...RequestOption) (*ParityLocationRollupResponse, error) {
 	return send[ParityLocationRollupResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/parity/location-rollup", Query: params.query()}, opts)
 }
@@ -11651,7 +12087,7 @@ type PayrollService struct{ c *Client }
 //
 // Starts a time entry for the signed-in person. Fails if one is already open.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `services:write` scope.
 func (s *PayrollService) RetailClockIn(ctx context.Context, opts ...RequestOption) (*RetailTimeEntryDto, error) {
 	return send[RetailTimeEntryDto](ctx, s.c, Request{Method: "POST", Path: "/v1/retail/clock/in", Idempotent: true}, opts)
 }
@@ -11660,7 +12096,7 @@ func (s *PayrollService) RetailClockIn(ctx context.Context, opts ...RequestOptio
 //
 // Ends the signed-in person's open time entry.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `services:write` scope.
 func (s *PayrollService) RetailClockOut(ctx context.Context, opts ...RequestOption) (*RetailTimeEntryDto, error) {
 	return send[RetailTimeEntryDto](ctx, s.c, Request{Method: "POST", Path: "/v1/retail/clock/out", Idempotent: true}, opts)
 }
@@ -11788,7 +12224,7 @@ func (s *PayrollService) RetailListWageRatesIter(ctx context.Context, params *Re
 //
 // Returns the signed-in person's open time entry, if they are clocked in.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `services:read` scope.
 func (s *PayrollService) RetailMyClock(ctx context.Context, opts ...RequestOption) (*RetailClockDto, error) {
 	return send[RetailClockDto](ctx, s.c, Request{Method: "GET", Path: "/v1/retail/clock"}, opts)
 }
@@ -11881,7 +12317,7 @@ func (s *PlanningToolsService) Ideas2AcceptPublicSwap(ctx context.Context, body 
 //
 // Stops a relay that is still going.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *PlanningToolsService) Ideas2CancelRelay(ctx context.Context, id string, opts ...RequestOption) (*Ideas2RelayDto, error) {
 	return send[Ideas2RelayDto](ctx, s.c, Request{Method: "POST", Path: "/v1/ideas2/relays/{id}/cancel", PathParams: map[string]string{"id": id}, Idempotent: true}, opts)
 }
@@ -11890,7 +12326,7 @@ func (s *PlanningToolsService) Ideas2CancelRelay(ctx context.Context, id string,
 //
 // Asks each person in turn to narrow the times, then books what remains.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *PlanningToolsService) Ideas2CreateRelay(ctx context.Context, body *Ideas2CreateRelayRequest, opts ...RequestOption) (*Ideas2RelayDto, error) {
 	return send[Ideas2RelayDto](ctx, s.c, Request{Method: "POST", Path: "/v1/ideas2/relays", Body: body, Idempotent: true}, opts)
 }
@@ -11899,7 +12335,7 @@ func (s *PlanningToolsService) Ideas2CreateRelay(ctx context.Context, body *Idea
 //
 // Removes the caller's weekly limit.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *PlanningToolsService) Ideas2DeleteBudget(ctx context.Context, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/ideas2/budget"}, opts)
 }
@@ -11924,7 +12360,7 @@ func (p *Ideas2GetFairnessParams) query() map[string]any {
 //
 // Shows how evenly a team event's meetings went to its hosts, compared with an even share.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `event_types:read` scope.
 func (s *PlanningToolsService) Ideas2GetFairness(ctx context.Context, id string, params *Ideas2GetFairnessParams, opts ...RequestOption) (*Ideas2FairnessDto, error) {
 	return send[Ideas2FairnessDto](ctx, s.c, Request{Method: "GET", Path: "/v1/ideas2/fairness/{id}", PathParams: map[string]string{"id": id}, Query: params.query()}, opts)
 }
@@ -12002,7 +12438,7 @@ func (s *PlanningToolsService) Ideas2GetPublicSwap(ctx context.Context, params *
 //
 // Returns slot swap, budget, context pack and related settings.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:read` scope.
 func (s *PlanningToolsService) Ideas2GetSettings(ctx context.Context, opts ...RequestOption) (*Ideas2SettingsDto, error) {
 	return send[Ideas2SettingsDto](ctx, s.c, Request{Method: "GET", Path: "/v1/ideas2/settings"}, opts)
 }
@@ -12031,7 +12467,7 @@ func (p *Ideas2GetTimezoneFairnessParams) query() map[string]any {
 //
 // Shows who carries out-of-hours meetings in a series and suggests a time or rotation that shares it better.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `event_types:read` scope.
 func (s *PlanningToolsService) Ideas2GetTimezoneFairness(ctx context.Context, id string, params *Ideas2GetTimezoneFairnessParams, opts ...RequestOption) (*Ideas2TimezoneDto, error) {
 	return send[Ideas2TimezoneDto](ctx, s.c, Request{Method: "GET", Path: "/v1/ideas2/series/{id}/timezone-fairness", PathParams: map[string]string{"id": id}, Query: params.query()}, opts)
 }
@@ -12062,7 +12498,7 @@ func (p *Ideas2ListIncidentsParams) query() map[string]any {
 //
 // Lists calendar sync problems that may have affected availability.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `availability:read` scope.
 func (s *PlanningToolsService) Ideas2ListIncidents(ctx context.Context, params *Ideas2ListIncidentsParams, opts ...RequestOption) (*Ideas2ListIncidentsResponse, error) {
 	return send[Ideas2ListIncidentsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/ideas2/calendar-incidents", Query: params.query()}, opts)
 }
@@ -12098,7 +12534,7 @@ func (p *Ideas2ListRelaysParams) query() map[string]any {
 //
 // Lists bookings that pass from person to person until a time suits everyone.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:read` scope.
 func (s *PlanningToolsService) Ideas2ListRelays(ctx context.Context, params *Ideas2ListRelaysParams, opts ...RequestOption) (*Ideas2ListRelaysResponse, error) {
 	return send[Ideas2ListRelaysResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/ideas2/relays", Query: params.query()}, opts)
 }
@@ -12134,7 +12570,7 @@ func (p *Ideas2ListSeriesParams) query() map[string]any {
 //
 // Lists recurring meeting series that can be checked for time zone fairness.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `event_types:read` scope.
 func (s *PlanningToolsService) Ideas2ListSeries(ctx context.Context, params *Ideas2ListSeriesParams, opts ...RequestOption) (*Ideas2ListSeriesResponse, error) {
 	return send[Ideas2ListSeriesResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/ideas2/series", Query: params.query()}, opts)
 }
@@ -12148,7 +12584,7 @@ func (s *PlanningToolsService) Ideas2ListSeriesIter(ctx context.Context, params 
 //
 // Sets how much meeting time the caller wants each week.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *PlanningToolsService) Ideas2PutBudget(ctx context.Context, body *Ideas2PutBudgetRequest, opts ...RequestOption) (*Ideas2BudgetDto, error) {
 	return send[Ideas2BudgetDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/ideas2/budget", Body: body}, opts)
 }
@@ -12157,7 +12593,7 @@ func (s *PlanningToolsService) Ideas2PutBudget(ctx context.Context, body *Ideas2
 //
 // Sets what context is prepared for the caller before meetings.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *PlanningToolsService) Ideas2PutContextPack(ctx context.Context, body *Ideas2PutContextPackRequest, opts ...RequestOption) (*Ideas2ContextPackDto, error) {
 	return send[Ideas2ContextPackDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/ideas2/context-pack", Body: body}, opts)
 }
@@ -12166,7 +12602,7 @@ func (s *PlanningToolsService) Ideas2PutContextPack(ctx context.Context, body *I
 //
 // Sets the organization's defaults for these features.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *PlanningToolsService) Ideas2PutOrgSettings(ctx context.Context, body *Ideas2PutOrgSettingsRequest, opts ...RequestOption) (*Ideas2SettingsDto, error) {
 	return send[Ideas2SettingsDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/ideas2/settings/organization", Body: body}, opts)
 }
@@ -12212,7 +12648,7 @@ func (s *PlanningToolsService) IdeasGetNoShowRisk(ctx context.Context, id string
 // Issues a signed booking proof, authorized by the manage token.
 //
 // No authentication.
-func (s *PlanningToolsService) IdeasIssuePublicReceipt(ctx context.Context, id string, body *IdeasPublicReceiptRequest, opts ...RequestOption) (*IdeasReceiptDto, error) {
+func (s *PlanningToolsService) IdeasIssuePublicReceipt(ctx context.Context, id string, body *ClaimParams, opts ...RequestOption) (*IdeasReceiptDto, error) {
 	return send[IdeasReceiptDto](ctx, s.c, Request{Method: "POST", Path: "/v1/public/ideas/bookings/{id}/receipt", PathParams: map[string]string{"id": id}, Body: body}, opts)
 }
 
@@ -13727,7 +14163,7 @@ type RecordingsService struct{ c *Client }
 //
 // Takes a waiting invitee's request and returns the meeting link.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *RecordingsService) RecordingsAcceptInstant(ctx context.Context, id string, opts ...RequestOption) (*RecordingsInstantRequestDto2, error) {
 	return send[RecordingsInstantRequestDto2](ctx, s.c, Request{Method: "POST", Path: "/v1/recordings-instant/requests/{id}/accept", PathParams: map[string]string{"id": id}, Idempotent: true}, opts)
 }
@@ -13736,7 +14172,7 @@ func (s *RecordingsService) RecordingsAcceptInstant(ctx context.Context, id stri
 //
 // Returns a consent URL for the extra calendar permission recordings need.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *RecordingsService) RecordingsAuthorizeCalendarScopes(ctx context.Context, provider string, opts ...RequestOption) (*AccountsSocialUrlDto, error) {
 	return send[AccountsSocialUrlDto](ctx, s.c, Request{Method: "POST", Path: "/v1/recordings-settings/calendar-scopes/{provider}/authorize", PathParams: map[string]string{"provider": provider}, Idempotent: true}, opts)
 }
@@ -13745,7 +14181,7 @@ func (s *RecordingsService) RecordingsAuthorizeCalendarScopes(ctx context.Contex
 //
 // Returns RingCentral's consent URL. Refused when the server has no RINGCENTRAL_CLIENT_ID/SECRET.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *RecordingsService) RecordingsAuthorizeRingcentral(ctx context.Context, opts ...RequestOption) (*AccountsSocialUrlDto, error) {
 	return send[AccountsSocialUrlDto](ctx, s.c, Request{Method: "POST", Path: "/v1/recordings-settings/connections/ringcentral/authorize", Idempotent: true}, opts)
 }
@@ -13754,7 +14190,7 @@ func (s *RecordingsService) RecordingsAuthorizeRingcentral(ctx context.Context, 
 //
 // Returns Tandem's, Jelly's or Lyra's consent URL. Refused when the server has no OAuth app registered with that provider.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *RecordingsService) RecordingsAuthorizeRoom(ctx context.Context, provider string, opts ...RequestOption) (*AccountsSocialUrlDto, error) {
 	return send[AccountsSocialUrlDto](ctx, s.c, Request{Method: "POST", Path: "/v1/recordings-settings/rooms/{provider}/authorize", PathParams: map[string]string{"provider": provider}, Idempotent: true}, opts)
 }
@@ -13763,7 +14199,7 @@ func (s *RecordingsService) RecordingsAuthorizeRoom(ctx context.Context, provide
 //
 // Returns Webex's consent URL.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *RecordingsService) RecordingsAuthorizeWebex(ctx context.Context, opts ...RequestOption) (*AccountsSocialUrlDto, error) {
 	return send[AccountsSocialUrlDto](ctx, s.c, Request{Method: "POST", Path: "/v1/recordings-settings/connections/webex/authorize", Idempotent: true}, opts)
 }
@@ -13772,7 +14208,7 @@ func (s *RecordingsService) RecordingsAuthorizeWebex(ctx context.Context, opts .
 //
 // Exchanges RingCentral's code and state for a connection, so event types can give each booking a RingCentral Video bridge.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *RecordingsService) RecordingsCompleteRingcentral(ctx context.Context, body *AppsSlackCompleteRequest, opts ...RequestOption) (*RecordingsConnectionDto, error) {
 	return send[RecordingsConnectionDto](ctx, s.c, Request{Method: "POST", Path: "/v1/recordings-settings/connections/ringcentral/complete", Body: body, Idempotent: true}, opts)
 }
@@ -13781,7 +14217,7 @@ func (s *RecordingsService) RecordingsCompleteRingcentral(ctx context.Context, b
 //
 // Exchanges the provider's code and state for the caller's token, which is refreshed before it expires.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *RecordingsService) RecordingsCompleteRoom(ctx context.Context, provider string, body *AppsSlackCompleteRequest, opts ...RequestOption) (*RecordingsRoomCredentialDto, error) {
 	return send[RecordingsRoomCredentialDto](ctx, s.c, Request{Method: "POST", Path: "/v1/recordings-settings/rooms/{provider}/complete", PathParams: map[string]string{"provider": provider}, Body: body, Idempotent: true}, opts)
 }
@@ -13790,7 +14226,7 @@ func (s *RecordingsService) RecordingsCompleteRoom(ctx context.Context, provider
 //
 // Exchanges Webex's code and state for a connection and registers for its recordings.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *RecordingsService) RecordingsCompleteWebex(ctx context.Context, body *AppsSlackCompleteRequest, opts ...RequestOption) (*RecordingsConnectionDto, error) {
 	return send[RecordingsConnectionDto](ctx, s.c, Request{Method: "POST", Path: "/v1/recordings-settings/connections/webex/complete", Body: body, Idempotent: true}, opts)
 }
@@ -13799,7 +14235,7 @@ func (s *RecordingsService) RecordingsCompleteWebex(ctx context.Context, body *A
 //
 // Tells a waiting invitee the host cannot meet.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *RecordingsService) RecordingsDeclineInstant(ctx context.Context, id string, opts ...RequestOption) (*RecordingsInstantRequestDto2, error) {
 	return send[RecordingsInstantRequestDto2](ctx, s.c, Request{Method: "POST", Path: "/v1/recordings-instant/requests/{id}/decline", PathParams: map[string]string{"id": id}, Idempotent: true}, opts)
 }
@@ -13817,7 +14253,7 @@ func (s *RecordingsService) RecordingsDelete(ctx context.Context, id string, opt
 //
 // Stops bringing in recordings from that account.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *RecordingsService) RecordingsDeleteConnection(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/recordings-settings/connections/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -13826,7 +14262,7 @@ func (s *RecordingsService) RecordingsDeleteConnection(ctx context.Context, id s
 //
 // Removes the caller's token for a room provider. New bookings no longer get a room there.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *RecordingsService) RecordingsDeleteRoomCredential(ctx context.Context, provider string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/recordings-settings/rooms/{provider}", PathParams: map[string]string{"provider": provider}}, opts)
 }
@@ -13853,7 +14289,7 @@ func (s *RecordingsService) RecordingsGet(ctx context.Context, id string, opts .
 //
 // Returns whether invitees can request an instant meeting.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *RecordingsService) RecordingsGetInstantSettings(ctx context.Context, opts ...RequestOption) (*RecordingsInstantSettingsDto, error) {
 	return send[RecordingsInstantSettingsDto](ctx, s.c, Request{Method: "GET", Path: "/v1/recordings-settings/instant"}, opts)
 }
@@ -13894,7 +14330,7 @@ func (s *RecordingsService) RecordingsGetPublicInstantHost(ctx context.Context, 
 //
 // Returns how long recordings are kept.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *RecordingsService) RecordingsGetRetention(ctx context.Context, opts ...RequestOption) (*RecordingsRetentionDto, error) {
 	return send[RecordingsRetentionDto](ctx, s.c, Request{Method: "GET", Path: "/v1/recordings-settings/retention"}, opts)
 }
@@ -13965,7 +14401,7 @@ func (p *RecordingsListConnectionsParams) query() map[string]any {
 //
 // Lists accounts connected for recordings.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *RecordingsService) RecordingsListConnections(ctx context.Context, params *RecordingsListConnectionsParams, opts ...RequestOption) (*RecordingsListConnectionsResponse, error) {
 	return send[RecordingsListConnectionsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/recordings-settings/connections", Query: params.query()}, opts)
 }
@@ -14001,7 +14437,7 @@ func (p *RecordingsListEventSettingsParams) query() map[string]any {
 //
 // Returns whether each event type records and asks consent.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *RecordingsService) RecordingsListEventSettings(ctx context.Context, params *RecordingsListEventSettingsParams, opts ...RequestOption) (*RecordingsListEventSettingsResponse, error) {
 	return send[RecordingsListEventSettingsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/recordings-settings/event-types", Query: params.query()}, opts)
 }
@@ -14037,7 +14473,7 @@ func (p *RecordingsListInstantRequestsParams) query() map[string]any {
 //
 // Lists invitees waiting to meet right now.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *RecordingsService) RecordingsListInstantRequests(ctx context.Context, params *RecordingsListInstantRequestsParams, opts ...RequestOption) (*RecordingsListInstantRequestsResponse, error) {
 	return send[RecordingsListInstantRequestsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/recordings-instant/requests", Query: params.query()}, opts)
 }
@@ -14073,7 +14509,7 @@ func (p *RecordingsListRecapSharesParams) query() map[string]any {
 //
 // Lists who a recording's recap was shared with.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `recordings:read` scope.
 func (s *RecordingsService) RecordingsListRecapShares(ctx context.Context, id string, params *RecordingsListRecapSharesParams, opts ...RequestOption) (*RecordingsListRecapSharesResponse, error) {
 	return send[RecordingsListRecapSharesResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/recordings/{id}/shares", PathParams: map[string]string{"id": id}, Query: params.query()}, opts)
 }
@@ -14109,7 +14545,7 @@ func (p *RecordingsListRoomCredentialsParams) query() map[string]any {
 //
 // Lists the room providers (Huddle01, Nextcloud Talk and others) the caller has connected, without their secrets.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *RecordingsService) RecordingsListRoomCredentials(ctx context.Context, params *RecordingsListRoomCredentialsParams, opts ...RequestOption) (*RecordingsListRoomCredentialsResponse, error) {
 	return send[RecordingsListRoomCredentialsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/recordings-settings/rooms", Query: params.query()}, opts)
 }
@@ -14145,7 +14581,7 @@ func (p *RecordingsListSharedRecapsParams) query() map[string]any {
 //
 // Lists recaps teammates shared with the caller or with the whole workspace.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `recordings:read` scope.
 func (s *RecordingsService) RecordingsListSharedRecaps(ctx context.Context, params *RecordingsListSharedRecapsParams, opts ...RequestOption) (*RecordingsListSharedRecapsResponse, error) {
 	return send[RecordingsListSharedRecapsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/recaps/shared", Query: params.query()}, opts)
 }
@@ -14182,7 +14618,7 @@ func (s *RecordingsService) RecordingsPollPublicInstant(ctx context.Context, id 
 //
 // Shows which recording providers are available and ready.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *RecordingsService) RecordingsProviderStatus(ctx context.Context, opts ...RequestOption) (*RecordingsProviderStatusDto, error) {
 	return send[RecordingsProviderStatusDto](ctx, s.c, Request{Method: "GET", Path: "/v1/recordings-settings/providers"}, opts)
 }
@@ -14200,7 +14636,7 @@ func (s *RecordingsService) RecordingsPublicRecap(ctx context.Context, token str
 //
 // Adds the recap and action items as a task on the invitee's record in a connected CRM.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *RecordingsService) RecordingsPushRecapToCrm(ctx context.Context, id string, body *RecordingsPushRecapRequest, opts ...RequestOption) (*RecordingsPushRecapResponse, error) {
 	return send[RecordingsPushRecapResponse](ctx, s.c, Request{Method: "POST", Path: "/v1/recordings/{id}/crm", PathParams: map[string]string{"id": id}, Body: body, Idempotent: true}, opts)
 }
@@ -14209,7 +14645,7 @@ func (s *RecordingsService) RecordingsPushRecapToCrm(ctx context.Context, id str
 //
 // Sets whether an event type records and asks consent.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *RecordingsService) RecordingsPutEventSettings(ctx context.Context, id string, body *RecordingsPutEventSettingsRequest, opts ...RequestOption) (*RecordingsEventSettingsDto, error) {
 	return send[RecordingsEventSettingsDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/recordings-settings/event-types/{id}", PathParams: map[string]string{"id": id}, Body: body}, opts)
 }
@@ -14218,7 +14654,7 @@ func (s *RecordingsService) RecordingsPutEventSettings(ctx context.Context, id s
 //
 // Turns instant meeting requests on or off.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *RecordingsService) RecordingsPutInstantSettings(ctx context.Context, body *RecordingsInstantSettingsDto2, opts ...RequestOption) (*RecordingsInstantSettingsDto, error) {
 	return send[RecordingsInstantSettingsDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/recordings-settings/instant", Body: body}, opts)
 }
@@ -14227,7 +14663,7 @@ func (s *RecordingsService) RecordingsPutInstantSettings(ctx context.Context, bo
 //
 // Sets how long recordings are kept before deletion.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *RecordingsService) RecordingsPutRetention(ctx context.Context, body *RecordingsRetentionDto2, opts ...RequestOption) (*RecordingsRetentionDto, error) {
 	return send[RecordingsRetentionDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/recordings-settings/retention", Body: body}, opts)
 }
@@ -14236,7 +14672,7 @@ func (s *RecordingsService) RecordingsPutRetention(ctx context.Context, body *Re
 //
 // Stores the caller's token for a room provider so their bookings get a room there. Replaces an earlier token for the same provider.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *RecordingsService) RecordingsPutRoomCredential(ctx context.Context, body any, opts ...RequestOption) (*RecordingsRoomCredentialDto, error) {
 	return send[RecordingsRoomCredentialDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/recordings-settings/rooms", Body: body}, opts)
 }
@@ -14245,7 +14681,7 @@ func (s *RecordingsService) RecordingsPutRoomCredential(ctx context.Context, bod
 //
 // Revokes one share. An email already sent cannot be recalled.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:write` scope.
 func (s *RecordingsService) RecordingsRevokeRecapShare(ctx context.Context, id string, shareId string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/recordings/{id}/shares/{shareId}", PathParams: map[string]string{"id": id, "shareId": shareId}}, opts)
 }
@@ -14263,7 +14699,7 @@ func (s *RecordingsService) RecordingsSetPublicConsent(ctx context.Context, id s
 //
 // Shares a finished recap with a teammate, the whole workspace, a public link (returned once) or by email. Only the recap and action items are shared, never the transcript or recording.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `bookings:write` scope.
 func (s *RecordingsService) RecordingsShareRecap(ctx context.Context, id string, body any, opts ...RequestOption) (*RecordingsShareRecapResponse, error) {
 	return send[RecordingsShareRecapResponse](ctx, s.c, Request{Method: "POST", Path: "/v1/recordings/{id}/shares", PathParams: map[string]string{"id": id}, Body: body, Idempotent: true}, opts)
 }
@@ -14302,7 +14738,7 @@ func (s *RecruitingService) CrmAttachGreenhouseLink(ctx context.Context, id stri
 //
 // Makes a booking link for one candidate's application and one interview of the job's plan. Booking through it records the interview on the application in Greenhouse (Harvest API v3), moves it on reschedule and deletes it on cancel. Needs Greenhouse connected under Tools > Connections (412 not_connected otherwise).
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *RecruitingService) CrmCreateGreenhouseLink(ctx context.Context, body *CrmCreateGreenhouseLinkRequest, opts ...RequestOption) (*CrmGreenhouseLinkDto, error) {
 	return send[CrmGreenhouseLinkDto](ctx, s.c, Request{Method: "POST", Path: "/v1/crm/greenhouse/links", Body: body, Idempotent: true}, opts)
 }
@@ -14311,7 +14747,7 @@ func (s *RecruitingService) CrmCreateGreenhouseLink(ctx context.Context, body *C
 //
 // Removes a candidate link. An interview already recorded in Greenhouse stays there.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *RecruitingService) CrmDeleteGreenhouseLink(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/crm/greenhouse/links/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -14320,7 +14756,7 @@ func (s *RecruitingService) CrmDeleteGreenhouseLink(ctx context.Context, id stri
 //
 // For a booking made through a candidate link, the candidate's name, the application and the scorecard link interviewers use. Only the booking's hosts and bookings:manage_all see it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *RecruitingService) CrmGetGreenhouseBooking(ctx context.Context, id string, opts ...RequestOption) (*CrmGreenhouseBookingDto, error) {
 	return send[CrmGreenhouseBookingDto](ctx, s.c, Request{Method: "GET", Path: "/v1/crm/greenhouse/bookings/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -14351,7 +14787,7 @@ func (p *CrmListGreenhouseLinksParams) query() map[string]any {
 //
 // Lists the candidate scheduling links the caller made (all of the organization's for integration admins), with each link's booking page URL, whether it was booked and whether the interview reached Greenhouse.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *RecruitingService) CrmListGreenhouseLinks(ctx context.Context, params *CrmListGreenhouseLinksParams, opts ...RequestOption) (*CrmListGreenhouseLinksResponse, error) {
 	return send[CrmListGreenhouseLinksResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/crm/greenhouse/links", Query: params.query()}, opts)
 }
@@ -14503,7 +14939,7 @@ func (s *RoutingService) ListRoutingSubmissions(ctx context.Context, id string, 
 //
 // Returns a secret link a CRM flow can call when a record appears, so routing doesn't wait for the poll.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `routing:read` scope.
 func (s *RoutingService) ParityGetRouterTrigger(ctx context.Context, id string, opts ...RequestOption) (*AccountsSocialUrlDto, error) {
 	return send[AccountsSocialUrlDto](ctx, s.c, Request{Method: "GET", Path: "/v1/parity/record-routers/{id}/trigger", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -14535,7 +14971,7 @@ func (s *RoutingService) ParityTriggerRouter(ctx context.Context, id string, par
 //
 // The assignee takes a routed CRM record, which stops its SLA timer.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `routing:write` scope.
 func (s *RoutingService) RoutingAcceptRecordAssignment(ctx context.Context, id string, opts ...RequestOption) (*RoutingRecordAssignmentDto, error) {
 	return send[RoutingRecordAssignmentDto](ctx, s.c, Request{Method: "POST", Path: "/v1/routing/record-assignments/{id}/accept", PathParams: map[string]string{"id": id}, Idempotent: true}, opts)
 }
@@ -14857,7 +15293,7 @@ func (p *SmsGetInboxThreadParams) query() map[string]any {
 //
 // Returns the messages with one phone number and marks them read.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *SMSService) SmsGetInboxThread(ctx context.Context, phone string, params *SmsGetInboxThreadParams, opts ...RequestOption) (*SmsGetInboxThreadResponse, error) {
 	return send[SmsGetInboxThreadResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/sms/inbox/{phone}", PathParams: map[string]string{"phone": phone}, Query: params.query()}, opts)
 }
@@ -14866,7 +15302,7 @@ func (s *SMSService) SmsGetInboxThread(ctx context.Context, phone string, params
 //
 // Returns the line appended to booking texts, for example how to opt out.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:read` scope.
 func (s *SMSService) SmsGetLegalDisclaimer(ctx context.Context, opts ...RequestOption) (*SmsLegalDisclaimerDto, error) {
 	return send[SmsLegalDisclaimerDto](ctx, s.c, Request{Method: "GET", Path: "/v1/sms/legal-disclaimer"}, opts)
 }
@@ -14875,7 +15311,7 @@ func (s *SMSService) SmsGetLegalDisclaimer(ctx context.Context, opts ...RequestO
 //
 // Texts a reply to a number that wrote in. Opted-out numbers are refused.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *SMSService) SmsInboxReply(ctx context.Context, phone string, body *SmsInboxReplyRequest, opts ...RequestOption) (*SmsInboxMessageDto, error) {
 	return send[SmsInboxMessageDto](ctx, s.c, Request{Method: "POST", Path: "/v1/sms/inbox/{phone}", PathParams: map[string]string{"phone": phone}, Body: body, Idempotent: true}, opts)
 }
@@ -14906,7 +15342,7 @@ func (p *SmsListInboxThreadsParams) query() map[string]any {
 //
 // Returns the latest message of each phone number that texted the organization, with unread counts.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *SMSService) SmsListInboxThreads(ctx context.Context, params *SmsListInboxThreadsParams, opts ...RequestOption) (*SmsListInboxThreadsResponse, error) {
 	return send[SmsListInboxThreadsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/sms/inbox", Query: params.query()}, opts)
 }
@@ -14915,9 +15351,109 @@ func (s *SMSService) SmsListInboxThreads(ctx context.Context, params *SmsListInb
 //
 // Sets the line appended to booking texts. At most 160 characters; empty removes it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *SMSService) SmsPutLegalDisclaimer(ctx context.Context, body *SmsLegalDisclaimerDto2, opts ...RequestOption) (*SmsLegalDisclaimerDto, error) {
 	return send[SmsLegalDisclaimerDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/sms/legal-disclaimer", Body: body}, opts)
+}
+
+// SearchService groups the Search operations.
+type SearchService struct{ c *Client }
+
+// AppsSearchBookingsParams holds the query parameters of AppsSearchBookings.
+type AppsSearchBookingsParams struct {
+	InviteeEmail *string
+	ExternalId *string
+	Status *string
+	Limit *int64
+}
+
+func (p *AppsSearchBookingsParams) query() map[string]any {
+	q := map[string]any{}
+	if p == nil {
+		return q
+	}
+	if p.InviteeEmail != nil {
+		q["inviteeEmail"] = *p.InviteeEmail
+	}
+	if p.ExternalId != nil {
+		q["externalId"] = *p.ExternalId
+	}
+	if p.Status != nil {
+		q["status"] = *p.Status
+	}
+	if p.Limit != nil {
+		q["limit"] = *p.Limit
+	}
+	return q
+}
+
+// AppsSearchBookings Search bookings
+//
+// Finds bookings by invitee email, your externalId or status. Returns an empty list when nothing matches, never 404, so automation tools can branch on it.
+//
+// Needs a session, or an API key or OAuth token with the `bookings:read` scope.
+func (s *SearchService) AppsSearchBookings(ctx context.Context, params *AppsSearchBookingsParams, opts ...RequestOption) (*OrgsGroupMeetingsResponse, error) {
+	return send[OrgsGroupMeetingsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/search/bookings", Query: params.query()}, opts)
+}
+
+// AppsSearchContactsParams holds the query parameters of AppsSearchContacts.
+type AppsSearchContactsParams struct {
+	Email string
+	Limit *int64
+}
+
+func (p *AppsSearchContactsParams) query() map[string]any {
+	q := map[string]any{}
+	if p == nil {
+		return q
+	}
+	q["email"] = p.Email
+	if p.Limit != nil {
+		q["limit"] = *p.Limit
+	}
+	return q
+}
+
+// AppsSearchContacts Search contacts
+//
+// Finds contacts by email. Returns an empty list when nothing matches, never 404.
+//
+// Needs a session, or an API key or OAuth token with the `bookings:read` scope.
+func (s *SearchService) AppsSearchContacts(ctx context.Context, params *AppsSearchContactsParams, opts ...RequestOption) (*AppsSearchContactsResponse, error) {
+	return send[AppsSearchContactsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/search/contacts", Query: params.query()}, opts)
+}
+
+// AppsSearchEventTypesParams holds the query parameters of AppsSearchEventTypes.
+type AppsSearchEventTypesParams struct {
+	Slug *string
+	Title *string
+	Limit *int64
+}
+
+func (p *AppsSearchEventTypesParams) query() map[string]any {
+	q := map[string]any{}
+	if p == nil {
+		return q
+	}
+	if p.Slug != nil {
+		q["slug"] = *p.Slug
+	}
+	if p.Title != nil {
+		q["title"] = *p.Title
+	}
+	if p.Limit != nil {
+		q["limit"] = *p.Limit
+	}
+	return q
+}
+
+// AppsSearchEventTypes Search event types
+//
+// Finds event types by slug or by part of the title. Returns an empty list when nothing matches, never 404.
+//
+// Needs a session, or an API key or OAuth token with the `event_types:read` scope.
+func (s *SearchService) AppsSearchEventTypes(ctx context.Context, params *AppsSearchEventTypesParams, opts ...RequestOption) (*ListEventTypesResponse, error) {
+	return send[ListEventTypesResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/search/event-types", Query: params.query()}, opts)
 }
 
 // SecurityAndComplianceService groups the Security and compliance operations.
@@ -14927,7 +15463,7 @@ type SecurityAndComplianceService struct{ c *Client }
 //
 // Returns the organization's sign-in and password rules: idle timeout, emailed sign-in codes, social sign-in, password length and character rules, and how long old bookings are kept.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:read` scope.
 func (s *SecurityAndComplianceService) AccountsGetOrganizationPolicy(ctx context.Context, opts ...RequestOption) (*AccountsOrgPolicy, error) {
 	return send[AccountsOrgPolicy](ctx, s.c, Request{Method: "GET", Path: "/v1/organization/policy"}, opts)
 }
@@ -14936,7 +15472,7 @@ func (s *SecurityAndComplianceService) AccountsGetOrganizationPolicy(ctx context
 //
 // Changes the organization's sign-in and password rules. Owners only. New password rules apply the next time a password is set.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *SecurityAndComplianceService) AccountsPutOrganizationPolicy(ctx context.Context, body *AccountsOrgPolicy2, opts ...RequestOption) (*AccountsOrgPolicy, error) {
 	return send[AccountsOrgPolicy](ctx, s.c, Request{Method: "PUT", Path: "/v1/organization/policy", Body: body}, opts)
 }
@@ -14998,7 +15534,7 @@ func (s *SecurityAndComplianceService) CreateScimToken(ctx context.Context, body
 //
 // Adds a SAML or OIDC identity provider.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `sso:write` scope.
 func (s *SecurityAndComplianceService) CreateSsoConnection(ctx context.Context, body any, opts ...RequestOption) (*any, error) {
 	return send[any](ctx, s.c, Request{Method: "POST", Path: "/v1/sso/connections", Body: body, Idempotent: true}, opts)
 }
@@ -15007,7 +15543,7 @@ func (s *SecurityAndComplianceService) CreateSsoConnection(ctx context.Context, 
 //
 // Registers an email domain and returns the DNS record that proves ownership.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `sso:write` scope.
 func (s *SecurityAndComplianceService) CreateSsoDomain(ctx context.Context, body *SsoCreateDomainRequest, opts ...RequestOption) (*SsoDomainDto, error) {
 	return send[SsoDomainDto](ctx, s.c, Request{Method: "POST", Path: "/v1/sso/domains", Body: body, Idempotent: true}, opts)
 }
@@ -15016,7 +15552,7 @@ func (s *SecurityAndComplianceService) CreateSsoDomain(ctx context.Context, body
 //
 // Removes an identity provider. Users relying on it can no longer sign in through it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `sso:write` scope.
 func (s *SecurityAndComplianceService) DeleteSsoConnection(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/sso/connections/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -15025,7 +15561,7 @@ func (s *SecurityAndComplianceService) DeleteSsoConnection(ctx context.Context, 
 //
 // Stops routing that domain's users to single sign-on.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `sso:write` scope.
 func (s *SecurityAndComplianceService) DeleteSsoDomain(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/sso/domains/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -15034,7 +15570,7 @@ func (s *SecurityAndComplianceService) DeleteSsoDomain(ctx context.Context, id s
 //
 // Returns whether single sign-on is on and enforced for the organization.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:read` scope.
 func (s *SecurityAndComplianceService) GetSsoSettings(ctx context.Context, opts ...RequestOption) (*SsoSettingsDto, error) {
 	return send[SsoSettingsDto](ctx, s.c, Request{Method: "GET", Path: "/v1/sso/settings"}, opts)
 }
@@ -15101,7 +15637,7 @@ func (p *ListSsoConnectionsParams) query() map[string]any {
 //
 // Lists SAML and OIDC identity provider connections.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:read` scope.
 func (s *SecurityAndComplianceService) ListSsoConnections(ctx context.Context, params *ListSsoConnectionsParams, opts ...RequestOption) (*ListSsoConnectionsResponse, error) {
 	return send[ListSsoConnectionsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/sso/connections", Query: params.query()}, opts)
 }
@@ -15137,7 +15673,7 @@ func (p *ListSsoDomainsParams) query() map[string]any {
 //
 // Lists email domains claimed for single sign-on and whether they are verified.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:read` scope.
 func (s *SecurityAndComplianceService) ListSsoDomains(ctx context.Context, params *ListSsoDomainsParams, opts ...RequestOption) (*ListSsoDomainsResponse, error) {
 	return send[ListSsoDomainsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/sso/domains", Query: params.query()}, opts)
 }
@@ -15187,7 +15723,7 @@ func (s *SecurityAndComplianceService) RevokeScimToken(ctx context.Context, id s
 //
 // Checks an identity provider's settings without changing anything.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `sso:write` scope.
 func (s *SecurityAndComplianceService) TestSsoConnection(ctx context.Context, id string, opts ...RequestOption) (*AccountsSocialUrlDto, error) {
 	return send[AccountsSocialUrlDto](ctx, s.c, Request{Method: "POST", Path: "/v1/sso/connections/{id}/test", PathParams: map[string]string{"id": id}, Idempotent: true}, opts)
 }
@@ -15205,7 +15741,7 @@ func (s *SecurityAndComplianceService) TrustAcceptBaa(ctx context.Context, body 
 //
 // Refuses future public bookings from an email or domain.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *SecurityAndComplianceService) TrustAddBlocklist(ctx context.Context, body *TrustAddBlocklistRequest, opts ...RequestOption) (*TrustBlocklistEntryDto, error) {
 	return send[TrustBlocklistEntryDto](ctx, s.c, Request{Method: "POST", Path: "/v1/trust/blocklist", Body: body, Idempotent: true}, opts)
 }
@@ -15214,7 +15750,7 @@ func (s *SecurityAndComplianceService) TrustAddBlocklist(ctx context.Context, bo
 //
 // Returns the provider's consent URL for connecting a sending mailbox.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *SecurityAndComplianceService) TrustAuthorizeMailSender(ctx context.Context, provider string, opts ...RequestOption) (*AccountsSocialUrlDto, error) {
 	return send[AccountsSocialUrlDto](ctx, s.c, Request{Method: "POST", Path: "/v1/trust/mail-sender/{provider}/authorize", PathParams: map[string]string{"provider": provider}, Idempotent: true}, opts)
 }
@@ -15223,7 +15759,7 @@ func (s *SecurityAndComplianceService) TrustAuthorizeMailSender(ctx context.Cont
 //
 // Checks URLs against the unsafe-site list. Event types with flagged links cannot be saved.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `event_types:read` scope.
 func (s *SecurityAndComplianceService) TrustCheckLinks(ctx context.Context, body *TrustCheckLinksRequest, opts ...RequestOption) (*TrustCheckLinksDto, error) {
 	return send[TrustCheckLinksDto](ctx, s.c, Request{Method: "POST", Path: "/v1/trust/check-links", Body: body, Idempotent: true}, opts)
 }
@@ -15232,7 +15768,7 @@ func (s *SecurityAndComplianceService) TrustCheckLinks(ctx context.Context, body
 //
 // Exchanges the provider's code and state for a sending mailbox.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *SecurityAndComplianceService) TrustCompleteMailSender(ctx context.Context, provider string, body *TrustCompleteMailSenderRequest, opts ...RequestOption) (*TrustMailSenderDto, error) {
 	return send[TrustMailSenderDto](ctx, s.c, Request{Method: "POST", Path: "/v1/trust/mail-sender/{provider}/complete", PathParams: map[string]string{"provider": provider}, Body: body, Idempotent: true}, opts)
 }
@@ -15241,7 +15777,7 @@ func (s *SecurityAndComplianceService) TrustCompleteMailSender(ctx context.Conte
 //
 // Turns off LDAP sign-in.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `sso:write` scope.
 func (s *SecurityAndComplianceService) TrustDeleteLdap(ctx context.Context, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/trust/ldap"}, opts)
 }
@@ -15250,7 +15786,7 @@ func (s *SecurityAndComplianceService) TrustDeleteLdap(ctx context.Context, opts
 //
 // Stops sending through the connected mailbox.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *SecurityAndComplianceService) TrustDeleteMailSender(ctx context.Context, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/trust/mail-sender"}, opts)
 }
@@ -15259,7 +15795,7 @@ func (s *SecurityAndComplianceService) TrustDeleteMailSender(ctx context.Context
 //
 // Goes back to the default mail sender.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *SecurityAndComplianceService) TrustDeleteSmtp(ctx context.Context, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/trust/smtp"}, opts)
 }
@@ -15310,7 +15846,7 @@ func (s *SecurityAndComplianceService) TrustExportAuditLogs(ctx context.Context,
 //
 // Returns whether HIPAA mode is available and on, the current BAA template and its acceptance, and the vendor groups it refuses.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:read` scope.
 func (s *SecurityAndComplianceService) TrustGetHipaa(ctx context.Context, opts ...RequestOption) (*TrustHipaaDto, error) {
 	return send[TrustHipaaDto](ctx, s.c, Request{Method: "GET", Path: "/v1/trust/hipaa"}, opts)
 }
@@ -15319,7 +15855,7 @@ func (s *SecurityAndComplianceService) TrustGetHipaa(ctx context.Context, opts .
 //
 // Returns directory settings for LDAP sign-in; the bind password is never returned.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:read` scope.
 func (s *SecurityAndComplianceService) TrustGetLdap(ctx context.Context, opts ...RequestOption) (*TrustGetLdapResponse, error) {
 	return send[TrustGetLdapResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/trust/ldap"}, opts)
 }
@@ -15328,7 +15864,7 @@ func (s *SecurityAndComplianceService) TrustGetLdap(ctx context.Context, opts ..
 //
 // Returns the cookie banner switch and the privacy page text shown on the organization's booking pages.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:read` scope.
 func (s *SecurityAndComplianceService) TrustGetLegal(ctx context.Context, opts ...RequestOption) (*TrustLegalDto, error) {
 	return send[TrustLegalDto](ctx, s.c, Request{Method: "GET", Path: "/v1/trust/legal"}, opts)
 }
@@ -15337,7 +15873,7 @@ func (s *SecurityAndComplianceService) TrustGetLegal(ctx context.Context, opts .
 //
 // Returns the connected Google or Microsoft mailbox that sends email.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:read` scope.
 func (s *SecurityAndComplianceService) TrustGetMailSender(ctx context.Context, opts ...RequestOption) (*TrustMailSenderDto, error) {
 	return send[TrustMailSenderDto](ctx, s.c, Request{Method: "GET", Path: "/v1/trust/mail-sender"}, opts)
 }
@@ -15346,7 +15882,7 @@ func (s *SecurityAndComplianceService) TrustGetMailSender(ctx context.Context, o
 //
 // Returns bot protection and invitee verification settings.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:read` scope.
 func (s *SecurityAndComplianceService) TrustGetSettings(ctx context.Context, opts ...RequestOption) (*TrustSettingsDto, error) {
 	return send[TrustSettingsDto](ctx, s.c, Request{Method: "GET", Path: "/v1/trust/settings"}, opts)
 }
@@ -15355,7 +15891,7 @@ func (s *SecurityAndComplianceService) TrustGetSettings(ctx context.Context, opt
 //
 // Returns the organization's own SMTP server settings; the password is never returned.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:read` scope.
 func (s *SecurityAndComplianceService) TrustGetSmtp(ctx context.Context, opts ...RequestOption) (*TrustGetSmtpResponse, error) {
 	return send[TrustGetSmtpResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/trust/smtp"}, opts)
 }
@@ -15386,7 +15922,7 @@ func (p *TrustListBlocklistParams) query() map[string]any {
 //
 // Lists emails and domains that may not book.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:read` scope.
 func (s *SecurityAndComplianceService) TrustListBlocklist(ctx context.Context, params *TrustListBlocklistParams, opts ...RequestOption) (*TrustListBlocklistResponse, error) {
 	return send[TrustListBlocklistResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/trust/blocklist", Query: params.query()}, opts)
 }
@@ -15478,7 +16014,7 @@ func (s *SecurityAndComplianceService) TrustPublicSendCode(ctx context.Context, 
 //
 // Configures LDAP sign-in for the organization.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `sso:write` scope.
 func (s *SecurityAndComplianceService) TrustPutLdap(ctx context.Context, body *TrustPutLdapRequest, opts ...RequestOption) (*TrustLdapDto, error) {
 	return send[TrustLdapDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/trust/ldap", Body: body}, opts)
 }
@@ -15487,7 +16023,7 @@ func (s *SecurityAndComplianceService) TrustPutLdap(ctx context.Context, body *T
 //
 // Turns the cookie banner on or off and sets the privacy page text.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *SecurityAndComplianceService) TrustPutLegal(ctx context.Context, body *TrustLegalDto2, opts ...RequestOption) (*TrustLegalDto, error) {
 	return send[TrustLegalDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/trust/legal", Body: body}, opts)
 }
@@ -15496,7 +16032,7 @@ func (s *SecurityAndComplianceService) TrustPutLegal(ctx context.Context, body *
 //
 // Sends the organization's email through its own SMTP server.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *SecurityAndComplianceService) TrustPutSmtp(ctx context.Context, body *TrustPutSmtpRequest, opts ...RequestOption) (*TrustSmtpDto, error) {
 	return send[TrustSmtpDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/trust/smtp", Body: body}, opts)
 }
@@ -15505,7 +16041,7 @@ func (s *SecurityAndComplianceService) TrustPutSmtp(ctx context.Context, body *T
 //
 // Takes an entry off the blocklist.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *SecurityAndComplianceService) TrustRemoveBlocklist(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/trust/blocklist/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -15523,7 +16059,7 @@ func (s *SecurityAndComplianceService) TrustReportAbuse(ctx context.Context, bod
 //
 // Seals every free-text booking answer, audits reads of booking and client records, and refuses vendors without a BAA while on.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *SecurityAndComplianceService) TrustSetHipaa(ctx context.Context, body *AdminSetFlagRequest, opts ...RequestOption) (*TrustHipaaDto, error) {
 	return send[TrustHipaaDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/trust/hipaa", Body: body}, opts)
 }
@@ -15532,7 +16068,7 @@ func (s *SecurityAndComplianceService) TrustSetHipaa(ctx context.Context, body *
 //
 // Checks that the directory can be reached and bound to.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `sso:write` scope.
 func (s *SecurityAndComplianceService) TrustTestLdap(ctx context.Context, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "POST", Path: "/v1/trust/ldap/test", Idempotent: true}, opts)
 }
@@ -15541,7 +16077,7 @@ func (s *SecurityAndComplianceService) TrustTestLdap(ctx context.Context, opts .
 //
 // Sends a test message through the configured SMTP server.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *SecurityAndComplianceService) TrustTestSmtp(ctx context.Context, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "POST", Path: "/v1/trust/smtp/test", Idempotent: true}, opts)
 }
@@ -15550,7 +16086,7 @@ func (s *SecurityAndComplianceService) TrustTestSmtp(ctx context.Context, opts .
 //
 // Changes bot protection and invitee verification settings for public pages.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `organizations:write` scope.
 func (s *SecurityAndComplianceService) TrustUpdateSettings(ctx context.Context, body *TrustUpdateSettingsRequest, opts ...RequestOption) (*TrustSettingsDto, error) {
 	return send[TrustSettingsDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/trust/settings", Body: body}, opts)
 }
@@ -15559,7 +16095,7 @@ func (s *SecurityAndComplianceService) TrustUpdateSettings(ctx context.Context, 
 //
 // Changes an identity provider's settings.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `sso:write` scope.
 func (s *SecurityAndComplianceService) UpdateSsoConnection(ctx context.Context, id string, body *SsoUpdateConnectionRequest, opts ...RequestOption) (*any, error) {
 	return send[any](ctx, s.c, Request{Method: "PATCH", Path: "/v1/sso/connections/{id}", PathParams: map[string]string{"id": id}, Body: body}, opts)
 }
@@ -15568,7 +16104,7 @@ func (s *SecurityAndComplianceService) UpdateSsoConnection(ctx context.Context, 
 //
 // Turns SSO on or off or enforces it. Enforcing it blocks password sign-in for covered users.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `sso:write` scope.
 func (s *SecurityAndComplianceService) UpdateSsoSettings(ctx context.Context, body *SsoUpdateSettingsRequest, opts ...RequestOption) (*SsoSettingsDto, error) {
 	return send[SsoSettingsDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/sso/settings", Body: body}, opts)
 }
@@ -15577,7 +16113,7 @@ func (s *SecurityAndComplianceService) UpdateSsoSettings(ctx context.Context, bo
 //
 // Checks the DNS record and marks the domain verified when it matches.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `sso:write` scope.
 func (s *SecurityAndComplianceService) VerifySsoDomain(ctx context.Context, id string, opts ...RequestOption) (*SsoDomainDto, error) {
 	return send[SsoDomainDto](ctx, s.c, Request{Method: "POST", Path: "/v1/sso/domains/{id}/verify", PathParams: map[string]string{"id": id}, Idempotent: true}, opts)
 }
@@ -15613,7 +16149,7 @@ func (p *ParityListPatchTestsParams) query() map[string]any {
 //
 // Lists recorded patch tests for an event type, newest first.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `event_types:read` scope.
 func (s *ServiceDetailsService) ParityListPatchTests(ctx context.Context, params *ParityListPatchTestsParams, opts ...RequestOption) (*ParityListPatchTestsResponse, error) {
 	return send[ParityListPatchTestsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/parity/patch-tests", Query: params.query()}, opts)
 }
@@ -15649,7 +16185,7 @@ func (p *ParityListStaffOverridesParams) query() map[string]any {
 //
 // Lists staff members whose length or price differs for this event type.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `event_types:read` scope.
 func (s *ServiceDetailsService) ParityListStaffOverrides(ctx context.Context, id string, params *ParityListStaffOverridesParams, opts ...RequestOption) (*ParityListStaffOverridesResponse, error) {
 	return send[ParityListStaffOverridesResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/parity/event-types/{id}/staff-overrides", PathParams: map[string]string{"id": id}, Query: params.query()}, opts)
 }
@@ -15663,7 +16199,7 @@ func (s *ServiceDetailsService) ParityListStaffOverridesIter(ctx context.Context
 //
 // Sets how long this event type takes and what it costs with one staff member. Both null removes it.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `event_types:write` scope.
 func (s *ServiceDetailsService) ParityPutStaffOverride(ctx context.Context, id string, body *ParityPutStaffOverrideRequest, opts ...RequestOption) (*ParityStaffOverrideDto, error) {
 	return send[ParityStaffOverrideDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/parity/event-types/{id}/staff-overrides", PathParams: map[string]string{"id": id}, Body: body}, opts)
 }
@@ -15672,7 +16208,7 @@ func (s *ServiceDetailsService) ParityPutStaffOverride(ctx context.Context, id s
 //
 // Records that a client had a patch test, which the event type's patchTestMaxDays setting checks at booking.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `event_types:write` scope.
 func (s *ServiceDetailsService) ParityRecordPatchTest(ctx context.Context, body *ParityRecordPatchTestRequest, opts ...RequestOption) (*ParityPatchTestDto, error) {
 	return send[ParityPatchTestDto](ctx, s.c, Request{Method: "POST", Path: "/v1/parity/patch-tests", Body: body, Idempotent: true}, opts)
 }
@@ -16178,7 +16714,7 @@ type SharedAvailabilityService struct{ c *Client }
 //
 // Creates a private link for someone outside the organization to share their calendar's free/busy time. The link is returned once.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `availability:write` scope.
 func (s *SharedAvailabilityService) CalsyncCreateShare(ctx context.Context, body *CalsyncCreateShareRequest, opts ...RequestOption) (*CalsyncCreateShareResponse, error) {
 	return send[CalsyncCreateShareResponse](ctx, s.c, Request{Method: "POST", Path: "/v1/calendar-ai/shares", Body: body, Idempotent: true}, opts)
 }
@@ -16218,7 +16754,7 @@ func (p *CalsyncListSharesParams) query() map[string]any {
 //
 // Lists the outside colleagues invited to share their free/busy time with the caller.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `availability:read` scope.
 func (s *SharedAvailabilityService) CalsyncListShares(ctx context.Context, params *CalsyncListSharesParams, opts ...RequestOption) (*CalsyncListSharesResponse, error) {
 	return send[CalsyncListSharesResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/calendar-ai/shares", Query: params.query()}, opts)
 }
@@ -16259,7 +16795,7 @@ func (s *SharedAvailabilityService) CalsyncPublicRevokeShare(ctx context.Context
 //
 // Revokes the share and deletes the stored calendar address.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `availability:write` scope.
 func (s *SharedAvailabilityService) CalsyncRevokeShare(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/calendar-ai/shares/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -16268,7 +16804,7 @@ func (s *SharedAvailabilityService) CalsyncRevokeShare(ctx context.Context, id s
 //
 // Sets which of the caller's event types the colleague's busy time blocks.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `availability:write` scope.
 func (s *SharedAvailabilityService) CalsyncUpdateShare(ctx context.Context, id string, body *CalsyncUpdateShareRequest, opts ...RequestOption) (*CalsyncShareDto, error) {
 	return send[CalsyncShareDto](ctx, s.c, Request{Method: "PATCH", Path: "/v1/calendar-ai/shares/{id}", PathParams: map[string]string{"id": id}, Body: body}, opts)
 }
@@ -16280,7 +16816,7 @@ type SmartMeetingsService struct{ c *Client }
 //
 // Marks a recurring meeting the caller organizes: when an occurrence lands on a conflict, it moves to the first time the caller and colleagues in the organization are free, within its policy, shortened if allowed.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `availability:write` scope.
 func (s *SmartMeetingsService) CalsyncAddSmartMeeting(ctx context.Context, body *CalsyncAddSmartMeetingRequest, opts ...RequestOption) (*CalsyncSmartMeetingDto, error) {
 	return send[CalsyncSmartMeetingDto](ctx, s.c, Request{Method: "POST", Path: "/v1/calendar-ai/smart-meetings", Body: body, Idempotent: true}, opts)
 }
@@ -16289,7 +16825,7 @@ func (s *SmartMeetingsService) CalsyncAddSmartMeeting(ctx context.Context, body 
 //
 // The meeting stays where it is from now on.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `availability:write` scope.
 func (s *SmartMeetingsService) CalsyncDeleteSmartMeeting(ctx context.Context, id string, opts ...RequestOption) (*Ok, error) {
 	return send[Ok](ctx, s.c, Request{Method: "DELETE", Path: "/v1/calendar-ai/smart-meetings/{id}", PathParams: map[string]string{"id": id}}, opts)
 }
@@ -16320,7 +16856,7 @@ func (p *CalsyncListSmartMeetingsParams) query() map[string]any {
 //
 // Lists recurring meetings the caller organizes that move themselves off conflicts.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `availability:read` scope.
 func (s *SmartMeetingsService) CalsyncListSmartMeetings(ctx context.Context, params *CalsyncListSmartMeetingsParams, opts ...RequestOption) (*CalsyncListSmartMeetingsResponse, error) {
 	return send[CalsyncListSmartMeetingsResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/calendar-ai/smart-meetings", Query: params.query()}, opts)
 }
@@ -16601,7 +17137,7 @@ func (p *ParityListTeamTreeParams) query() map[string]any {
 //
 // Lists every team with its parent and how many people it has directly and with its sub-teams.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `teams:read` scope.
 func (s *SubTeamsService) ParityListTeamTree(ctx context.Context, params *ParityListTeamTreeParams, opts ...RequestOption) (*ParityListTeamTreeResponse, error) {
 	return send[ParityListTeamTreeResponse](ctx, s.c, Request{Method: "GET", Path: "/v1/parity/teams", Query: params.query()}, opts)
 }
@@ -16615,7 +17151,7 @@ func (s *SubTeamsService) ParityListTeamTreeIter(ctx context.Context, params *Pa
 //
 // Sets a team's parent and whether its event types also draw on the members of its sub-teams. Refuses loops.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `teams:write` scope.
 func (s *SubTeamsService) ParityPutTeamParent(ctx context.Context, id string, body *ParityPutTeamParentRequest, opts ...RequestOption) (*ParityTeamNodeDto, error) {
 	return send[ParityTeamNodeDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/parity/teams/{id}/parent", PathParams: map[string]string{"id": id}, Body: body}, opts)
 }
@@ -16648,7 +17184,7 @@ type TelegramAgentService struct{ c *Client }
 //
 // Returns a short-lived message the caller sends the bot to link their account.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *TelegramAgentService) ParityCreateTelegramCode(ctx context.Context, opts ...RequestOption) (*ParityTelegramCodeDto, error) {
 	return send[ParityTelegramCodeDto](ctx, s.c, Request{Method: "POST", Path: "/v1/parity/telegram/code", Idempotent: true}, opts)
 }
@@ -16657,7 +17193,7 @@ func (s *TelegramAgentService) ParityCreateTelegramCode(ctx context.Context, opt
 //
 // Removes the bot, its webhook and everyone's links.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *TelegramAgentService) ParityDeleteTelegram(ctx context.Context, opts ...RequestOption) (*ParityTelegramDto, error) {
 	return send[ParityTelegramDto](ctx, s.c, Request{Method: "DELETE", Path: "/v1/parity/telegram"}, opts)
 }
@@ -16666,7 +17202,7 @@ func (s *TelegramAgentService) ParityDeleteTelegram(ctx context.Context, opts ..
 //
 // Says whether the organization has a bot and whether the caller has linked their Telegram account.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:read` scope.
 func (s *TelegramAgentService) ParityGetTelegram(ctx context.Context, opts ...RequestOption) (*ParityTelegramDto, error) {
 	return send[ParityTelegramDto](ctx, s.c, Request{Method: "GET", Path: "/v1/parity/telegram"}, opts)
 }
@@ -16675,7 +17211,7 @@ func (s *TelegramAgentService) ParityGetTelegram(ctx context.Context, opts ...Re
 //
 // Registers the webhook with a secret, then stores the bot token encrypted.
 //
-// Needs a user session; API keys and OAuth tokens are refused.
+// Needs a session, or an API key or OAuth token with the `integrations:write` scope.
 func (s *TelegramAgentService) ParityPutTelegram(ctx context.Context, body *ParityPutTelegramRequest, opts ...RequestOption) (*ParityTelegramDto, error) {
 	return send[ParityTelegramDto](ctx, s.c, Request{Method: "PUT", Path: "/v1/parity/telegram", Body: body}, opts)
 }
@@ -17232,6 +17768,7 @@ type Calendoro struct {
 	Accounting *AccountingService
 	Analytics *AnalyticsService
 	AppleMessagesForBusiness *AppleMessagesForBusinessService
+	Apps *AppsService
 	AppsAndIntegrations *AppsAndIntegrationsService
 	Assistants *AssistantsService
 	Authentication *AuthenticationService
@@ -17240,6 +17777,7 @@ type Calendoro struct {
 	Billing *BillingService
 	Bookings *BookingsService
 	CalendarDefense *CalendarDefenseService
+	CalendarFeeds *CalendarFeedsService
 	Calendars *CalendarsService
 	Campaigns *CampaignsService
 	Channels *ChannelsService
@@ -17251,6 +17789,7 @@ type Calendoro struct {
 	Contacts *ContactsService
 	Directory *DirectoryService
 	EventTypes *EventTypesService
+	ExternalEvents *ExternalEventsService
 	FollowUps *FollowUpsService
 	GoogleWorkspace *GoogleWorkspaceService
 	Holds *HoldsService
@@ -17277,6 +17816,7 @@ type Calendoro struct {
 	Recruiting *RecruitingService
 	Routing *RoutingService
 	SMS *SMSService
+	Search *SearchService
 	SecurityAndCompliance *SecurityAndComplianceService
 	ServiceDetails *ServiceDetailsService
 	Services *ServicesService
@@ -17302,6 +17842,7 @@ func New(opts ...Option) *Calendoro {
 		Accounting: &AccountingService{c},
 		Analytics: &AnalyticsService{c},
 		AppleMessagesForBusiness: &AppleMessagesForBusinessService{c},
+		Apps: &AppsService{c},
 		AppsAndIntegrations: &AppsAndIntegrationsService{c},
 		Assistants: &AssistantsService{c},
 		Authentication: &AuthenticationService{c},
@@ -17310,6 +17851,7 @@ func New(opts ...Option) *Calendoro {
 		Billing: &BillingService{c},
 		Bookings: &BookingsService{c},
 		CalendarDefense: &CalendarDefenseService{c},
+		CalendarFeeds: &CalendarFeedsService{c},
 		Calendars: &CalendarsService{c},
 		Campaigns: &CampaignsService{c},
 		Channels: &ChannelsService{c},
@@ -17321,6 +17863,7 @@ func New(opts ...Option) *Calendoro {
 		Contacts: &ContactsService{c},
 		Directory: &DirectoryService{c},
 		EventTypes: &EventTypesService{c},
+		ExternalEvents: &ExternalEventsService{c},
 		FollowUps: &FollowUpsService{c},
 		GoogleWorkspace: &GoogleWorkspaceService{c},
 		Holds: &HoldsService{c},
@@ -17347,6 +17890,7 @@ func New(opts ...Option) *Calendoro {
 		Recruiting: &RecruitingService{c},
 		Routing: &RoutingService{c},
 		SMS: &SMSService{c},
+		Search: &SearchService{c},
 		SecurityAndCompliance: &SecurityAndComplianceService{c},
 		ServiceDetails: &ServiceDetailsService{c},
 		Services: &ServicesService{c},

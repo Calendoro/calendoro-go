@@ -46,7 +46,7 @@ func WithOAuthToken(token string) Option { return func(c *Client) { c.token = to
 // WithSessionToken authenticates as a signed-in user (cds_...), which session-only operations need.
 func WithSessionToken(token string) Option { return func(c *Client) { c.token = token } }
 
-// WithBaseURL overrides https://api.calendoro.app.
+// WithBaseURL overrides https://api.calendoro.com.
 func WithBaseURL(u string) Option { return func(c *Client) { c.baseURL = strings.TrimRight(u, "/") } }
 
 // WithTimeout sets the timeout of each attempt. The default is 30 seconds.
@@ -59,7 +59,7 @@ func WithMaxRetries(n int) Option { return func(c *Client) { c.maxRetries = n } 
 func WithHTTPClient(h *http.Client) Option { return func(c *Client) { c.http = h } }
 
 func newClient(opts []Option) *Client {
-	c := &Client{baseURL: "https://api.calendoro.app", timeout: 30 * time.Second, maxRetries: 2, http: http.DefaultClient}
+	c := &Client{baseURL: "https://api.calendoro.com", timeout: 30 * time.Second, maxRetries: 2, http: http.DefaultClient}
 	for _, o := range opts {
 		o(c)
 	}
